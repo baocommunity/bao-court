@@ -9,6 +9,25 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [0.18.0] — 2026-11-29
+
+### Audit — signed, hash-chained Court audit events
+
+New `courtAudit.ts` module (`@bao/court/court-audit`, also exported from the
+root) gives hosts a verifiable append-only audit trail without coupling the
+protocol package to storage or transport:
+
+- kind-39009 Nostr events signed by an injected auditor;
+- canonical JSON details, exact tag/version validation and bounded payloads;
+- genesis, sequence, previous-hash, chain-id, timestamp and optional signer
+  allowlist verification;
+- fresh-object signature verification defeats `nostr-tools` memoized-verdict
+  inheritance on shallow-spread tampered events;
+- local signer helper and domain-separated deterministic detail hashing for host mirrors.
+
+Verification: 2,158 tests passed / 1 skipped across 100 files; package,
+test and script typechecks green; deterministic whole-Court simulation green.
+
 ## [0.17.3] — 2026-11-17
 
 ### Documentation — the five quoted figures now match their artifacts (bao-court #171)
