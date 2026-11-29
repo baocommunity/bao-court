@@ -474,6 +474,7 @@ winning_secret_commitment`.
 | `courtSigner.ts` | external-signer transport (NIP-07/NIP-46): no raw `nsec`, strict verified unwrap |
 | `courtNip46.ts` | Court-scoped signer capabilities (session/suite/network/roster/peers/kinds/phase/window) |
 | `courtOutbox.ts` | durable outbox: semantic dedupe, signed kind-39008 acks, retry/deadline, snapshots |
+| `courtAudit.ts` | signed kind-39009 hash-chained audit events: canonical details, strict links/sequence/time, signer allowlists |
 | `courtKeeper.ts` | keeper designation + commitment/reveal verification (settlement seam, Construction A) |
 | `courtInbox.ts` | recipient inbox: Court relay group, roster author-filtered subscriptions, dedupe with per-relay provenance |
 | `courtHostKey.ts` | encrypted Court host-key lifecycle: zeroizing handle, NIP-44 self-backup, candidacy-carried attestation, rotation/supersession chain |

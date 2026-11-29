@@ -1,6 +1,6 @@
 {
   "name": "@bao/court",
-  "version": "0.17.3",
+  "version": "0.18.0",
   "type": "module",
   "description": "BAO Court / FROST threshold-oracle: DKG, signing, court session machines, recovery, and protocol events for browser and Node.",
   "exports": {
@@ -63,6 +63,10 @@
     "./court-outbox": {
       "types": "./courtOutbox.ts",
       "default": "./courtOutbox.ts"
+    },
+    "./court-audit": {
+      "types": "./courtAudit.ts",
+      "default": "./courtAudit.ts"
     },
     "./court-keeper": {
       "types": "./courtKeeper.ts",

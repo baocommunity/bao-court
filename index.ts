@@ -267,6 +267,28 @@ export {
 } from './courtOutbox';
 
 export {
+  COURT_AUDIT_KIND,
+  COURT_AUDIT_VERSION,
+  COURT_AUDIT_GENESIS_HASH,
+  COURT_AUDIT_DETAILS_DOMAIN,
+  CourtAuditError,
+  buildCourtAuditEventTemplate,
+  verifyCourtAuditEvent,
+  appendCourtAuditEvent,
+  verifyCourtAuditChain,
+  localCourtAuditSigner,
+  hashCourtAuditDetails,
+  type CourtAuditErrorCode,
+  type CourtAuditSigner,
+  type CourtAuditHead,
+  type CourtAuditInput,
+  type CourtAuditRecord,
+  type CourtAuditAppendResult,
+  type CourtAuditVerifyOptions,
+  type CourtAuditChainVerification,
+} from './courtAudit';
+
+export {
   COURT_KEEPER_DESIGNATION_DOMAIN,
   COURT_KEEPER_COMMITMENT_DOMAIN,
   COURT_KEEPER_STREAM_DOMAIN,
