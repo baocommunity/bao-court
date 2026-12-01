@@ -1653,8 +1653,11 @@ public testnet — is §11.8's business; read it before weighing any rail claim.
 
 - **Suite:** the full test suite is green and the typecheck is clean (source,
   scripts, and tests are all typechecked) — **2,150 passing, 1
-  environment-gated live test skipped, 99 files**, measured at the `v0.17.2` tag
-  (2026-11-17; App. A.4; per-round record in App. A.1, S-12 §1). Coverage includes:
+  environment-gated live test skipped, 99 files**, measured at `4124790` — the
+  `v0.17.2` tag plus four commits, the last adding `siteDiscovery.test.ts`
+  (2026-11-17; App. A.4; per-round record in App. A.1, S-12 §1). The tag itself
+  has 98 files / 2,132 passing; the figure above is the commit it names.
+  Coverage includes:
   BIP-350 official address vectors, FROST round-trips and
   partial-signature rejection, DKG complaint binding (forged/unattributable
   complaints rejected, genuine grievances disqualify, false complaints
@@ -2743,7 +2746,7 @@ history itself is `CHANGELOG.md`.
 
 | Artifact | Command / location | Count (2026-11-17, at `v0.17.2`) |
 |---|---|---|
-| Test suite | `npm test` | 2,150 passing, 1 environment-gated live test skipped, 99 files (measured at the `v0.17.2` tag; the per-round pinned count is App. A.1, S-12 §1) |
+| Test suite | `npm test` | 2,150 passing, 1 environment-gated live test skipped, 99 files (measured at `4124790`, the `v0.17.2` tag + 4 commits; the tag alone is 2,132 / 98 files. Per-round pinned count: App. A.1, S-12 §1) |
 | Typecheck | `npm run typecheck` (`tsc --noEmit`, source + scripts + tests) | clean |
 | Model-check sweep | `npx tsx scripts/model-check.mjs` | 15 instances, 3,869,232 states, 60,020,684 illegal-witness probes (0 accepted), 0 raw throws |
 | Statistical corpora | `npm run campaign:full` | 9 campaigns, 1,187,000 units, 3,745,566 assertions, 0 failures (CI runs a fast subset) |
