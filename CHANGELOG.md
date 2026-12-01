@@ -9,6 +9,16 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [0.18.1] — 2026-12-01
+
+### Docs — the suite figure names the commit it measured
+
+The paper said "99 files (measured at the `v0.17.2` tag)". The tag's own tree has
+98 `__tests__/**/*.test.ts` and 2,132 passing / 1 skipped; the quoted 99 / 2,150
+is the tree at `4124790`, four commits later, where `siteDiscovery.test.ts`
+landed. The paper now names that commit and states both figures, matching the
+ledger in `CROSS_CHECK.md`. No code changes.
+
 ## [0.18.0] — 2026-11-29
 
 ### Audit — signed, hash-chained Court audit events
