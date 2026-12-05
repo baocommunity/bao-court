@@ -11,11 +11,11 @@ import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex } from '@noble/hashes/utils.js';
 import {
   finalizeEvent,
-  verifyEvent,
   type Event as NostrEvent,
   type EventTemplate,
 } from 'nostr-tools/pure';
 import { CourtError } from './errors';
+import { verifyEventFresh } from './eventVerify.js';
 
 export const COURT_AUDIT_KIND = 39009;
 export const COURT_AUDIT_VERSION = '1';
@@ -204,7 +204,7 @@ export function verifyCourtAuditEvent(
     content: event.content,
     created_at: event.created_at,
   };
-  if (!verifyEvent(candidate)) fail('invalid_signature', 'audit event signature is invalid');
+  if (!verifyEventFresh(candidate)) fail('invalid_signature', 'audit event signature is invalid');
   if (exactTag(event.tags, 'v') !== COURT_AUDIT_VERSION) fail('malformed', 'unsupported audit event version');
   const chainId = exactTag(event.tags, 'chain');
   assertHex32(chainId, 'chain');

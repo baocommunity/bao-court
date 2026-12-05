@@ -23,7 +23,7 @@ import { CourtError, CourtErrorOptions } from './errors';
 import { schnorr } from '@noble/curves/secp256k1.js';
 import { hexToBytes } from '@noble/hashes/utils.js';
 import type { Event as NostrEvent } from 'nostr-tools/pure';
-import { verifyEvent } from 'nostr-tools/pure';
+import { verifyEventFresh } from './eventVerify.js';
 import { BAO_COURT_ATTESTATION_KIND } from './events';
 import { buildAttestationMessage, buildAttestationMessageV2 } from './crypto';
 import { hashDisputeVerdict } from './courtVoteMachine';
@@ -66,19 +66,20 @@ function isHex64(value: string | null | undefined): boolean {
 }
 
 /**
- * Cache semantics (round-3 finding r3-4, observation — no code change):
+ * Cache semantics — CORRECTED 2026-12-05 (the earlier note was wrong):
  * nostr-tools' `verifyEvent` memoizes its verdict ON the event object, under
- * a Symbol-keyed property (`Symbol('verified')`), and short-circuits to that
- * cached boolean on any later call. The cache is DERIVED state — it only
- * ever mirrors a verdict verifyEvent itself computed over the event's
- * current bytes — so it is not an independent trust input. Object-spread
- * copies (`{ ...event, ... }`) are safe by construction: spread does not
- * copy symbol-keyed properties, so every clone re-verifies from scratch
- * (this is what the hostile-event property tests rely on when they mutate
- * spread clones). The residual hazard is in-place mutation of a previously
- * verified event object: the stale cached verdict would then describe the
- * OLD bytes — such callers must re-run validation on a fresh object rather
- * than mutate a verified one.
+ * TWO Symbol-keyed properties (`Symbol('verified')`), and short-circuits to
+ * that cached boolean on any later call. Object spread DOES copy enumerable
+ * symbol-keyed properties, so `{ ...event, sig: '0…' }` still verifies `true`
+ * in-process (measured); the same object over the wire (JSON drops symbols)
+ * fails. The cache is therefore NOT safely derived state for any caller that
+ * did not itself construct the object: a spread clone, a host-provided object,
+ * or an in-place mutation can carry a verdict for DIFFERENT bytes.
+ *
+ * Every `verifyEvent` call in this package is replaced by `verifyEventFresh`
+ * (`eventVerify.ts`), which rebuilds the seven NIP-01 fields into a plain
+ * object first. Do not call `verifyEvent` directly on an object you did not
+ * construct in this frame.
  */
 /**
  * Validate a v1 FROST attestation event (kind 89/39007) end-to-end:
@@ -125,7 +126,7 @@ export function validateAttestationEvent(
     return { valid: false, pubkey: '', error: `Not a Kind 89 or ${BAO_COURT_ATTESTATION_KIND} attestation` };
   }
 
-  if (!verifyEvent(event)) {
+  if (!verifyEventFresh(event)) {
     return { valid: false, pubkey: '', error: 'Invalid Nostr event signature or id' };
   }
   if (
@@ -716,7 +717,7 @@ export function validateAttestationEventV2(
   if (event.kind !== 89 && event.kind !== BAO_COURT_ATTESTATION_KIND) {
     return { valid: false, pubkey: '', error: `Not a Kind 89 or ${BAO_COURT_ATTESTATION_KIND} attestation` };
   }
-  if (!verifyEvent(event)) {
+  if (!verifyEventFresh(event)) {
     return { valid: false, pubkey: '', error: 'Invalid Nostr event signature or id' };
   }
   if (

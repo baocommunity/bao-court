@@ -96,7 +96,7 @@
 
 import { bytesToHex } from '@noble/hashes/utils.js';
 import { sha256 } from '@noble/hashes/sha2.js';
-import { verifyEvent } from 'nostr-tools/pure';
+import { verifyEventFresh } from './eventVerify.js';
 
 import { HEX_32, isRecord } from './courtEventParseCore';
 import { quoteCounter, quoteWireUnknown, quoteWireValue } from './courtEcho';
@@ -750,7 +750,7 @@ export function escalationRequestBindingFromSignedEvent(
     id: event.id,
     sig: event.sig,
   };
-  if (!verifyEvent(plain as Parameters<typeof verifyEvent>[0])) {
+  if (!verifyEventFresh(plain)) {
     throw new CourtConfirmationTransitionError(
       'escalation request event signature does not verify: the request is not what its author signed',
     );

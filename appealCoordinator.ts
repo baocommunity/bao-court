@@ -23,7 +23,7 @@
 
 import { AppealError } from './errors';
 import type { Event as NostrEvent, Filter } from 'nostr-tools';
-import { verifyEvent } from 'nostr-tools/pure';
+import { verifyEventFresh } from './eventVerify.js';
 import {
   buildDisputeEvent,
   buildJurorCandidacyEvent,
@@ -634,7 +634,7 @@ export function createFrostAppealCoordinator(
           '#dispute': [appeal.disputeId],
         });
         for (const event of commitEvents) {
-          if (!verifyEvent(event)) continue;
+          if (!verifyEventFresh(event)) continue;
           const parsed = parseVoteCommitEvent(event);
           if (!parsed || parsed.disputeId !== appeal.disputeId) continue;
           if (!/^[0-9a-f]{64}$/.test(parsed.commitHash)) continue;
@@ -675,7 +675,7 @@ export function createFrostAppealCoordinator(
             '#dispute': [appeal.disputeId],
           });
           for (const event of revealEvents) {
-            if (!verifyEvent(event)) continue;
+            if (!verifyEventFresh(event)) continue;
             const parsed = parseVoteRevealEvent(event);
             if (!parsed || parsed.disputeId !== appeal.disputeId) continue;
             if (!parsed.outcome || !parsed.salt) continue;

@@ -22,7 +22,7 @@ escrow), and the protocol paper (`docs/FROST_COURT_ORACLE_PAPER.md`).
    --notes-file <changelog-section>` in the SAME session. A tag without a
    Release object is invisible on the Releases page (the 2026-11-10 incident:
    tags through v0.10.2 existed while the page still showed v0.7.1 — 13
-   releases back-filled). Current: **v0.10.2** (API-surface JSDoc, glossary,
+   releases back-filled). Current: **v0.18.2** (API-surface JSDoc, glossary,
    presentation kit, proofs, security definitions, economics theorems — the
    full v0.8.0→v0.10.2 arc is in `CHANGELOG.md`).
 3. **Versioning:** bug fixes → patch (`0.4.1`); new modules/capabilities or
