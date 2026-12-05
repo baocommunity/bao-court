@@ -9,6 +9,21 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [0.18.2] — 2026-12-05
+
+### Fixed — a spread event could carry a stale signature verdict
+
+`nostr-tools` memoises `verifyEvent`'s verdict on the event object under two
+`Symbol('verified')` properties, and object spread copies symbol keys. A spread
+clone with a zeroed `sig` still verified `true` in-process (measured with the
+pinned 2.x line); the same bytes over JSON failed, because JSON drops symbols.
+Every `verifyEvent` call in this package now goes through `verifyEventFresh`
+(`eventVerify.ts`), which rebuilds the seven NIP-01 fields into a plain object
+first. Over-the-wire behaviour is unchanged; in-process callers (hosts, queues,
+tests, RPC boundaries) now get a real check on the bytes they were handed.
+Regression test: `__tests__/eventVerify.test.ts`, including a test that
+documents the upstream behaviour so it is retired if nostr-tools fixes it.
+
 ## [0.18.1] — 2026-12-01
 
 ### Docs — the suite figure names the commit it measured
