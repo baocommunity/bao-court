@@ -9,6 +9,26 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [0.19.0] — 2026-12-07
+
+### Fixed — the coordinator can find court events on strfry
+
+strfry indexes **single-letter** tags. A `#appeal_type` or `#dispute` filter
+therefore returns ZERO even when matching events exist (measured live on
+Public Testnet 2026-12-07: kind-only query = 1, `#appeal_type` = 0). The
+coordinator used both, so a frost dispute was never detected and votes were
+never collected on a strfry relay.
+
+`fetchRelayEvents` now strips multi-letter tag filters from the relay filter and
+applies them **client-side** (every predicate must match). Single-letter filters
+(`#e`, `#p`, `#d`, `#m`, `#t`) stay server-side. Regression tests use a
+production-shaped fake pool that ignores multi-letter filters and prove a FROST
+dispute is detected while a non-FROST 38025 is rejected.
+
+**Consumer impact:** no API change. Hosts that inject a relay pool get the fixed
+behaviour automatically; a host that had been working around the empty result
+can drop the workaround.
+
 ## [0.18.2] — 2026-12-05
 
 ### Fixed — a spread event could carry a stale signature verdict

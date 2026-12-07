@@ -413,9 +413,28 @@ export function createFrostAppealCoordinator(
     if (config.relayUrls.length === 0 || !config.relayPool) {
       return [];
     }
-    const filter: Filter = { kinds, limit: 200, ...filters };
+    // strfry indexes single-letter tags. A `#appeal_type` / `#dispute` filter
+    // returns ZERO even when matching events exist (measured live 2026-12-07:
+    // kind-only = 1, `#appeal_type` = 0). Strip multi-letter tag filters and
+    // apply them client-side; never silently return an empty set.
+    const serverFilters: Record<string, unknown> = { ...filters };
+    const clientPredicates: Array<(event: NostrEvent) => boolean> = [];
+    for (const [key, value] of Object.entries(filters)) {
+      if (key.startsWith('#') && key.length > 2 && Array.isArray(value)) {
+        delete serverFilters[key];
+        const tagName = key.slice(1);
+        const accepted = value.map((v) => String(v));
+        clientPredicates.push((event) =>
+          event.tags.some((tag) => tag[0] === tagName && accepted.includes(tag[1] ?? '')),
+        );
+      }
+    }
+    const filter = { kinds, limit: 200, ...serverFilters } as Filter;
     try {
-      return await config.relayPool.querySync(config.relayUrls, filter) as unknown as NostrEvent[];
+      const events = await config.relayPool.querySync(config.relayUrls, filter) as unknown as NostrEvent[];
+      return clientPredicates.length === 0
+        ? events
+        : events.filter((event) => clientPredicates.every((match) => match(event)));
     } catch (err) {
       console.warn('[FrostAppealCoordinator] Relay fetch error:', err);
       return [];
