@@ -262,19 +262,24 @@ describe('FrostAppealCoordinator', () => {
     });
 
     const disputeEvent = finalizeEvent(disputeTemplate, challengerPrivkey);
+    // A non-FROST 38025 must still be rejected by the CLIENT-side tag filter.
+    const nonFrostEvent = finalizeEvent({
+      ...disputeTemplate,
+      tags: disputeTemplate.tags.filter((t) => t[0] !== 'appeal_type'),
+    }, randomBytes(32));
 
-    // Host-injected relay transport serving exactly one dispute event, so
-    // tick() drives the genuine fetch → detect → emit pipeline (the same
-    // seam a nostr-tools SimplePool satisfies in production).
+    // strfry returns ZERO for multi-letter tag filters (`#appeal_type`), so the
+    // production-shaped pool ignores those filters and returns by kind only.
+    // The coordinator must filter `appeal_type=frost` client-side.
+    let lastFilter: Record<string, unknown> | null = null;
     const fakeRelayPool: FrostRelayPool = {
       publish: () => [Promise.resolve()],
-      querySync: async (_relayUrls, filter) =>
-        // Mirror production's full dispute-fetch filter (kind AND appeal_type
-        // tag): a regression dropping either clause must fail here.
-        filter.kinds?.includes(BAO_COURT_DISPUTE_KIND) &&
-        filter['#appeal_type']?.includes('frost')
-          ? [disputeEvent]
-          : [],
+      querySync: async (_relayUrls, filter) => {
+        lastFilter = filter as unknown as Record<string, unknown>;
+        return filter.kinds?.includes(BAO_COURT_DISPUTE_KIND)
+          ? [disputeEvent, nonFrostEvent]
+          : [];
+      },
     };
 
     const coordinator = createFrostAppealCoordinator({
@@ -295,6 +300,8 @@ describe('FrostAppealCoordinator', () => {
     expect(detectedEvents).toHaveLength(1);
     expect(detectedEvents[0]?.disputeId).toBe(disputeEvent.id);
     expect(detectedEvents[0]?.marketId).toBe(marketId);
+    // The multi-letter filter was stripped from the RELAY filter, not ignored.
+    expect(lastFilter?.['#appeal_type']).toBeUndefined();
 
     const active = coordinator.getActiveAppeals();
     expect(active).toHaveLength(1);
