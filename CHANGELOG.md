@@ -9,6 +9,38 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [0.20.0] — 2026-12-08
+
+### Added — chunk-aware pool commitment (V2 pools)
+
+`liquidPoolCommitment.ts` is the canonical off-chain half of the Liquid pool
+covenant's oracle digest. V1 (`outcomeCommitment`) is preserved byte-for-byte.
+V2 (`poolChunkCommitment`) binds the chunk's previous outpoint, the full-plan
+root, the chunk payout root, the fee flag and the network-fee tail, so a
+signature is valid for exactly one chunk:
+
+```
+sha256(prefix ‖ txidInternal(32) ‖ vout(4) ‖ fullPlanRoot(32)
+       ‖ chunkRoot(32) ‖ collectFee(1) ‖ networkFeeSats(8))
+```
+
+The module also ships the structured signer wire (`kind:
+'liquid-chunk-outcome'`), a fail-closed validator, and
+`poolChunkSignBindingKey`, which appends the chunk id to the signer's
+`(kind, target, rail, action, planId)` binding so each chunk of one plan gets
+its own signature instead of a `BINDING_CONFLICT`.
+
+The txid is reversed from display to internal order by default — the covenant
+hashes `jet::current_prev_outpoint`'s raw bytes, and the same latent bug was
+already fixed once in `BaoScalarPoolEscrow`. Non-palindromic vectors lock it.
+
+**Consumer impact (host, after vendor sync):** the signer service must accept
+`liquid-chunk-outcome`, recompute with `poolChunkSignCommitment`, and include
+the chunk id in both `bindingKey` and `settlementFamilyKey`; the API client
+sends the new structured request. V2 chunk settlements stop being
+single-key-only. No existing V1 commitment, attestation message or event kind
+changes. Details: `docs/CHUNKED-POOL-COMMITMENT.md`.
+
 ## [0.19.0] — 2026-12-07
 
 ### Fixed — the coordinator can find court events on strfry
