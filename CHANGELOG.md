@@ -9,6 +9,17 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [0.22.0] — 2026-12-09
+
+### Changed — the round-key resolver receives the dispute context
+
+`resolveJurorRoundKeys` is now called with `{ disputeId, round, selected }`
+instead of just the roster. A host resolving the real-to-round map from a
+per-dispute registry (the API's `court_round_keys`) cannot guess the case from
+the roster alone. No wire change; the coordinator still calls it once per round
+and never publishes the result. Existing zero-argument test hooks remain
+assignable.
+
 ## [0.21.0] — 2026-12-09
 
 ### Added — v2 pseudonymous ballots (A′)

@@ -22,7 +22,8 @@ escrow), and the protocol paper (`docs/FROST_COURT_ORACLE_PAPER.md`).
    --notes-file <changelog-section>` in the SAME session. A tag without a
    Release object is invisible on the Releases page (the 2026-11-10 incident:
    tags through v0.10.2 existed while the page still showed v0.7.1 — 13
-   releases back-filled). Current: **v0.21.0** (v2 pseudonymous ballots:
+   releases back-filled). Current: **v0.22.0** (round-key resolver carries the
+   dispute context; v2 pseudonymous ballots:
    no public roster index, round-key author, host-injected mapping; v1
    unchanged). Previous v0.20.0: chunk-aware V2 pool commitment:
    `poolChunkCommitment` binds the chunk outpoint, full-plan root, chunk root,
