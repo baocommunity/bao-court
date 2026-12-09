@@ -246,7 +246,7 @@ export function parseDkgCommitmentEvent(
  */
 export function parseVoteCommitEvent(
   event: NostrEventLike,
-): { disputeId: string; jurorIdx: number; pubkey: string; commitHash: string } | null {
+): { disputeId: string; jurorIdx?: number; pubkey: string; commitHash: string; v2: boolean } | null {
   if (event.kind !== BAO_COURT_VOTE_COMMIT_KIND || !event.pubkey || !isNostrId(event.pubkey)) return null;
   try {
     const content = parseContentObject(event.content);
@@ -254,13 +254,18 @@ export function parseVoteCommitEvent(
     const disputeTag = findTag(event.tags, 'dispute');
     const jurorTag = findTag(event.tags, 'juror');
     const commitTag = findTag(event.tags, 'commit');
+    const v2 = findTag(event.tags, 'v')?.[1] === '2';
+    // A v2 ballot must NOT carry a roster index: the index is what links a
+    // vote to the public 39002 roster.
+    if (v2 && jurorTag) return null;
     const jurorIdx = parsePositiveInt(jurorTag?.[1] ?? content.jurorIdx);
-    if (jurorIdx === null) return null;
+    if (!v2 && jurorIdx === null) return null;
     return {
       disputeId: disputeTag?.[1] ?? String(content.disputeId ?? ''),
-      jurorIdx,
+      ...(v2 ? {} : { jurorIdx: jurorIdx! }),
       pubkey: event.pubkey!,
       commitHash: commitTag?.[1] ?? String(content.commitHash ?? ''),
+      v2,
     };
   } catch {
     return null;
@@ -270,12 +275,13 @@ export function parseVoteCommitEvent(
 /**
  * Parse a Kind 39014 vote-reveal event.
  *
- * @returns `{ disputeId, jurorIdx, pubkey, outcome, salt }`, or `null` when
- *          the kind, author pubkey, or juror index is invalid. Never throws.
+ * @returns `{ disputeId, jurorIdx?, pubkey, outcome, salt, commitEventId?, v2 }`,
+ *          or `null` when the kind, author pubkey, or (v1) juror index is
+ *          invalid. Never throws.
  */
 export function parseVoteRevealEvent(
   event: NostrEventLike,
-): { disputeId: string; jurorIdx: number; pubkey: string; outcome: string; salt: string } | null {
+): { disputeId: string; jurorIdx?: number; pubkey: string; outcome: string; salt: string; commitEventId?: string; v2: boolean } | null {
   if (event.kind !== BAO_COURT_VOTE_REVEAL_KIND || !event.pubkey || !isNostrId(event.pubkey)) return null;
   try {
     const content = parseContentObject(event.content);
@@ -284,14 +290,24 @@ export function parseVoteRevealEvent(
     const jurorTag = findTag(event.tags, 'juror');
     const outcomeTag = findTag(event.tags, 'outcome');
     const saltTag = findTag(event.tags, 'salt');
+    const v2 = findTag(event.tags, 'v')?.[1] === '2';
+    if (v2 && jurorTag) return null;
     const jurorIdx = parsePositiveInt(jurorTag?.[1] ?? content.jurorIdx);
-    if (jurorIdx === null) return null;
+    if (!v2 && jurorIdx === null) return null;
+    // v2 reveal must name the commit event it answers.
+    const commitEventId = v2
+      ? (event.tags.find((t) => t[0] === 'e' && t[3] === 'commit')?.[1]
+        ?? event.tags.find((t) => t[0] === 'commit_event')?.[1])
+      : undefined;
+    if (v2 && !commitEventId) return null;
     return {
       disputeId: disputeTag?.[1] ?? String(content.disputeId ?? ''),
-      jurorIdx,
+      ...(v2 ? {} : { jurorIdx: jurorIdx! }),
       pubkey: event.pubkey,
       outcome: outcomeTag?.[1] ?? String(content.outcome ?? ''),
       salt: saltTag?.[1] ?? String(content.salt ?? ''),
+      ...(commitEventId ? { commitEventId } : {}),
+      v2,
     };
   } catch {
     return null;

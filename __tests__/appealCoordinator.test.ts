@@ -244,6 +244,114 @@ describe('FrostAppealCoordinator', () => {
     coordinator.stop();
   });
 
+  it('tallies v2 ballots from registered round keys with no public roster index', async () => {
+    const marketId = randomBytes(32).toString('hex');
+    const disputeId = randomBytes(32).toString('hex');
+
+    const seats = Array.from({ length: 4 }, (_, i) => {
+      const real = generateSecretKey();
+      const round = generateSecretKey();
+      return {
+        idx: i + 1,
+        realSeckey: real,
+        realPubkey: getPublicKey(real),
+        roundSeckey: round,
+        roundPubkey: getPublicKey(round),
+        juror: makeJuror({ nostrPubkey: getPublicKey(real), stakeCapacitySats: 500_000 }),
+      };
+    });
+    const mapping = new Map(seats.map((s) => [s.realPubkey, s.roundPubkey]));
+    const seatByReal = new Map(seats.map((s) => [s.realPubkey, s]));
+
+    let commits: ReturnType<typeof finalizeEvent>[] = [];
+    let reveals: ReturnType<typeof finalizeEvent>[] = [];
+    const pool: FrostRelayPool = {
+      publish: () => [Promise.resolve()],
+      querySync: async (_urls, filter) => {
+        if (filter.kinds?.includes(39004)) return commits;
+        if (filter.kinds?.includes(39014)) return reveals;
+        return [];
+      },
+    };
+
+    const coordinator = createFrostAppealCoordinator({
+      relayUrls: ['wss://fake.example'],
+      relayPool: pool,
+      environment: 'test',
+      simulateVotes: false,
+      timings: TEST_APPEAL_TIMINGS,
+      jurySize: 3,
+      backupCount: 1,
+      resolveJurorRoundKeys: async () => mapping,
+      signer: async (event) => finalizeEvent(event, randomBytes(32)) as unknown as ReturnType<typeof finalizeEvent>,
+    });
+
+    const appeal: FrostAppealState = {
+      disputeId,
+      marketId,
+      disputeCase: {
+        disputeId,
+        marketId,
+        challengerPubkey: randomBytes(32).toString('hex'),
+        respondentPubkey: randomBytes(32).toString('hex'),
+        evidenceHashes: [],
+        proposedOutcome: 'YES',
+      },
+      resolutionTimestamp: Math.floor(Date.now() / 1000) - 10_000,
+      phase: 'pending',
+      candidacies: new Map(),
+      voteCommits: new Map(),
+      voteReveals: new Map(),
+      selectionAttempts: 0,
+      excludedSelectedPubkeys: [],
+      reselectionDeadline: Math.floor(Date.now() / 1000) + 10_000,
+    };
+    for (const seat of seats) appeal.candidacies.set(seat.realPubkey, seat.juror);
+    coordinator.addAppeal(appeal);
+
+    for (let i = 0; i < 4; i++) await coordinator.tick();
+    const selected = coordinator.getActiveAppeals()[0]!.selectedJurors!;
+    expect(selected).toHaveLength(3);
+
+    for (const juror of selected) {
+      const seat = seatByReal.get(juror.nostrPubkey)!;
+      const salt = randomBytes(16).toString('hex');
+      const commitHash = hashCommit('NO', salt);
+      const commit = finalizeEvent(buildVoteCommitEvent({
+        disputeId,
+        privacy: 'v2',
+        attempt: 1,
+        round: 1,
+        commitHash,
+      }), seat.roundSeckey);
+      const reveal = finalizeEvent(buildVoteRevealEvent({
+        disputeId,
+        privacy: 'v2',
+        attempt: 1,
+        round: 1,
+        commitHash,
+        commitEventId: commit.id,
+        outcome: 'NO',
+        salt,
+      }), seat.roundSeckey);
+      // Privacy invariant: no public roster index on either ballot.
+      expect(commit.tags.some((t) => t[0] === 'juror')).toBe(false);
+      expect(reveal.tags.some((t) => t[0] === 'juror')).toBe(false);
+      commits.push(commit);
+      reveals.push(reveal);
+    }
+
+    for (let i = 0; i < 8; i++) await coordinator.tick();
+
+    const settled = coordinator.getActiveAppeals()[0]!;
+    expect(settled.phase).toBe('settled');
+    expect(settled.verdictOutcome).toBe('NO');
+    expect(settled.attestation?.outcome).toBe('NO');
+    // The tally maps the round keys back to the real roster slots.
+    expect(settled.voteCommits.size).toBe(3);
+    expect(settled.voteReveals.size).toBe(3);
+  });
+
   it('detects a published FROST dispute event and starts tracking it', async () => {
     const nowSec = Math.floor(Date.now() / 1000);
     const marketId = 'm-coord-2';
