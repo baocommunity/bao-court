@@ -22,7 +22,10 @@ escrow), and the protocol paper (`docs/FROST_COURT_ORACLE_PAPER.md`).
    --notes-file <changelog-section>` in the SAME session. A tag without a
    Release object is invisible on the Releases page (the 2026-11-10 incident:
    tags through v0.10.2 existed while the page still showed v0.7.1 — 13
-   releases back-filled). Current: **v0.19.0** (strfry multi-letter tag
+   releases back-filled). Current: **v0.20.0** (chunk-aware V2 pool commitment:
+   `poolChunkCommitment` binds the chunk outpoint, full-plan root, chunk root,
+   fee flag and network-fee tail; the `liquid-chunk-outcome` signer wire and
+   per-chunk binding key ship with it). Prior: v0.19.0 (strfry multi-letter tag
    filters applied client-side; API-surface JSDoc, glossary,
    presentation kit, proofs, security definitions, economics theorems — the
    full v0.8.0→v0.10.2 arc is in `CHANGELOG.md`).
