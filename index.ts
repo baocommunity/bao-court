@@ -740,6 +740,33 @@ export {
   type AttestationV2Field,
 } from './crypto';
 
+export {
+  BAOLQ_DOMAIN_V1,
+  BAOLQ_DOMAIN_V2,
+  BAO_POOL_ESCROW_V2_CONTRACT,
+  POOL_COMMIT_PREFIX_MAX_BYTES,
+  POOL_CHUNK_SIGN_KIND,
+  poolCommitPrefix,
+  poolRootBE,
+  outcomeCommitment,
+  poolClaimCommitment,
+  poolRefundCommitment,
+  poolChunkOutpointBytes,
+  poolChunkId,
+  poolChunkCommitment,
+  poolChunkCommitmentForTable,
+  verifyPoolChunkSignature,
+  assertPoolChunkSignRequest,
+  poolChunkSignCommitment,
+  poolChunkSignBindingKey,
+  type PoolPayoutSlot,
+  type PoolChunkOutpoint,
+  type PoolOutcomeCommitmentParams,
+  type PoolChunkCommitmentParams,
+  type PoolChunkSignFields,
+  type PoolChunkSignRequest,
+} from './liquidPoolCommitment';
+
 // ─── Unified error taxonomy (v0.10.1) ────────────────────────────────────────
 
 export {
