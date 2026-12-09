@@ -225,9 +225,11 @@ export interface FrostAppealCoordinatorConfig {
    * coordinator uses it only to authorise a vote author and map it back to a
    * roster slot. Absent/empty means v1-only (real-key votes still tally).
    */
-  readonly resolveJurorRoundKeys?: (
-    selected: readonly SelectedJuror[],
-  ) => Promise<ReadonlyMap<string, string> | null>;
+  readonly resolveJurorRoundKeys?: (params: {
+    disputeId: string;
+    round: number;
+    selected: readonly SelectedJuror[];
+  }) => Promise<ReadonlyMap<string, string> | null>;
 }
 
 /**
@@ -689,7 +691,11 @@ export function createFrostAppealCoordinator(
         // dispute enter the tally.
         if (config.resolveJurorRoundKeys && !appeal.roundKeyByJuror) {
           try {
-            const map = await config.resolveJurorRoundKeys(appeal.selectedJurors);
+            const map = await config.resolveJurorRoundKeys({
+              disputeId: appeal.disputeId,
+              round: 1,
+              selected: appeal.selectedJurors,
+            });
             appeal.roundKeyByJuror = new Map(map ?? []);
             appeal.roundKeyByRound = new Map(
               [...appeal.roundKeyByJuror].map(([real, round]) => [round, real]),
