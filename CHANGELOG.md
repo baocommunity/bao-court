@@ -9,6 +9,29 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [0.21.0] — 2026-12-09
+
+### Added — v2 pseudonymous ballots (A′)
+
+Kind 39004/39014 can now be published as **v2 ballots**: no `juror` index in
+tags or content, author = a registered per-case **round key**, a
+content-addressed `d` tag, and a reveal that names the exact commit event it
+answers. The coordinator accepts a host-injected
+`resolveJurorRoundKeys(selected) → Map<realPubkey, roundPubkey>`, authorises the
+round-key author, and maps the ballot back to its roster slot for the tally.
+The mapping is **never published**; a public verifier still checks the signature,
+the commit→reveal hash and the verdict hash, but cannot prove roster membership
+or distinct slots without it.
+
+v1 ballots are unchanged (real key + `juror` index). A mixed roster tallies:
+`resolveVoteSlot` accepts either form. Parsers return `jurorIdx?` plus `v2`;
+a v2 event that carries a `juror` tag is rejected.
+
+**Consumer impact:** new optional config `resolveJurorRoundKeys`; the vote
+parsers' `jurorIdx` is optional and they return `v2`; the builders accept
+`privacy: 'v2'` (+ `attempt`, `round`, `commitEventId`, `commitHash` for the
+reveal). Existing v1 callers are unchanged.
+
 ## [0.20.0] — 2026-12-08
 
 ### Added — chunk-aware pool commitment (V2 pools)

@@ -85,17 +85,30 @@ interface DkgCommitmentParams {
 
 interface VoteCommitParams {
   readonly disputeId: string;
-  readonly jurorIdx: number;
+  /** v1 only; v2 ballots must not carry a roster index. */
+  readonly jurorIdx?: number;
   readonly commitHash: string; // SHA256(outcome || salt)
   readonly publisherPubkey?: string;
+  /** 'v2' = pseudonymous ballot: author is a registered round key. */
+  readonly privacy?: 'v1' | 'v2';
+  readonly attempt?: number;
+  readonly round?: number;
 }
 
 interface VoteRevealParams {
   readonly disputeId: string;
-  readonly jurorIdx: number;
+  /** v1 only; v2 ballots must not carry a roster index. */
+  readonly jurorIdx?: number;
   readonly outcome: string;
   readonly salt: string;
   readonly publisherPubkey?: string;
+  readonly privacy?: 'v1' | 'v2';
+  readonly attempt?: number;
+  readonly round?: number;
+  /** v2: the commit event this reveal answers. */
+  readonly commitEventId?: string;
+  /** v2: the commit hash (d-tag + binding). */
+  readonly commitHash?: string;
 }
 
 interface FrostCommitParams {
@@ -346,14 +359,29 @@ export function buildDkgCommitmentEvent(
  * @returns An unsigned `EventTemplate` (kind 39004); no I/O, no signing.
  */
 export function buildVoteCommitEvent(params: VoteCommitParams): EventTemplate {
-  const tags: string[][] = [
-    dTag(params.disputeId, params.jurorIdx),
-    ['e', params.disputeId, '', 'root'],
-    ['dispute', params.disputeId],
-    ['juror', String(params.jurorIdx)],
-    ['commit', params.commitHash],
-    ['alt', `BAO Court vote commit from juror ${params.jurorIdx}`],
-  ];
+  const v2 = params.privacy === 'v2';
+  if (!v2 && params.jurorIdx === undefined) {
+    throw new Error('buildVoteCommitEvent: v1 requires jurorIdx');
+  }
+  const tags: string[][] = v2
+    ? [
+        dTag(params.disputeId, `${params.attempt ?? 1}:${params.commitHash}`),
+        ['e', params.disputeId, '', 'root'],
+        ['dispute', params.disputeId],
+        ['commit', params.commitHash],
+        ['round', String(params.round ?? 1)],
+        ['lane', 'frost'],
+        ['v', '2'],
+        ['alt', 'BAO Court v2 vote commit'],
+      ]
+    : [
+        dTag(params.disputeId, params.jurorIdx),
+        ['e', params.disputeId, '', 'root'],
+        ['dispute', params.disputeId],
+        ['juror', String(params.jurorIdx)],
+        ['commit', params.commitHash],
+        ['alt', `BAO Court vote commit from juror ${params.jurorIdx}`],
+      ];
   if (params.publisherPubkey) {
     tags.push(['p', params.publisherPubkey]);
   }
@@ -361,11 +389,18 @@ export function buildVoteCommitEvent(params: VoteCommitParams): EventTemplate {
     kind: BAO_COURT_VOTE_COMMIT_KIND,
     created_at: nowSeconds(),
     tags,
-    content: JSON.stringify({
-      disputeId: params.disputeId,
-      jurorIdx: params.jurorIdx,
-      commitHash: params.commitHash,
-    }),
+    content: JSON.stringify(v2
+      ? {
+          disputeId: params.disputeId,
+          commitHash: params.commitHash,
+          round: String(params.round ?? 1),
+          v: 2,
+        }
+      : {
+          disputeId: params.disputeId,
+          jurorIdx: params.jurorIdx,
+          commitHash: params.commitHash,
+        }),
   };
 }
 
@@ -378,15 +413,35 @@ export function buildVoteCommitEvent(params: VoteCommitParams): EventTemplate {
  * @returns An unsigned `EventTemplate` (kind 39014); no I/O, no signing.
  */
 export function buildVoteRevealEvent(params: VoteRevealParams): EventTemplate {
-  const tags: string[][] = [
-    dTag(params.disputeId, params.jurorIdx),
-    ['e', params.disputeId, '', 'root'],
-    ['dispute', params.disputeId],
-    ['juror', String(params.jurorIdx)],
-    ['outcome', params.outcome],
-    ['salt', params.salt],
-    ['alt', `BAO Court vote reveal from juror ${params.jurorIdx}`],
-  ];
+  const v2 = params.privacy === 'v2';
+  if (!v2 && params.jurorIdx === undefined) {
+    throw new Error('buildVoteRevealEvent: v1 requires jurorIdx');
+  }
+  if (v2 && (!params.commitEventId || !params.commitHash)) {
+    throw new Error('buildVoteRevealEvent: v2 requires commitEventId and commitHash');
+  }
+  const tags: string[][] = v2
+    ? [
+        dTag(params.disputeId, `${params.attempt ?? 1}:${params.commitHash}`),
+        ['e', params.commitEventId!, '', 'commit'],
+        ['dispute', params.disputeId],
+        ['commit', params.commitHash!],
+        ['outcome', params.outcome],
+        ['salt', params.salt],
+        ['round', String(params.round ?? 1)],
+        ['lane', 'frost'],
+        ['v', '2'],
+        ['alt', 'BAO Court v2 vote reveal'],
+      ]
+    : [
+        dTag(params.disputeId, params.jurorIdx),
+        ['e', params.disputeId, '', 'root'],
+        ['dispute', params.disputeId],
+        ['juror', String(params.jurorIdx)],
+        ['outcome', params.outcome],
+        ['salt', params.salt],
+        ['alt', `BAO Court vote reveal from juror ${params.jurorIdx}`],
+      ];
   if (params.publisherPubkey) {
     tags.push(['p', params.publisherPubkey]);
   }
@@ -394,12 +449,21 @@ export function buildVoteRevealEvent(params: VoteRevealParams): EventTemplate {
     kind: BAO_COURT_VOTE_REVEAL_KIND,
     created_at: nowSeconds(),
     tags,
-    content: JSON.stringify({
-      disputeId: params.disputeId,
-      jurorIdx: params.jurorIdx,
-      outcome: params.outcome,
-      salt: params.salt,
-    }),
+    content: JSON.stringify(v2
+      ? {
+          disputeId: params.disputeId,
+          outcome: params.outcome,
+          salt: params.salt,
+          commitHash: params.commitHash,
+          round: String(params.round ?? 1),
+          v: 2,
+        }
+      : {
+          disputeId: params.disputeId,
+          jurorIdx: params.jurorIdx,
+          outcome: params.outcome,
+          salt: params.salt,
+        }),
   };
 }
 

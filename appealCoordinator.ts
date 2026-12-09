@@ -108,6 +108,14 @@ export interface FrostAppealState {
    *  simulated copy of the commit (test-only). */
   voteReveals: Map<number, { outcome: string; salt: string; eventId?: string; pubkey?: string }>;
   /**
+   * v2 pseudonymous ballots: real juror pubkey → registered round pubkey,
+   * supplied by the host. Never published; used only to authorise a ballot and
+   * map it back to the roster slot for the tally.
+   */
+  roundKeyByJuror?: Map<string, string>;
+  /** v2 reverse map: round pubkey → real juror pubkey. */
+  roundKeyByRound?: Map<string, string>;
+  /**
    * The tally winner (the Court's verdict) — the ONLY outcome the signing
    * round may attest. The challenger's `proposedOutcome` is a claim, not a
    * decision; signing it instead of the verdict would let the court attest
@@ -211,6 +219,15 @@ export interface FrostAppealCoordinatorConfig {
    * matching allow-list entry, settlement fails closed.
    */
   readonly empaneledGroupKeys?: readonly string[];
+  /**
+   * v2 ballots: resolve the selected roster's registered round pubkeys as
+   * `realJurorPubkey → roundPubkey`. Host-injected and NEVER published; the
+   * coordinator uses it only to authorise a vote author and map it back to a
+   * roster slot. Absent/empty means v1-only (real-key votes still tally).
+   */
+  readonly resolveJurorRoundKeys?: (
+    selected: readonly SelectedJuror[],
+  ) => Promise<ReadonlyMap<string, string> | null>;
 }
 
 /**
@@ -407,6 +424,26 @@ export function createFrostAppealCoordinator(
       console.warn('[FrostAppealCoordinator] No relay acknowledged event:', signed.id);
     }
     return signed;
+  }
+
+  /**
+   * Map a vote author to its selected roster slot.
+   *  - v1: the event carries `juror idx` and the author is the real key.
+   *  - v2: no idx; the author is the registered round key, mapped by the host.
+   */
+  function resolveVoteSlot(
+    appeal: FrostAppealState,
+    parsed: { jurorIdx?: number; pubkey: string },
+  ): SelectedJuror | undefined {
+    const selected = appeal.selectedJurors;
+    if (!selected) return undefined;
+    if (parsed.jurorIdx !== undefined) {
+      const juror = selected.find((j) => j.idx === parsed.jurorIdx);
+      return juror && juror.nostrPubkey === parsed.pubkey ? juror : undefined;
+    }
+    const real = appeal.roundKeyByRound?.get(parsed.pubkey);
+    if (!real) return undefined;
+    return selected.find((j) => j.nostrPubkey === real);
   }
 
   async function fetchRelayEvents(kinds: number[], filters: Partial<Filter> = {}): Promise<NostrEvent[]> {
@@ -648,7 +685,21 @@ export function createFrostAppealCoordinator(
         }
 
         // Real path: only signature-verified Kind 39004 commits authored by
-        // a selected juror for THIS dispute enter the tally.
+        // a selected juror (v1) or its registered round key (v2) for THIS
+        // dispute enter the tally.
+        if (config.resolveJurorRoundKeys && !appeal.roundKeyByJuror) {
+          try {
+            const map = await config.resolveJurorRoundKeys(appeal.selectedJurors);
+            appeal.roundKeyByJuror = new Map(map ?? []);
+            appeal.roundKeyByRound = new Map(
+              [...appeal.roundKeyByJuror].map(([real, round]) => [round, real]),
+            );
+          } catch {
+            // No mapping: v2 ballots cannot be authorised; v1 still tallies.
+            appeal.roundKeyByJuror = new Map();
+            appeal.roundKeyByRound = new Map();
+          }
+        }
         const commitEvents = await fetchRelayEvents([KIND_VOTE], {
           '#dispute': [appeal.disputeId],
         });
@@ -657,16 +708,16 @@ export function createFrostAppealCoordinator(
           const parsed = parseVoteCommitEvent(event);
           if (!parsed || parsed.disputeId !== appeal.disputeId) continue;
           if (!/^[0-9a-f]{64}$/.test(parsed.commitHash)) continue;
-          const juror = appeal.selectedJurors.find((j) => j.idx === parsed.jurorIdx);
-          if (!juror || juror.nostrPubkey !== parsed.pubkey) continue;
-          const existing = appeal.voteCommits.get(parsed.jurorIdx);
+          const juror = resolveVoteSlot(appeal, parsed);
+          if (!juror) continue;
+          const existing = appeal.voteCommits.get(juror.idx);
           if (existing && existing.commitHash !== parsed.commitHash) {
             // Equivocation: two different commits from the same selected
             // juror. Fail closed — abort the attempt, never pick one.
             maybeReselect(appeal, 'vote_equivocation', new AppealError('conflicting vote commits'));
             break;
           }
-          appeal.voteCommits.set(parsed.jurorIdx, {
+          appeal.voteCommits.set(juror.idx, {
             outcome: '',
             salt: '',
             commitHash: parsed.commitHash,
@@ -698,13 +749,15 @@ export function createFrostAppealCoordinator(
             const parsed = parseVoteRevealEvent(event);
             if (!parsed || parsed.disputeId !== appeal.disputeId) continue;
             if (!parsed.outcome || !parsed.salt) continue;
-            const juror = appeal.selectedJurors.find((j) => j.idx === parsed.jurorIdx);
-            if (!juror || juror.nostrPubkey !== parsed.pubkey) continue;
-            const commit = appeal.voteCommits.get(parsed.jurorIdx);
+            const juror = resolveVoteSlot(appeal, parsed);
+            if (!juror) continue;
+            const commit = appeal.voteCommits.get(juror.idx);
             if (!commit) continue;
+            // v2: the reveal must answer THIS commit event, not another one.
+            if (parsed.v2 && parsed.commitEventId !== commit.eventId) continue;
             const expectedCommit = commit.commitHash ?? hashCommit(commit.outcome, commit.salt);
             if (hashCommit(parsed.outcome, parsed.salt) !== expectedCommit) continue;
-            appeal.voteReveals.set(parsed.jurorIdx, {
+            appeal.voteReveals.set(juror.idx, {
               outcome: parsed.outcome,
               salt: parsed.salt,
               eventId: event.id,
