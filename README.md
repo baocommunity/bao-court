@@ -3,8 +3,8 @@
 [![CI](https://github.com/baocommunity/bao-court/actions/workflows/ci.yml/badge.svg)](https://github.com/baocommunity/bao-court/actions/workflows/ci.yml)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL--3.0-blue.svg)](LICENSE.txt)
 
-BAO Court is a **FROST threshold oracle** for dispute resolution. A randomly
-selected jury runs distributed key generation (DKG), votes under
+BAO Court is a **FROST threshold oracle** for dispute resolution. A
+lottery-selected jury runs distributed key generation (DKG), votes under
 commit/reveal, and produces a **threshold Schnorr attestation** over the
 final verdict that any third party can verify against the Court's group
 public key. The Court is the *authority* layer only: it decides outcomes and
@@ -16,8 +16,8 @@ contains no UI, no networking of its own beyond event builders/parsers, and
 no persistence — hosts inject clocks, storage, and transport.
 
 **Provenance.** This is the canonical public home of the BAO Court
-package. It is developed alongside the `baocommunity/bao.markets`
-reference implementation and published here under the AGPL-3.0.
+package. It is developed alongside the BAO Markets reference implementation
+and published here under the AGPL-3.0.
 
 **Paper.** The protocol paper — architecture, math, security analysis, related
 work, scope of verification, and production gates — is
@@ -46,14 +46,9 @@ verdict, confirmation, cohort, keeper, fail-closed, purity — is defined in
 | [`CRYPTO_AUDIT.md`](docs/CRYPTO_AUDIT.md) | cryptography literature audit — design choices vs the FROST literature, dispositions |
 | [`CROSS_CHECK.md`](docs/CROSS_CHECK.md) | the claim→proof index: every documented claim mapped to the test/bench/model-check/fixture that proves it (`scripts/cross-check.mjs` machine-verifies it) |
 | [`EVALUATION.md`](docs/EVALUATION.md) | the paper's evaluation chapter as a standalone artifact (parity, model checking, benchmarks, audit program) |
-| [`REVIEWS_INDEX.md`](docs/REVIEWS_INDEX.md) | **the map of the whole self-verification campaign**: every review/simulation round in order (improvement rounds 1–4, symposium 5–21, the external reviews, review rounds 2–7), the eight-class failure taxonomy, and every headline number with the artifact that produced it |
-| [`REVIEW_SIMULATION.md`](docs/REVIEW_SIMULATION.md) | external-review simulation: reviewer findings and dispositions |
-| [`REVIEW_ROUND_2.md`](docs/REVIEW_ROUND_2.md) | round-2 audit: does each shipped fix answer the reviewer's objection? verdicts, new issues, and what round 3 still owes |
-| [`REVIEW_ROUND_3.md`](docs/REVIEW_ROUND_3.md) | round-3 audit: attacks the surface the round-2 fixes created (escalate witness, economic cap, deterministic budget, witness×finality) — findings, shipped fixes, registered residuals |
-| [`REVIEW_ROUND_4.md`](docs/REVIEW_ROUND_4.md) | round-4 audit: the v0.13.0 surface from the inside (per-round bond, derived ladder bound, decay pairing, host churn cap) — 2 exploitable fixed, 10 registered |
-| [`REVIEW_ROUND_5.md`](docs/REVIEW_ROUND_5.md) | round-5 audit: the round-4 closures attacked on their own premise — the challenge pool had no uniqueness (r38-1), one payment bought unlimited standing |
-| [`REVIEW_ROUND_6.md`](docs/REVIEW_ROUND_6.md) | round-6 audit: the entries that **spend a rung** re-derived nothing — 2 exploitable fixed, the 490-state legal-state hunt, and the ownership (preemption) residual |
-| [`TESTING_GUIDE.md`](docs/TESTING_GUIDE.md) | how the test suite is organized; how to add tests the house way |
+| [`PSEUDONYMOUS_BALLOTS.md`](docs/PSEUDONYMOUS_BALLOTS.md) | v2 pseudonymous ballots: per-round keys, host-injected roster mapping, wire format, lifecycle, and privacy limits |
+| [`REVIEWS_INDEX.md`](docs/REVIEWS_INDEX.md) | index of the protocol review rounds and verification artifacts |
+| [`TESTING_GUIDE.md`](docs/TESTING_GUIDE.md) | how the test suite is organized; how to add tests |
 | [`benchmarks/SCALE_CAMPAIGN.md`](docs/benchmarks/SCALE_CAMPAIGN.md) | the large-corpus campaign: **1,187,000** seeded cases / **3,745,566** assertions across nine campaigns (incl. the witness-aware model-check tables) and what the sizes buy statistically |
 | [`PER_ROUND_BOND.md`](docs/PER_ROUND_BOND.md) | the v0.13 escalation bond: a **consumption** test per rung (`ΔC_R = 3^R b₀`), the compatibility matrix, the derived ladder cap and flip round |
 | [`MULTI_PROCESS_CEREMONY.md`](docs/MULTI_PROCESS_CEREMONY.md) | the ceremony across N real OS processes (kill/replay chaos, plus a **Byzantine relay**: reorder, drop, split-view, replay, silence) — and, in the same words, what localhost does **not** prove |
@@ -81,7 +76,7 @@ cannot resolve the package's extensionless internal imports; see
 [§11](#11-testing-and-gates) for details.
 
 ```bash
-npm install github:baocommunity/bao-court#v0.10.2
+npm install github:baocommunity/bao-court#v0.22.0
 npx tsx your-script.ts
 ```
 
@@ -182,7 +177,10 @@ roster + threshold   →    FROST key shares        →    commit/reveal tally  
    verifying key.
 3. **Voting** (`courtVoteMachine.ts`) — jurors publish session-bound vote
    commitments, then reveal; the tally produces exactly one frozen verdict
-   with a canonical `verdict_hash`.
+   with a canonical `verdict_hash`. Optional v2 pseudonymous ballots sign
+   with a per-(dispute, round) round key and omit the public roster index,
+   with the host mapping ballots back to roster slots through
+   `resolveJurorRoundKeys` (`docs/PSEUDONYMOUS_BALLOTS.md`).
 4. **Signing** (`courtSigningMachine.ts`, `independentSigning.ts`,
    `signing.ts`) — a threshold of jurors contributes FROST nonce commitments
    and partial signatures over the frozen verdict; aggregation yields a
@@ -417,48 +415,49 @@ Court's only economic acts are attestations and authorizations.
 Both rails are protocol-side: hosts implement the adapters privately against
 BAO signet nodes and broadcast. No keys or credentials live in this package.
 
-## 9. Seam interface — Court × BANOS direct settlement
+## 9. Seam interface — Court × settlement
 
-Agreed 2026-08-10 with the parallel bao.markets settlement session
-(`BANOS_DIRECT_RECIPROCAL_HTLC_PLAN.md`): that session owns manifests,
-reciprocal invoices, two-party activation, trader agents, griefing-bond
-legs, and the settlement state machine; this package owns jury selection,
-FROST attestations, challenge windows, dispute resolution, and Court-side
-secret custody. The settlement layer imports exactly four things:
+The Court is the authority layer: it selects and pays jurors, runs DKG and
+voting, and produces threshold attestations. A settlement layer owns market
+manifests, invoices/escrows, activation, payout state machines, and any
+griefing-bond legs. The boundary between them has four parts:
 
-1. **Final resolution attestation + challenge-closure signal** — the kind
-   89 / 39007 pipeline (exists; session- and roster-bound since the 2026-08
-   hardening).
+1. **Resolution attestation and challenge-closure signal** — the kind 89 /
+   39007 attestation pipeline (implemented; session- and roster-bound).
 2. **Reveal authorization** — a Court-signed artifact stating "contract X,
-   outcome Y, challenge closed", bound to manifest hash and resolution
+   outcome Y, challenge closed", bound to the manifest hash and resolution
    version; only then may a settlement secret be released. (Planned.)
-3. **Secret custody duties** — keeper designation + reveal (Construction A,
-   demo) and dealt Feldman VSS over the roster (Construction B, mainnet
+3. **Secret custody duties** — keeper designation and reveal (Construction A,
+   demo) and dealt Feldman VSS over the roster (Construction B, production
    gate). Keepers/dealers are jurors chosen by `selection.ts` randomness
    under exclusion rules (never a contract participant, never the receiver
-   of the funds their secret locks, no market exposure). (Planned; own
+   of the funds their secret locks, no market exposure). (Planned; separate
    module per §3.)
 4. **Bond-slash authorization** — Court-authorized reveal of a trader's
    griefing-bond secret on attributable abandonment, judged against the
-   settlement plan's evidence standard (manifest deadline + authenticated
-   acceptance evidence from *both* traders' nodes + contest window).
+   settlement layer's evidence standard (manifest deadline and authenticated
+   acceptance evidence from both parties, within the contest window).
    (Planned.)
 
-The attestation evidence consumers rely on must be able to bind:
-`protocol, network, market_id, contract_id, manifest_hash,
-resolution_version, final_outcome, challenge_closes_at,
-winning_secret_commitment`.
+Attestation consumers must be able to bind: `protocol, network, market_id,
+contract_id, manifest_hash, resolution_version, final_outcome,
+challenge_closes_at, winning_secret_commitment`.
 
 ## 10. Module map
 
 | File | Responsibility |
 |---|---|
 | `types.ts` | shared protocol types (roster, DKG records, complaints, failures, votes) |
+| `courtCeremonyCore.ts` | shared ceremony guards: canonical text, roster/deadline checks, caps |
+| `courtEventParseCore.ts` | shared event tag/content/value parsing primitives |
+| `courtUnwrapCore.ts` | shared NIP-59 unwrap filter/dedup/bounds core |
+| `courtEcho.ts` | bounded, injection-safe refusal formatting for wire and snapshot values |
+| `eventVerify.ts` | fresh-object signature verification wrapper |
 | `crypto.ts` | secp256k1/Schnorr helpers, proofs of knowledge, `@vbyte/frost` wrapper |
 | `courtSession.ts` | session parameters, `CanonicalWriter`, session hash |
 | `courtProtocolEvents.ts` | session binding/parsing/classification of all protocol events; legacy history parsing |
 | `courtDkgMachine.ts` | DKG state machine |
-| `courtVoteMachine.ts` | vote commit/reveal/tally state machine + verdict hashing |
+| `courtVoteMachine.ts` | vote commit/reveal/tally state machine + verdict hashing; v2 round-key ballot slot resolution |
 | `courtSigningMachine.ts` | FROST signing-session state machine + signing-session hashing |
 | `courtConfirmationMachine.ts` | universal-confirmation case machine: public confirmations, bond-witnessed challenges, multi-round mass-vote ladder (witness-bound escalate/concede, `escalationLog`), clawback flags, outcome history, fee ledger |
 | `batchAttestation.ts` | kind-39018 RFC-6962-style Merkle batch attestations: tree/proofs/manifest, fail-closed validator, per-case `verifyCaseInBatch` |
@@ -468,7 +467,7 @@ winning_secret_commitment`.
 | `signing.ts` | FROST round helpers + nonce-reuse guards |
 | `independentSigning.ts` | host-facing signing session with snapshots |
 | `dispute.ts` | dispute-override tally/signing (kind 39007) |
-| `events.ts` | public event kinds, builders, parsers, selection validation |
+| `events.ts` | public event kinds, builders, parsers, selection validation, v1/v2 vote event builders |
 | `dkgMessages.ts` | private DKG message kinds (shares, complaints, backups, refresh) |
 | `nip44Crypto.ts` / `nip59.ts` | NIP-44 v2 encryption and NIP-59 gift wrapping |
 | `courtSigner.ts` | external-signer transport (NIP-07/NIP-46): no raw `nsec`, strict verified unwrap |
@@ -484,6 +483,7 @@ winning_secret_commitment`.
 | `escrow.ts` | bond ownership proofs, escrow lifecycle ledger, slashing/redistribution plan |
 | `lnSettlement.ts` / `lnRail.ts` | Panel A: hold-invoice protocol + host LnRail contract |
 | `liquidEscrow.ts` / `liquidRail.ts` | Panel B: P2WSH/Taproot scripts, addresses, skeletons + host LiquidRail contract |
+| `liquidPoolCommitment.ts` | V2 chunk-aware Liquid pool commitment, signer wire, and validation |
 | `taprootSpend.ts` | Panel B: WS-A Elements taproot script-path spend — control blocks, Elements sighash, `finalizeTaproot` |
 | `appealTiming.ts` | JIT appeal phase timings (defaults + boundary helpers) |
 | `appealCoordinator.ts` | event-driven JIT appeal pipeline (dispute → candidacy → selection → DKG → vote → signing → attestation); relay transport host-injected |
@@ -491,16 +491,18 @@ winning_secret_commitment`.
 | `validator.ts` | consumer-side attestation validation |
 | `quorumEconomics.ts` | capture arithmetic of a confirm quorum: exact binomial tail + the sub-supermajority correction κ (06 §3) |
 | `ladderEconomics.ts` | escalation ladder: the safe-cap predicate `deriveMaxLadderRounds` (exact integer form, break-even excluded) (+ `deriveLadderFlipRound`), `escalationOptionEv`, `ladderCapWithinBound`, and the per-round bond schedule `ΔC_R = 3^R b₀` |
-| `penaltyAging.ts` | decay pairing (r30-4): `agePenalties` at the commitment's λ on the participating clock + `pairedJurorWeight`'s floor anchor |
+| `penaltyAging.ts` | decay pairing: `agePenalties` at the commitment's λ on the participating clock + `pairedJurorWeight`'s floor anchor |
 
 ## 11. Testing and gates
 
 ```bash
 npm install        # installs runtime deps (noble, nostr-tools, @vbyte/frost)
-npm test           # vitest suite (1,677 passing; 1 env-gated live test skipped)
+npm test           # vitest suite (2,190 passing across 102 files; 1 env-gated live test skipped)
 npm run test:live   # env-gated elementsregtest taproot spend proof
                     # (needs BAO_LIVE_TAPROOT=true + host-injected targets)
-npm run typecheck  # tsc --noEmit
+npm run typecheck          # tsc --noEmit
+npm run typecheck:scripts  # scripts typecheck
+npm run typecheck:tests    # tests typecheck
 npm run campaign    # scale campaign, FAST subset (also part of npm test)
 npm run campaign:full  # scale campaign, FULL corpus → docs/benchmarks/campaign-<date>.json
                     # (see docs/benchmarks/SCALE_CAMPAIGN.md; --only/--merge supported)
@@ -535,15 +537,16 @@ import { ... } from '@bao/court/events'; // event builders/parsers
 ## 12. Status
 
 Active suite: `pedpop-v1-experimental`. Protocol layers (selection, DKG,
-vote, signing, attestation, escrow/slashing, settlement rails incl.
-WS-A Elements taproot spend finalization, appeal coordinator/watcher) are
-implemented and test-covered in this package; rail
-execution, cross-client ceremonies, and contract-enforced phase deadlines
-are the remaining production gates — see the honest list in the paper
-(`docs/FROST_COURT_ORACLE_PAPER.md` §12). The phased hardening/upgrade plan
-— including authenticated multi-relay transport, host keys, ChillDKG
-adapter, and bonds/production integration — is tracked in the
-`baocommunity/bao.markets` reference repository.
+vote, signing, attestation, escrow/slashing, settlement rails including
+Elements taproot spend finalization, v2 pseudonymous ballots, appeal
+coordinator/watcher, and the chunk-aware Liquid pool commitment) are
+implemented and test-covered in this package. Host-side rail execution,
+cross-client ceremonies, and contract-enforced phase deadlines remain
+integration gates — see the scope and open obligations in the paper
+(`docs/FROST_COURT_ORACLE_PAPER.md` §12–§13). Host-injected features such as
+authenticated multi-relay transport, host keys, the ChillDKG adapter, and
+bond verification adapters are documented in their module references and
+`docs/PSEUDONYMOUS_BALLOTS.md`; no mainnet settlement guarantee is implied.
 
 ## 13. Security hardening (2026-08-15)
 

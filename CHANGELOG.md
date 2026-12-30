@@ -9,6 +9,24 @@ or consumer-visible API changes. `1.0.0` stays reserved until the
 trusted-dealer DKG is replaced with production Pedersen DKG and the API is
 frozen.
 
+## [Unreleased]
+
+### Documentation — pseudonymous ballots, repository cleanup, and typecheck fix
+
+- Added `docs/PSEUDONYMOUS_BALLOTS.md` describing the v2 per-round ballot wire
+  format, host-injected `resolveJurorRoundKeys` seam, lifecycle, and privacy
+  limits (pseudonymous against third parties, not anonymous).
+- Updated `README.md`, `CONTEXT.md`, `docs/GLOSSARY.md`, and `docs/FAQ.md` to
+  match the current package: v2 pseudonymous ballots, chunk-aware V2 pool
+  commitments, module map, and test counts.
+- Added regression tests for v2 builder/parser shapes and for passing the
+  dispute context to the round-key resolver.
+- Rewrote repository guides and historical notes in current public engineering
+  prose, removing private host paths, operator-only references, and review
+  process residue.
+- Fixed the package `typecheck` script configuration for TypeScript 6
+  (`include: ["./*.ts"]`).
+
 ## [0.22.0] — 2026-12-09
 
 ### Changed — the round-key resolver receives the dispute context
@@ -143,7 +161,7 @@ test and script typechecks green; deterministic whole-Court simulation green.
 
 ### Documentation — the five quoted figures now match their artifacts (bao-court #171)
 
-A byte-for-byte artifact sweep (`bao.markets` #3033,
+A byte-for-byte artifact sweep (the host-side changes,
 `docs/benchmarks/ARTIFACT_INTEGRITY_2026-11-17.md` §8) recorded five numbers
 that contradicted the artifact they describe and deliberately left them for the
 artifact owner. This release is the reconciliation: **docs only** — no code, no
@@ -181,7 +199,7 @@ JSON, never chosen.
 - The paper is byte-identical across its three copies, sha256
   `a4f2f2c4ae1070502b8fa6f2c17d9e5126570479e8c6ea40e0204e68e41c20a3`.
 
-Tagged so the vendored mirror in `bao.markets` can follow byte-for-byte: the
+Tagged so the vendored mirror in the host can follow byte-for-byte: the
 host's `artifact-integrity --strict` run had 4 `numbers/*` warnings, and after
 this release plus the mirror sync it has none.
 
@@ -301,7 +319,7 @@ environment leakage, and replay.
   script never checks against the winner arrays it enforces). Registered as
   finding **F-14** (App. A.3) and corrected in §1.2, §3.2, §9.2, §10.1 (A6),
   §12.6 and §13 Table 2.
-- **`BaoCourtEscrow.simf`** (host repo `bao.markets` #2710, `df445db`) closes
+- **`BaoCourtEscrow.simf`** (host repository) closes
   all three: `plan_root(o) = sha256(script_hash ‖ amount_BE8 …)` over active
   slots in order, and `settle(d,o) = sha256(prefix_o ‖ DISPUTE_ID ‖
   plan_root(o))`, with `plan_root` produced by the *same* fold that enforces the
@@ -318,7 +336,7 @@ environment leakage, and replay.
   early; a verdict accepted *after* `TIMEOUT`. Recorded in
   `docs/SETTLEMENT-BINDING.md` §2.2.1 and `docs/EVALUATION.md` §3.8, with the
   construction, branch table and residuals in the host's
-  `docs/SETTLEMENT-BINDING-ONCHAIN.md` (new normative document **S-30**).
+  the on-chain settlement-binding notes (new normative document **S-30**).
 - **What remains, stated in the same places:** no funding/PSET flow and no
   deployment; `P_dispute` is still host-issued (the covenant consumes the key,
   it cannot verify the ceremony); the host still assembles and broadcasts; it is
@@ -838,8 +856,8 @@ environment leakage, and replay.
   re-verified on this head.
 
 - **`docs/REVIEWS_INDEX.md` — the map of the self-verification campaign.** Every
-  review/simulation round in order (improvement 1–4, symposium 5–21, the
-  2026-11-10 GPT/Claude/Gemini reviews, review rounds 2–6, instrument rounds
+  review/simulation round in order (improvement 1–4, review 5–21, the
+  2026-11-10 the external review reports reviews, review rounds 2–6, instrument rounds
   29–37), per round: attack surface, findings by severity, fix (PR + release),
   and residual disposition; the **eight-class failure taxonomy** (trust-boundary
   pinning, state-restore divergence and its over-strictness mirror,
@@ -1014,7 +1032,7 @@ the same seed reproduces the same dishonest relay record for record.
 
 ### Documentation — LJ-1 closed: the Liquid bond commits the juror (committed, not required)
 
-The host round that shipped the mechanism is `bao.markets` **#2669**
+The host round that shipped the mechanism is the host **#2669**
 (`35ebc38b2`); this release brings the protocol docs in line with it.
 
 - **`docs/FROST_COURT_ORACLE_PAPER.md`** — every LJ-1 site now reads **closed**,
@@ -1062,18 +1080,18 @@ The host round that shipped the mechanism is `bao.markets` **#2669**
 - Determinism: no `vitest.config.ts` meant a 5 s default on 1,473 tests; assertions that could never fire; clock-decided ceremony verdicts; a 1-in-256 no-op tamper; a NUL byte hiding a test file. Suite is now load-proof (0/20 flake → 20/20 green under load) with the rules statically enforced.
 
 ### Verified live (2026-11-12)
-Three jurors on three separate boxes, each with a **court-locked 2-of-2 bond** (100,000 sat, 1 conf, first-party node + `mempool.bao.markets` agreeing): all three `bondVerified:true`, one group key, **one verified FROST signature**. Negative: a genuinely spent bond presented for a seat → `BOND_SPENT`, roster below threshold, **no key and no signature**. Six-scenario matrix (happy-k2, happy-kn, kill, replay, reorder, silence) all pass. Suite 2,029 passed.
+Three jurors on three separate boxes, each with a **court-locked 2-of-2 bond** (100,000 sat, 1 conf, first-party node + `the host mempool` agreeing): all three `bondVerified:true`, one group key, **one verified FROST signature**. Negative: a genuinely spent bond presented for a seat → `BOND_SPENT`, roster below threshold, **no key and no signature**. Six-scenario matrix (happy-k2, happy-kn, kill, replay, reorder, silence) all pass. Suite 2,029 passed.
 
 ## [0.15.3] — 2026-11-12
 
 ### Fixed (r12-1 over-strictness — found by the host sync, not by a review)
 - **The counter barrier refused every legal host LANE snapshot.** r12-1 added
   "no `ladder` ⇒ `ladderRound` must be 0". That clause is true of every state
-  the machine produces and false of the `bao.markets` escalation lane, whose
+  the machine produces and false of the host escalation lane, whose
   persisted slice is a `Pick` of `CourtConfirmationMachineState` (phase, counter,
   policies, roster, ledgers) and **no `ladder`** — the ladder in that deployment
   is the case row's (`market_disputes.dispute_round`). Measured on the host's
-  v0.15.2 vendor sync (PR #2488): **42 of 185 court tests red across 8 suites**,
+  v0.15.2 vendor sync (host-side changes): **42 of 185 court tests red across 8 suites**,
   including R50's first-contact escalation; green at v0.15.1, and reverting only
   that clause made 52/52 green. It is the r37-1 class a third time: an invariant
   stated as *shape* ("there is no ladder object") when it means *provenance*
@@ -1402,7 +1420,7 @@ to −0.543 % (a 77 % loss of deterrence) at the protocol cap.
   `Number.POSITIVE_INFINITY` survived all 23 budgeted tests, i.e. a vacuous
   ceiling was invisible to the suite. `__tests__/reviewRound3.test.ts` pins the
   30 s default, the junk fallback and the override.
-- Docs: `CHANGELOG` v0.12.0's economic-cap bullet now names `bao.markets` and its
+- Docs: `CHANGELOG` v0.12.0's economic-cap bullet now names the host and its
   path — `deriveCourtEconomicCap()` was listed as if it shipped here (r29-9);
   invariants 156 → **157**; suite 1,546 → **1,561** (66 files).
 
@@ -1424,7 +1442,7 @@ to −0.543 % (a 77 % loss of deterrence) at the protocol cap.
   escalation bond is a *membership* test, so the ladder is a free option:
   farming −2.40 %→−1.86 % of $V$ at the shipped cap, venue/griefer 0.86×→54.1×
   at the protocol cap), r30-2 (a frozen 135-seat config churned to 45 seats is
-  2.47× short of its own invariant), r30-3 (**SAFE** — the brief's premise is
+  2.47× short of its own invariant), r30-3 (**SAFE** — the premise is
   false; κ is slack), r30-4 (idle decay replaced the reset cliff with a ramp
   that dominates it at every cycle: +26.0 % at 6/6), r30-5 (**SAFE** on the
   label, grandfathering bounded by r30-2). Registered fixes: per-round bond
@@ -1440,8 +1458,8 @@ to −0.543 % (a 77 % loss of deterrence) at the protocol cap.
 ### Changed — review-round-2 hardening (API-visible)
 - **`escalate` carries a witness** (`authority`, `challengerIdx`, `challengerPubkey`, `requestHash`, `bondProofHash`, `roundIndex`): the reducer enforces phase, `roundIndex == ladderRound+1`, case-roster challenger, 32-byte-hex hashes, a bond hash the machine already accepted, and host authority only under the frozen `hostEscalation` policy (default false). Accepted witnesses append to a frozen `escalationLog`; `ladder_pending` has exactly two entry transitions — the host-bypass path is closed at the machine, not the API (INV-ESC). `concede` remains host-API-enforced (named residual, SPEC §9.2).
 - **Economic security cap derived, γ single-sourced at 0.45** — *host-side, not in
-  this package*: `deriveCourtEconomicCap()` lives in `bao.markets`
-  (`packages/markets/services/bao-markets/courtEconomicRatio.ts`) and is wired at
+  this package*: `deriveCourtEconomicCap()` lives in the host
+  (the host implementation) and is wired at
   market creation there — `V_max(N) = γ·s₀·N` below the ⌈1/(γσ)⌉ threshold (112
   seats at 0.45), unbounded above; shadow mode `off|shadow|enforce` with
   `would_reject` metrics, boot guard and ECON_RATIO_RUNBOOK (measured rejection:
@@ -1453,7 +1471,7 @@ to −0.543 % (a 77 % loss of deterrence) at the protocol cap.
 ### Tests — round-29 corpora + witness model checking (test-only, no API change)
 - **Model checking WITH witness events**: the explorer dispatches an illegal-escalation-witness matrix at every reachable state and fails the instance if any is accepted. Full sweep now **15 instances / 3,869,232 states / 213,521,172 applications**, of which **60,020,684 are witness probes** — `illegalWitnessAccepted = 0` everywhere, `escalationLog` depth ≤ `min(maxLadderRounds, MAX_LADDER_ROUNDS)` (max observed 2), and every terminal phase refuses a perfect witness. Two new instances: `escalate-witness challengers=1,2` (537,825 states) and `r=3 host-escalation` (182,265 states). Finding **F8** (same class as F7): the all-digit witness fixtures made the "uppercase hex" probe a no-op — the new assertion caught it; fixtures now carry hex letters.
 - **Three new scale campaigns** (fast subset in CI): `witness` (10,000 escalate-shaped events over a 27-row matrix through the real reducer — 740 accepted / 9,260 typed refusals / 0 raw errors, cross-case bond replays, duplicate rounds, hand-restored cap, oversized values), `epochRotation` (1,000 kind-39018 batches across 40 cohorts / 39 rotations — epoch + cohort pins, re-signing refusals, cross-epoch re-batching, membership proofs) and `finality` (5,000 verdict chains: challenge windows + witnessed escalations → verdict → batch finality shapes, terminal-witness refusals). Campaign total **1,187,000 units / 3,745,566 assertions / 0 failures in 10.1 min**.
-- **Not covered here (documented, §3.1 of `docs/benchmarks/SCALE_CAMPAIGN.md`)**: the derived economic cap `deriveCourtEconomicCap()` ships in `bao.markets` (`courtEconomicRatio.ts`, PR #2409), not in `@bao/court`; its boundary corpus is deferred there rather than mirrored here.
+- **Not covered here (documented, §3.1 of `docs/benchmarks/SCALE_CAMPAIGN.md`)**: the derived economic cap `deriveCourtEconomicCap()` ships in the host (`host economic-ratio module`, host-side changes), not in `@bao/court`; its boundary corpus is deferred there rather than mirrored here.
 
 ## [0.11.0] — 2026-11-11
 
@@ -1848,7 +1866,7 @@ to −0.543 % (a 77 % loss of deterrence) at the protocol cap.
 ### Fixed
 - **Consumer-typelib compat:** `Object.hasOwn` (ES2022) in the adversarial
   suite breaks typecheck under consumers whose `lib` target predates
-  es2022 (bao.markets build-config typecheck) — replaced with
+  es2022 (the host build-config typecheck) — replaced with
   `Object.prototype.hasOwnProperty.call`. Source-distributed packages must
   stay within the consumer lib baseline.
 
@@ -2328,7 +2346,7 @@ changes** — see `docs/FIXES-2026-08-18.md` for the full analysis.
 ## [0.4.0] — 2026-08-17
 
 ### Added
-- JIT appeal pipeline ported from bao.markets: `appealCoordinator.ts`
+- JIT appeal pipeline ported from the host: `appealCoordinator.ts`
   (event-driven dispute → candidacy → selection → DKG → vote → signing →
   attestation), `appealWatcher.ts`, `appealTiming.ts`.
 - Protocol paper: `docs/FROST_COURT_ORACLE_PAPER.md`.

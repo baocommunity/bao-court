@@ -146,6 +146,71 @@ describe('BAO Court event builders', () => {
     expect(parsedReveal?.salt).toBe('s'.repeat(64));
   });
 
+  it('builds and parses v2 pseudonymous vote events without a roster index', () => {
+    const commitHash = 'c'.repeat(64);
+    const commit = buildVoteCommitEvent({
+      disputeId: 'd'.repeat(64),
+      privacy: 'v2',
+      attempt: 1,
+      round: 2,
+      commitHash,
+    });
+    const parsedCommit = parseVoteCommitEvent({ ...commit, pubkey: 'a'.repeat(64) });
+    expect(parsedCommit).toMatchObject({ disputeId: 'd'.repeat(64), pubkey: 'a'.repeat(64), commitHash, v2: true });
+    expect(parsedCommit?.jurorIdx).toBeUndefined();
+    expect(commit.tags.some((t) => t[0] === 'juror')).toBe(false);
+    expect(commit.tags).toContainEqual(['v', '2']);
+    expect(commit.tags).toContainEqual(['round', '2']);
+
+    const commitEvent = { ...commit, id: 'e'.repeat(64), pubkey: 'a'.repeat(64) };
+    const reveal = buildVoteRevealEvent({
+      disputeId: 'd'.repeat(64),
+      privacy: 'v2',
+      attempt: 1,
+      round: 2,
+      commitHash,
+      commitEventId: commitEvent.id,
+      outcome: 'YES',
+      salt: 's'.repeat(64),
+    });
+    const parsedReveal = parseVoteRevealEvent({ ...reveal, pubkey: 'a'.repeat(64) });
+    expect(parsedReveal).toMatchObject({
+      disputeId: 'd'.repeat(64),
+      pubkey: 'a'.repeat(64),
+      outcome: 'YES',
+      salt: 's'.repeat(64),
+      commitEventId: commitEvent.id,
+      v2: true,
+    });
+    expect(parsedReveal?.jurorIdx).toBeUndefined();
+    expect(reveal.tags.some((t) => t[0] === 'juror')).toBe(false);
+    expect(reveal.tags).toContainEqual(['e', commitEvent.id, '', 'commit']);
+
+    // v2 ballots must not carry a public roster index, and a v2 reveal must
+    // name the commit event it answers.
+    expect(parseVoteCommitEvent({
+      ...commit,
+      tags: [...commit.tags, ['juror', '1']],
+      pubkey: 'a'.repeat(64),
+    })).toBeNull();
+    expect(parseVoteRevealEvent({
+      ...reveal,
+      tags: [...reveal.tags, ['juror', '1']],
+      pubkey: 'a'.repeat(64),
+    })).toBeNull();
+    expect(parseVoteRevealEvent({
+      ...reveal,
+      tags: reveal.tags.filter((t) => t[0] !== 'e'),
+      pubkey: 'a'.repeat(64),
+    })).toBeNull();
+    expect(() => buildVoteRevealEvent({
+      disputeId: 'd'.repeat(64),
+      privacy: 'v2',
+      outcome: 'YES',
+      salt: 's'.repeat(64),
+    })).toThrow(/requires commitEventId and commitHash/);
+  });
+
   it('builds a FROST commitment and reveal event', () => {
     const commit = buildFrostCommitEvent({
       disputeId: 'd'.repeat(64),

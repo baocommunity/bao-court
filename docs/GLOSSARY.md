@@ -1,4 +1,4 @@
-# BAO Court — Domain Glossary (v0.10.2)
+# BAO Court — Domain Glossary
 
 Shared vocabulary for reviewers, auditors, and implementers. Terms are
 defined as they are used **in this codebase**; where a term has a broader
@@ -43,15 +43,15 @@ attempt's transport: collects commitments/reveals, broadcasts the aggregate.
 The coordinator has no privileged cryptographic power — aggregation is
 publicly verifiable.
 
-**8. Host** — The embedding application (bao.markets, the 2140 client, an
-agent). Owns all I/O: relays, wallets/rails, storage, clocks. The package
-NEVER performs I/O itself; every boundary (relay pool, rail adapter,
-clock via explicit `now`) is host-injected.
+**8. Host** — The embedding application (a market frontend, a settlement
+service, or an automation client). Owns all I/O: relays, wallets/rails,
+storage, clocks. The package NEVER performs I/O itself; every boundary
+(relay pool, rail adapter, clock via explicit `now`) is host-injected.
 
 **9. Keeper** — A designated roster member holding the seed-derived secret
-for one settlement branch (`keeper_yes` / `keeper_no`) of the BANOS
-direct-settlement seam (`courtKeeper.ts`). Two distinct, non-exposed,
-economically uninvolved jurors per contract.
+for one settlement branch (`keeper_yes` / `keeper_no`) of the Court ×
+settlement seam (`courtKeeper.ts`). Two distinct, non-exposed, economically
+uninvolved jurors per contract.
 
 **10. Group public key** — The FROST aggregate public key produced by DKG
 (`certifiedGroupPubkey`). Attestation signatures verify against it; the
@@ -75,6 +75,15 @@ salt (INV-VOTE binding invariants).
 `(outcome, salt)` matching a prior commit. A reveal that does not hash to
 its commit is excluded from the tally and surfaced as slashing evidence
 (`TallyResult.invalidReveals`); it never aborts the count.
+
+**13a. Round key / pseudonymous ballot (v2)** — A per-`(dispute, round)`
+key pair used to sign kind 39004/39014 events with no `juror` roster index
+and a `v=2` marker. The host resolves the real-juror → round-key map through
+`resolveJurorRoundKeys({ disputeId, round, selected })`, authorises the
+round-key author, and maps the ballot back to its roster slot for tally and
+bonds. The map is host-held and never published. v2 is pseudonymous against
+third parties, not anonymous; v1 ballots remain supported and mixed rosters
+tally. See `docs/PSEUDONYMOUS_BALLOTS.md`.
 
 **14. Confirmation** — A public, signed juror endorsement of a proposed
 outcome in the universal-confirmation machine (no commit/reveal — the
