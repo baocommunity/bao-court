@@ -1,4 +1,4 @@
-# BAO Court — Symposium Talk Outline (30 minutes)
+# BAO Court — Review Talk Outline (30 minutes)
 
 **Version:** round 16 (presentation artifacts) · tracks `@bao/court` v0.10.2 ·
 **Companion:** [`FIGURES.md`](FIGURES.md) (F1–F6) · [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)

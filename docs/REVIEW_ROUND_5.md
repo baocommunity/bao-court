@@ -41,7 +41,7 @@ current statement.
 | the same file against the unfixed v0.13.1 sources | **3 failed** — all three r38-1 closures are real, not asserted after the fact |
 | `npm test` (full suite) | **1,713 passed / 1 skipped (76 files + 1 skipped)** — §6 |
 | `npm run typecheck` · `npm run typecheck:tests` | clean / clean |
-| host probe (`bao.markets` @ `65b7cef05`, source audit) | §3.4 — **not fixed**, plus a new prerequisite |
+| host probe (the host @ `65b7cef05`, source audit) | §3.4 — **not fixed**, plus a new prerequisite |
 
 **Verdict summary.** 1 EXPLOITABLE (**fixed here**: r38-1 — one bond witness
 bought two challengers' standing, which is the premise the r33-1 rule rests on) ·
@@ -135,7 +135,7 @@ The ripple is what makes it the headline rather than a curiosity:
 nothing but the shape: `courtEscalation.ts:207` injects
 `formatOnlyBondVerifier`, whose whole body is
 `HEX32.test(bondTxid) && HEX32.test(bondProofHash)`
-(`CourtEscalationService.ts:421`, "production must inject a rail-backed verifier
+(`host escalation service`, "production must inject a rail-backed verifier
 instead"). A rail-backed verifier would prove that *a* bond exists at that hash;
 it still could not know that juror 3 is claiming **juror 2's** bond without a
 registry keyed by hash — and this case's challenge ledger *is* that registry,
@@ -174,7 +174,7 @@ witness) is unaffected.
 
 ### 1.2 The symmetric direction — a round bond re-used as a membership bond (BLOCKED)
 
-The brief's question, "can a round bond be accepted as a MEMBERSHIP bond", has a
+The question, "can a round bond be accepted as a MEMBERSHIP bond", has a
 different answer inside one case and across cases:
 
 | direction | live path | restored snapshot |
@@ -210,7 +210,7 @@ Unchanged from round 4 and re-pinned in §1.3(d): the machine cannot see another
 case, so both a round bond and a membership bond are reusable across cases.
 **Disposition: host fix (`unique index on the bond-proof hash`), owner the host
 bond registry, trigger: arming per-round bonds (`requireRoundBond: true`) on any
-deployment — the demo/mainnet posture documented in `REGISTERED_FINDINGS_SWEEP`
+deployment — the demo/mainnet posture documented in the host findings register
 r33-3 stays DEFERRED-v0.14.** Not fixed here: the ledger that would close it
 lives in the host, which this package cannot reach.
 
@@ -255,7 +255,7 @@ challengers escalate free.
 
 The r33-5 fix has two halves: `assertValidEscalationLog` demands one record per
 opened round (`ladderRound − 1`, or `ladderRound` while `ladder_pending`), and
-`onEscalate` re-runs that barrier before a rung opens. Every attack the brief
+`onEscalate` re-runs that barrier before a rung opens. Every attack the review
 names is pinned, and the accounting was re-derived by hand against every live
 path before trusting it.
 
@@ -379,33 +379,33 @@ grid, including the implication `ok ⇒ E[π(cap)] < 0` and the stronger
 
 ### 3.4 r33-7 at the host: **not fixed**, and the vendored copy is pre-fix (r38-4)
 
-The brief asks to verify the host now refuses an operator depth above the
-derived bound. Probed `bao.markets` @ `65b7cef05` (the head that carries the R34
+The review asks to verify the host now refuses an operator depth above the
+derived bound. Probed the host @ `65b7cef05` (the head that carries the R34
 sweep):
 
 1. **No call site.** `git grep` for `ladderCapWithinBound`,
    `deriveMaxLadderRounds` and `deriveLadderFlipRound` across `HEAD` returns
    documentation, the vendored package, and the vendored package's own tests —
-   **nothing in `packages/api/src` or `src/`**. So `derivedCap = 0` has no
+   **nothing in the host implementation or `src/`**. So `derivedCap = 0` has no
    consumer to propagate to: the contract "a host that reads only `derivedCap`
    must treat 0 as refuse every ladder" is currently a contract with no host.
 2. **The freeze accepts any legal depth.** `resolveCourtCohortConfig`
-   (`packages/markets/services/bao-markets/courtEconomicRatio.ts:375-394`)
+   (the host implementation)
    clamps `BAO_COURT_MAX_LADDER_ROUNDS` to `1..5` and then to the panel-growth
    ceiling (`round0Panel · 3^R ≤ 405`). Nothing economic enters the decision, and
-   migration 233's `CHECK (court_max_ladder_rounds BETWEEN 1 AND 5)` agrees with
+   host schema changes's `CHECK (court_max_ladder_rounds BETWEEN 1 AND 5)` agrees with
    it. An operator on a degraded jury (`a_f = 0.6`, `derivedCap = 0`) can still
    freeze a 3-deep ladder, and §3.2's pin shows the machine will play all three
    rounds (`reviewRound5.test.ts` › *'(registered r33-7) the machine runs a
    ladder the economics forbids'*).
 3. **There is still no measured `a_f`.** `git grep -n accuracy --
-   'packages/api/src/services/court/*'` returns nothing: the gate cannot be built
-   from data the host does not have.
+   'the host implementation'` returns nothing: the gate cannot be built
+   from data host does not have.
 4. **New (r38-4): the copy the host would call is the pre-fix one.** The
-   vendored `packages/lib/frost-court/ladderEconomics.ts` is **byte-identical to
+   vendored the vendored package is **byte-identical to
    bao-court `v0.13.0`** (`diff` clean), i.e. it still ships
    `return Math.min(MAX, Math.max(1, derived))` and `ok: maxLadderRounds <= derivedCap`
-   — the two halves r33-6 fixed. `packages/lib/frost-court/VENDORED.md` confirms
+   — the two halves r33-6 fixed. the vendored package confirms
    the sync point is `v0.13.0` (= `c456fb4` + `3d07b36`), and
    `package.json` names `0.7.2` with a stale version field. So a host engineer
    wiring the r33-7 gate today would wire the **bug**: `derivedCap = 1` at
@@ -416,8 +416,8 @@ sweep):
 
 | step | owner | trigger |
 |---|---|---|
-| **vendor-sync `packages/lib/frost-court` to bao-court ≥ v0.13.1** (F5+F6 in this PR's parent release) and refresh `VENDORED.md`/`package.json` | host dependency sync | **immediately** — it is a prerequisite of the item below, and it is the only reason the r33-6 fix is unreachable at the host |
-| run `ladderCapWithinBound` in the creation gate + boot audit, persist a measured `a_f` per cohort, refuse `422` with `derivedCap`/`flipRound`, treat `derivedCap = 0` as "no court adjudication on this rail" | host court creation gate (already recorded as r33-7, DEFERRED-v0.14, owner + trigger in `REGISTERED_FINDINGS_SWEEP.md`) | arming `enforce` on any deployment, or the first market created above its derived bound |
+| **vendor-sync the vendored package to bao-court ≥ v0.13.1** (F5+F6 in this PR's parent release) and refresh `the vendored package manifest`/`package.json` | host dependency sync | **immediately** — it is a prerequisite of the item below, and it is the only reason the r33-6 fix is unreachable at the host |
+| run `ladderCapWithinBound` in the creation gate + boot audit, persist a measured `a_f` per cohort, refuse `422` with `derivedCap`/`flipRound`, treat `derivedCap = 0` as "no court adjudication on this rail" | host court creation gate (already recorded as r33-7, DEFERRED-v0.14, owner + trigger in the findings register) | arming `enforce` on any deployment, or the first market created above its derived bound |
 
 Not fixed in this PR: this package cannot gate a host it does not run, and the
 vendor-sync is a separate repository's change.
@@ -513,15 +513,15 @@ through the shipped events alone.
 | r38-1 | one bond witness bought N challengers' standing (two-step r29-1 bypass) | this package | **FIXED here** (F1+F2+F3), 3 closures red on v0.13.1 |
 | r38-2 | `requireRoundBond` is inert against challengers on a `hostEscalation` case | this package | **documented + pinned + owner decision** (v0.14 authority split); do not compose the flags until then |
 | r38-3 | the log's `challengerPubkey` cannot be verified (no idx→pubkey map) — **already registered as r29-5** | this package | **deferred to v0.14** (`accept_challenge` carries the pubkey); re-confirmed at the barrier, pinned, severity low after r38-1 |
-| r38-4 | the host still freezes an unchecked ladder depth, **and** vendors the pre-fix `ladderEconomics.ts` | host (bao.markets @ `65b7cef05`) | **host fix, two parts**: (a) vendor-sync ≥ v0.13.1 **now** (prerequisite); (b) the r33-7 creation/boot gate with a measured `a_f` — existing owner + trigger |
+| r38-4 | the host still freezes an unchecked ladder depth, **and** vendors the pre-fix `ladderEconomics.ts` | host (the host at the audited revision) | **host fix, two parts**: (a) vendor-sync ≥ v0.13.1 **now** (prerequisite); (b) the r33-7 creation/boot gate with a measured `a_f` — existing owner + trigger |
 | r38-5 | a penalty expires outright at ~156 participating epochs, contradicting "never expires" | this package (documented) | **documented + pinned**, no behaviour change (safe direction; the number is 156) |
 | r33-3 | one bond spendable in two cases | host | unchanged: **host unique index**, DEFERRED-v0.14 (trigger: arming `requireRoundBond` on a deployment) |
 | r33-5 | a **legacy** case's log can still be emptied | this package | unchanged: **documented + pinned**, scoped to `requireRoundBond: false`; closed by opting in |
 | r33-7 | the frozen depth wins over the derived bound; no measured `a_f` | host | unchanged: **DEFERRED-v0.14**, now with r38-4(a) as a hard prerequisite |
 
 Handover: the `r38-*` codes are the review-round namespace of *this* package, and
-the host's disposition register is `bao.markets`
-`docs/operations/REGISTERED_FINDINGS_SWEEP.md` (round 34, 107 items). r38-2
+the host's disposition register is the host
+the operations notes (round 34, 107 items). r38-2
 (owner decision), r38-3 (deferred-v0.14) and r38-4 (host, two parts) belong in
 the next sweep of that document; they are stated with owner and trigger here so
 the sweep has nothing to re-derive. The paper's appendix A.3 table carries the

@@ -1,6 +1,6 @@
 # Cryptographic Literature Audit — BAO Court v0.9.2
 
-**Round 7 of the symposium/bug-hunt campaign · 2026-11-10 · branch `crypto/literature-audit`**
+**Round 7 of the review/bug-hunt campaign · 2026-11-10 · branch `crypto/literature-audit`**
 
 Scope: the protocol's cryptography *as used* — `crypto.ts`, `signing.ts`, `dkg.ts`,
 `independentDkg.ts`/`independentSigning.ts`, `courtSigningMachine.ts` nonce handling,

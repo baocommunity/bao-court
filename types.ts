@@ -12,9 +12,8 @@ import type * as frost from '@vbyte/frost';
  *
  * Purity: types carry no runtime logic; this module compiles away entirely.
  *
- * These types are consumed by both the bao.markets reference implementation
- * and the 2140wtf Nostr client. Optional fields allow each app to use only
- * the data it needs.
+ * These types are consumed by the reference implementation and other host
+ * clients. Optional fields allow each app to use only the data it needs.
  */
 
 /**

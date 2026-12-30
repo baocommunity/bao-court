@@ -1,7 +1,7 @@
 {
   "tool": "scripts/mutation/run-mutants.mjs",
   "generatedAt": "2026-11-11T16:44:36.369Z",
-  "repoRoot": "/home/bob/Documents/bao-court--mutation3",
+  "repoRoot": "/workspace/bao-court",
   "precision": "single semantic mutation per source file, applied to a sandbox copy",
   "testDetectorScope": "full suite minus __tests__/modelChecking.test.ts (Detector B) and __tests__/simulateCourt.test.ts (wall-clock budget gate)",
   "cleanTree": {
@@ -206,7 +206,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-1) — caseId encodes injectively, or not at all a NUL cannot blur a preimage field boundary, and the id is byte-bounded",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -247,7 +247,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-1) — caseId encodes injectively, or not at all a NUL cannot blur a preimage field boundary, and the id is byte-bounded",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -288,7 +288,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-1) — caseId encodes injectively, or not at all a lone surrogate no longer collides with U+FFFD in the request hash",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -395,7 +395,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/r30MultiProcessCeremony.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/r30MultiProcessCeremony.test.ts",
             "name": "multi-process ceremony (round 30) rejects a process replaying its previous round messages",
             "message": "AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []"
           }
@@ -436,12 +436,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-2/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the request hash binds the round-bond witness two requests differing ONLY in the round bond hash differently",
             "message": "AssertionError: expected 'court:market-r43-wire:1\\u00001\\u00007…' to contain '\\u0000eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T1 (H-6) — the \"-\" sentinel is a value no request field can be a literal \"-\" witness is refused, and absent ≠ present in the preimage",
             "message": "AssertionError: expected 'court:market-r48-wire:1\\u00001\\u00007…' to be 'court:market-r48-wire:1\\u00001\\u00007…' // Object.is equality"
           }
@@ -482,7 +482,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the request hash binds the round-bond witness pins the v2 domain and a known-answer digest shared with the host",
             "message": "AssertionError: expected '3b54ce4600a38a68f53d793d28cf38616f53e…' to be '38f94655c82847e158c451d02e338db9f6742…' // Object.is equality"
           }
@@ -523,12 +523,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the escalation request wire round-trips, and the parse is strict refuses unknown fields (additionalProperties: false is the wire contract)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved unknown fields, __proto__ and confusables are still refused",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -569,12 +569,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-0/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the escalation request wire round-trips, and the parse is strict refuses unknown fields (additionalProperties: false is the wire contract)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved unknown fields, __proto__ and confusables are still refused",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -615,17 +615,17 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved \"null then real\" no longer parses to the real witness (JSON.parse last-wins)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved a repeated field spelled with a JSON escape is the same field",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved a repeated `concession` cannot flip a signed flag",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -666,7 +666,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved a repeated field spelled with a JSON escape is the same field",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -773,7 +773,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the escalation request wire round-trips, and the parse is strict refuses junk: bad JSON, non-objects, malformed hex, bad rounds, bad clock",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -814,7 +814,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check (a) challengerPubkey must be the pubkey the request authenticated as",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -855,52 +855,52 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the machine event built from the wire is field-for-field the reducer's carries every witness field, and takes only the host-known fields from the CASE",
             "message": "AssertionError: expected { type: 'escalate', …(8) } to deeply equal { type: 'escalate', …(8) }"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the strict path ACCEPTS a transported round bond a request with a round bond escalates a requireRoundBond case and is logged",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the strict path ACCEPTS a transported round bond the SAME transported request without the witness is refused by the strict case",
             "message": "AssertionError: expected [Function] to throw error matching /requires a per-round bond witness/ but got 'escalation bond proof hash does not m…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/r30MultiProcessCeremony.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/r30MultiProcessCeremony.test.ts",
             "name": "multi-process ceremony (round 30) rejects a process replaying its previous round messages",
             "message": "AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) split-view after DKG: the key is agreed but the reveal gate starves on both sides",
             "message": "AssertionError: expected 2 to be 1 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check (a) challengerPubkey must be the pubkey the request authenticated as",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check the wire `now` is the HOST clock: the request cannot steer it, and NaN is refused",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check over-strictness: the strict case still escalates end-to-end through the wire",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check over-strictness: a request built for the round the case IS resolving is accepted",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T3 (r8-6) — resolve_round re-checks that the history is ONE record per resolved round every legal resolve still passes (over-strictness control)",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           }
@@ -941,12 +941,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-0/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) split-view after DKG: the key is agreed but the reveal gate starves on both sides",
             "message": "AssertionError: expected 2 to be 1 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check an ambiguous bond ledger (one hash, two owners) is refused rather than resolved",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -987,12 +987,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-2/__tests__/r30MultiProcessCeremony.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/r30MultiProcessCeremony.test.ts",
             "name": "multi-process ceremony (round 30) rejects a process replaying its previous round messages",
             "message": "AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(2) ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check (b) a stale request cannot open a round its signer never authorised",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -1033,22 +1033,22 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the machine event built from the wire is field-for-field the reducer's carries every witness field, and takes only the host-known fields from the CASE",
             "message": "AssertionError: expected { type: 'escalate', …(8) } to deeply equal { type: 'escalate', …(8) }"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check the wire `now` is the HOST clock: the request cannot steer it, and NaN is refused",
             "message": "AssertionError: expected 9999999999 to be 3200 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check over-strictness: a request built for the round the case IS resolving is accepted",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           },
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T3 (r8-6) — resolve_round re-checks that the history is ONE record per resolved round every legal resolve still passes (over-strictness control)",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           }
@@ -1089,7 +1089,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check the wire `now` is the HOST clock: the request cannot steer it, and NaN is refused",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -1130,7 +1130,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-5) — validate what you return: no getter double-fetch a shifting getter cannot be validated as A and returned as B",
             "message": "AssertionError: expected 2 to be 1 // Object.is equality"
           }
@@ -1171,7 +1171,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-bdKTM3/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-3) — a signed flag is not a truthiness test a non-boolean concession is refused instead of coerced to false",
             "message": "AssertionError: expected [Function] to throw an error"
           }

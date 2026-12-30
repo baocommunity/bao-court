@@ -1,4 +1,4 @@
-# Realization theorems — Π realizes DEF-1…4 (Round 20)
+# Realization theorems — Π realizes DEF-1…4
 
 These are the proofs that the shipped protocol Π (00-definitions §0.1)
 realizes the four game-based definitions of

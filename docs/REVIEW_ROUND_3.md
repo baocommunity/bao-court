@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-11 · **Base:** `origin/main` @ 0364180 (v0.12.0) · **Branch:**
 `docs/review-round-3` · **Scope:** the four items the round-2 audit
-(`docs/REVIEW_ROUND_2.md`) and the host's response (`bao.markets` #2409,
+(`docs/REVIEW_ROUND_2.md`) and the host's response (the host-side changes,
 `REVIEW_RESPONSE_R25.md`) shipped as *fixes* — the escalate witness, the derived
 economic cap, the deterministic budget, provenance reconciliation.
 
@@ -154,8 +154,8 @@ accepts one on-chain bond as the challenge bond of two cases, one bond backs two
 escalation rights and two slashing claims. The host must dedupe bond hashes in
 its bond registry (a unique index on `bond_proof_hash`), and the escalation route
 currently verifies bonds with `formatOnlyBondVerifier`
-(`bao.markets` `packages/api/src/routes/courtEscalation.ts:180`,
-`CourtEscalationService.ts:421-422`) — a hex regex, not a chain check. The
+(the host implementation,
+`host escalation service`) — a hex regex, not a chain check. The
 machine's r29-1 binding is what makes that acceptable *within* a case; it cannot
 make it acceptable across cases.
 
@@ -192,11 +192,11 @@ array field to a frozen state.
 ## 2. T2 — the derived economic cap (host-side)
 
 `deriveCourtEconomicCap()` is **not in this package** (see 2.5). The
-implementation is `bao.markets`
-`packages/markets/services/bao-markets/courtEconomicRatio.ts` (617 lines,
+implementation is the host
+the host implementation (617 lines,
 `V_max = γ·s₀·N` in the floor regime, unbounded at/above the 112-seat scale-free
 threshold, γ single-sourced at 0.45), wired at market creation
-(`packages/api/src/routes/markets.ts:2052-2103`). All probes below are against
+(the host implementation). All probes below are against
 that file at the hosted head; this repository can only register the findings.
 
 ### 2.1 Splitting a large market into k sub-cap markets — BLOCKED by construction
@@ -229,7 +229,7 @@ of r29-4 — that, not the split, is the aggregate hole.
 **Attack.** At creation the gate reads `body.liquidity`:
 
 ```ts
-// packages/api/src/routes/markets.ts:1862-1879
+// the host implementation
 const requestedLiquidity = typeof body.liquidity === 'number' ? body.liquidity : 0;
 …
 const marketLiquidity = poolModel === 'amm'
@@ -242,7 +242,7 @@ and only then evaluates the cap (`:2052-2067`). Two consequences:
    declares `liquidity` at the AMM minimum passes on any real value.
 2. **The value at risk grows after creation and is never re-assessed.** LP
    deposits are a separate route — `POST /v1/amm/liquidity`
-   (`packages/api/src/routes/amm.ts:411-490`, `addLiquidity` at `:470`, amount
+   (the host implementation, `addLiquidity` at `:470`, amount
    `>= 1000`, market must be `active`) — with no economic-ratio call anywhere in
    that file (`courtEconomicRatio` appears only in `markets.ts` and `server.ts`).
 
@@ -264,8 +264,8 @@ deposits are not".
 The cap is computed at creation from `resolveCourtCohortConfig()`
 (`markets.ts:2060` → env `BAO_COURT_MAX_LADDER_ROUNDS`), while the case's
 adjudicating depth is read **again from the env at escalation time**
-(`packages/api/src/services/court/CourtEscalationService.ts` via
-`resolveMaxLadderRounds()`, `routes/courtEscalation.ts:177`). Nothing freezes the
+(the host implementation via
+`resolveMaxLadderRounds()`, `the host route`). Nothing freezes the
 ladder on the case row for arbitration purposes.
 
 - Raising the env between creation and escalation (2 → 3) is *safe*: the panel
@@ -277,7 +277,7 @@ ladder on the case row for arbitration purposes.
 This is a governance footgun rather than an attacker lever (only the operator
 moves the env), but it is exactly the TOCTOU the review asked about, and the
 runbook's own advice — "raise `BAO_COURT_MAX_LADDER_ROUNDS` to 3 **first**, then
-re-shadow, then arm" (`docs/operations/ECON_RATIO_RUNBOOK.md:94`) — is a
+re-shadow, then arm" (`the operations notes:94`) — is a
 procedure, not a guard.
 
 **Fix shape (host, registered).** Persist `maxLadderRounds` on the case row at
@@ -306,7 +306,7 @@ shadow mode `off|shadow|enforce` with `would_reject` metrics, boot guard and
 ECON_RATIO_RUNBOOK"*. It is listed under **this** package's release with no
 qualifier, and `grep -r deriveCourtEconomicCap . --exclude-dir=node_modules`
 returns exactly one hit: that changelog line. The function, the metrics and the
-runbook live in `bao.markets`. A consumer pinning `@bao/court` v0.12.0 and
+runbook live in the host. A consumer pinning `@bao/court` v0.12.0 and
 looking for the cap finds nothing — the same class of provenance defect as round
 2's N5/N7, in the release notes rather than the paper.
 
@@ -363,7 +363,7 @@ of* the budget. The ceilings are also live:
 - `SIM_BUDGET_MS=1` → the assertion fails with
   `pipeline took 1236ms; budget 1ms` — the ceiling is not a tautology;
 - 30 s = **24× baseline**, so a 100× regression (≈124 s) fails, a 10× box does
-  not — the designed behaviour, and the brief's "a 10× slower CI box would still
+  not — the designed behaviour, and the "a 10× slower CI box would still
   pass" is correct and intended.
 
 **Residual (registered).** The vitest per-test timeout is still absolute
@@ -420,7 +420,7 @@ preserved — `concede` and `abort` remain reachable from `round_resolved`.
 | F4 | `__tests__/modelCheckingCore.ts:994` | the independent model-check property now states the `idx` binding (it agreed with the bug) | r29-1 |
 | F5 | `__tests__/reviewRound3.test.ts` (new, 15 tests) | the four attacks above, the bounds, the legacy-restore and finality pins, and the budget-helper pins | T1, T3, T4 |
 | F6 | `__tests__/escalationWitness.test.ts:146-155` | the v0.12.0 message regex follows F1 and points at the new test | r29-1 |
-| F7 | `CHANGELOG.md` | the econ-cap bullet names `bao.markets` and its path instead of implying an export here | r29-9 |
+| F7 | `CHANGELOG.md` | the econ-cap bullet names the host and its path instead of implying an export here | r29-9 |
 | F8 | `docs/FORMAL_INVARIANTS.md` | INV-ESC-4/5 restated, new **INV-ESC-8** (log barrier), traceability row, invariant/test counts | r29-1, r29-2 |
 
 Total production diff: **~100 lines in two files** — a five-line predicate change in
@@ -443,8 +443,8 @@ $ npm test
 
 ## 7. Residuals registered (not fixed here)
 
-Disposition of every row in this table: `bao.markets`
-`docs/operations/REGISTERED_FINDINGS_SWEEP.md` (round 34) — the single source of
+Disposition of every row in this table: the host
+the operations notes (round 34) — the single source of
 truth for registered findings across both repositories.
 
 | # | Residual | Severity | Where the fix goes |
@@ -453,7 +453,7 @@ truth for registered findings across both repositories.
 | r29-4 | one on-chain bond can be accepted as the challenge bond of two cases; the escalation route verifies bonds with a hex regex (`formatOnlyBondVerifier`) | MAJOR | host bond registry (unique `bond_proof_hash`) + a real chain verifier |
 | r29-5 | `challengerPubkey` is not bound to `challengerIdx` (no idx→pubkey registry in state) | MEDIUM | v0.13 case-state API (`challengerKeys`) |
 | r29-6 | `hostEscalation` is only as trustworthy as the signed snapshot that carries it | MEDIUM | host-side state hash over the whole state (including the log) |
-| r29-7 | the cap measures client-declared creation liquidity; LP deposits are never re-assessed | MAJOR (host) | `packages/api/src/routes/amm.ts` — re-assess on deposit |
+| r29-7 | the cap measures client-declared creation liquidity; LP deposits are never re-assessed | MAJOR (host) | the host implementation — re-assess on deposit |
 | r29-8 | cap frozen at creation, ladder depth read live from env at escalation | MAJOR (host) | persist `maxLadderRounds` per case + boot guard |
 | — | per-test vitest timeout (60 s) is still an absolute gate | LOW | derive from `budgetMs` or drop |
 
@@ -486,7 +486,7 @@ Two of its results land back on this document:
 | This round's residual | Round-30 status |
 |---|---|
 | **r29-3** — one challenge bond funds every round of the same case (LOW, "bounded at 5 rounds") | **re-graded MAJOR (economic), r30-1.** The witness is a bond *membership* test, not a consumption test, so the shipped marginal escalation cost is 0 rather than the spec's $3^{r+1}b_0$. Consequence: the ladder is a free option — the rational challenger escalates to the cap, farming's deterrent falls from −2.40 % to −1.86 % of $V$ at the shipped cap (−0.543 % at the protocol cap), and the venue/griefer cost ratio goes from 0.86× at round 2 to 54.1× at round 5. Fix registered: `accept_challenge.round` + `escalate.bondRound` (v0.13), the per-round `calculateBondAmount`, and the policy rule `maxLadderRounds ≤ ⌊ln(ρ/(ρ+β))/ln a_f⌋`. |
-| **r29-7 / r29-8** — cap on a declared value; ladder read live | **closed upstream** (`bao.markets` `7e71dd197`: server-side exposure basis + per-market ladder freeze). What the fix leaves is r30-2: the frozen config is a *ceiling*, and the panel actually seated can be smaller (round rosters are host-supplied, bounded only into $[3,\text{MAX}]$), so a 135-seat config churned to 45 seats is **2.47×** short of its own invariant. |
+| **r29-7 / r29-8** — cap on a declared value; ladder read live | **closed upstream** (the host `7e71dd197`: server-side exposure basis + per-market ladder freeze). What the fix leaves is r30-2: the frozen config is a *ceiling*, and the panel actually seated can be smaller (round rosters are host-supplied, bounded only into $[3,\text{MAX}]$), so a 135-seat config churned to 45 seats is **2.47×** short of its own invariant. |
 | **r29-1** — the bond is bound to the challenger | **holds** economically as well as structurally: the binding is what makes the escalation *right* attributable, and 06 §1 assumes it. |
 
 None of these changes this round's structural verdicts. They change the

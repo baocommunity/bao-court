@@ -824,7 +824,7 @@ describe('T3 — deriveMaxLadderRounds / deriveLadderFlipRound consumers', () =>
       expect(() => fn(undefined as never)).toThrow(/a_f must be a finite accuracy/);
       expect(() => fn({ rho: 0.03, beta: 0.03 } as never)).toThrow(/a_f must be a finite accuracy/);
     }
-    // A host that assumes 0.85 is declaring it (bao.markets R39); the package
+    // A host that assumes 0.85 is declaring it (the host R39); the package
     // never invents one, so the two cannot silently disagree.
     expect(deriveMaxLadderRounds({ a_f: 0.85, rho: 0.03, beta: 0.03 })).toBe(4);
     expect(deriveLadderFlipRound({ a_f: 0.85, rho: 0.03, beta: 0.03 })).toBe(5);

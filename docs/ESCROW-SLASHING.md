@@ -1,23 +1,19 @@
 # BAO Court — Escrow Lifecycle & Slashing
 
-> **Implementation status as of `@bao/court` v0.6.3 (2026-08-25).** The
-> escrow/slashing design below (§§1–7) is implemented in `escrow.ts` and its
-> behavior is unchanged since v0.2.x. The settlement side it feeds has since
-> gained full **WS-A Elements Taproot** support (`taprootSpend.ts`, new in
-> v0.6.0): script-tree derivation now uses the Elements-flavored tagged-hash
-> domains (`TapLeaf/elements`, `TapBranch/elements`, `TapTweak/elements`) and
-> Tapscript leaf version `0xc4`, control-block parity is derived from the
-> output key Q, and the Elements sighash + witness assembly are provided.
-> v0.6.2–v0.6.3 were consensus-correctness fixes — **every tree/tweak-derived
-> value produced by ≤ v0.6.2 is invalid on Elements chains**; correctness is
-> proven by a real on-chain Liquid elementsregtest script-path spend (txid
-> `59dc4a01d00224a9f19b8dc08326185610b565749a8e7d8f2574cbbdaad2ee34`).
-> The full WS-A taproot spec lives in **`baocommunity/bao.markets` →
-> `docs/proposals/WS-A-TAPROOT-ESCROW-SPEC.md`**; see this repo's
-> `CHANGELOG.md` entries **v0.6.0–v0.6.3** for the Elements consensus
-> corrections.
+> **Implementation status.** The escrow/slashing design below (§§1–7) is
+> implemented in `escrow.ts` and has been stable since v0.2.x. The settlement
+> side it feeds includes **WS-A Elements Taproot** support (`taprootSpend.ts`):
+> script-tree derivation uses the Elements-flavored tagged-hash domains
+> (`TapLeaf/elements`, `TapBranch/elements`, `TapTweak/elements`) and Tapscript
+> leaf version `0xc4`, control-block parity is derived from the output key Q,
+> and the Elements sighash + witness assembly are provided. The v0.6.2–v0.6.3
+> corrections fixed a consensus bug — **every tree/tweak-derived value produced
+> by ≤ v0.6.2 is invalid on Elements chains**; correctness is proven by a real
+> on-chain Liquid elementsregtest script-path spend (txid
+> `59dc4a01d00224a9f19b8dc08326185610b565749a8e7d8f2574cbbdaad2ee34`). See
+> the `taprootSpend.ts` vectors and `CHANGELOG.md` v0.6.0–v0.6.3.
 
-**Version:** 0.6.3 (tracks `@bao/court` v0.6.3 — this repository; module introduced in v0.2.3)
+**Version:** current package (module introduced in v0.2.3)
 **Status:** Implemented in `escrow.ts` (this package); rail execution remains
 host-side per ADR-001 (hybrid dual-panel escrow).
 **Scope:** Bond ownership proofs, deterministic escrow ledger, slashing and
@@ -27,9 +23,9 @@ redistribution computation. No networking, no sats movement, no ledger writes.
 
 ## 1. Why this exists
 
-`FROST_COURT_ORACLE_PAPER.md` (bao.markets, mirrors this package) stated that
-the court layer "does **not** implement bond escrow or slashing". A
-claim-by-claim audit confirmed:
+An earlier version of `FROST_COURT_ORACLE_PAPER.md` stated that the court
+layer "does **not** implement bond escrow or slashing". A claim-by-claim
+audit confirmed:
 
 1. Bond **verification** existed (`bondVerification.ts`: unspent UTXO, amount,
    scriptPubKey, confirmations via a Mempool/Esplora verifier) but had **no
@@ -41,12 +37,12 @@ claim-by-claim audit confirmed:
    and apply to their rail.
 3. There was **no slashing math** — `tallyVotes` surfaced `invalidReveals` as
    evidence, but the economic consequence (who is slashed by how much, who is
-   rewarded, where the bond goes) lived only in bao.markets' server-side
-   `DisputeEscrowService` and was not part of the shared protocol package.
+   rewarded, where the bond goes) lived only in host-side code and was not part
+   of the shared protocol package.
 
 This module closes all three gaps in the shared, rail-agnostic package so every
-consumer (bao.markets, 2140.wtf, future hosts) derives the **same** escrow and
-slashing results from the **same** inputs.
+consumer derives the **same** escrow and slashing results from the **same**
+inputs.
 
 ## 2. Design principles
 
@@ -129,9 +125,7 @@ Transitions:
 
 ## 5. Slashing & redistribution
 
-`computeRedistributionPlan(params)` implements the Kleros-style rules that
-bao.markets' `DisputeEscrowService` proved out (with its DISPUTE-CRIT-002 /
-HIGH-006 / HIGH-007 fixes):
+`computeRedistributionPlan(params)` implements the Kleros-style rules:
 
 | Participant | Consequence |
 |---|---|
@@ -151,9 +145,8 @@ rounding tolerance).
 
 ## 6. Integration contract for hosts
 
-1. **Pledge intake:** host records pledges with `EscrowLedger.record({purpose:
-   'juror_stake', ...})` when a pledge event is seen (bao.markets uses Kind
-   38034).
+1. **Pledge intake:** the host records pledges with `EscrowLedger.record({purpose:
+   'juror_stake', ...})` when a pledge event is seen.
 2. **Lock:** host runs `verifyBond` + `verifyBondOwnershipProof` (rail adapter
    derives the UTXO x-only pubkey from `scriptPubKey`), then
    `ledger.lock(id, ok)`.
@@ -180,8 +173,6 @@ input safety), and the ledger state machine (record/lock/fail/lock-guard,
 return/slash/forfeit/redistribute transitions, double-transition rejection,
 snapshot round-trip, `applyPlan` end-to-end for upheld and rejected disputes).
 
-Suite at v0.2.3 release: **520/520** in-package tests pass, `tsc --noEmit`
-clean. Current suite (v0.6.3, with settlement rails, simulation harness, the
-appeal coordinator/watcher port, and the taproot-spend vectors): **659
-passing / 660 total** — the one skipped test is the env-gated live
-elementsregtest proof (`npm run test:live`, see `CHANGELOG.md` v0.6.0–v0.6.3).
+The current test suite and gates are listed in the repository `README.md` §11;
+the only skipped test by default is the env-gated live elementsregtest proof
+(`npm run test:live`).

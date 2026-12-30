@@ -9,7 +9,7 @@
  * escrow). This module contains no networking and no event emission; every
  * function is pure and deterministic so any observer derives the same result.
  * Event kinds for pledges/slash evidence are owned by the host protocol layer
- * (bao.markets uses Kind 38034 for pledging; see
+ * (the host uses Kind 38034 for pledging; see
  * docs/FROST_COURT_ORACLE_PAPER.md for the protocol and kind space).
  *
  * @see docs/ESCROW-SLASHING.md
@@ -25,7 +25,7 @@ import { CanonicalWriter } from './courtSession';
 
 /**
  * Lifecycle status of a single juror stake / challenger bond deposit.
- * Mirrors the bao.markets StakeStatus vocabulary so both sides stay aligned.
+ * Mirrors the host StakeStatus vocabulary so both sides stay aligned.
  */
 export type EscrowStatus =
   | 'pending'       // Deposit announced, not yet confirmed
@@ -213,7 +213,7 @@ export interface RedistributionParams {
 /**
  * Build the deterministic slashing/redistribution plan for a dispute.
  *
- * Rules (Kleros-style, matches bao.markets DisputeEscrowService):
+ * Rules (Kleros-style, matching the host escrow protocol):
  * - Coherent jurors (voted with majority): stake returned + share of pool.
  * - Incoherent jurors: lose ALPHA_INCOHERENT (50%) of stake.
  * - Non-reveal jurors: lose 100%.
@@ -223,7 +223,7 @@ export interface RedistributionParams {
  *
  * Pure and deterministic: every observer derives the identical plan from
  * the same classification; O(n) over jurors. Verify with
- * {@link verifyRedistributionIntegrity} and execute via the host rail.
+ * {@link verifyRedistributionIntegrity} and execute via host rail.
  *
  * @example
  * ```ts

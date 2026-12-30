@@ -205,7 +205,7 @@ describe('T1 — the sign-rule predicate takes three parameters, two of them mon
     // that passes ρ and β in DIFFERENT units (both `fraction of V`, or both
     // sats) still gets the same verdict — but a host that passes one of each
     // does not. Pinned because #2434's constants are fractions and the host's
-    // bond is a sat amount (`DisputeEscrowService` `baseBond`).
+    // bond is a sat amount (`host escrow service` `baseBond`).
     expect(deriveMaxLadderRounds(P(0.85, 3, 3))).toBe(deriveMaxLadderRounds(P(0.85, 0.03, 0.03)));
   });
 

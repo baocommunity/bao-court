@@ -1,15 +1,15 @@
 {
   "generatedAt": "2026-11-11T23:05:44.876Z",
-  "coordinator": "baospace",
+  "coordinator": "coordinator-host",
   "relay": {
-    "box": "vps16gb",
+    "box": "host-a",
     "port": 18471,
     "protocol": "HTTP/1.1 JSON envelopes, relay-assigned monotonic seq"
   },
   "boxes": [
-    "vps16gb",
-    "bao8gb",
-    "bao-testnet"
+    "host-a",
+    "host-b",
+    "host-c"
   ],
   "jurorCount": 3,
   "pollMs": 20,
@@ -43,8 +43,8 @@
       "perBox": [
         {
           "idx": 1,
-          "box": "vps16gb",
-          "hostname": "ubuntu-16gb-nbg1-1",
+          "box": "host-a",
+          "hostname": "host-a",
           "nodeVersion": "v22.22.0",
           "wallMsOnBox": 1322,
           "ok": true,
@@ -77,8 +77,8 @@
         },
         {
           "idx": 2,
-          "box": "bao8gb",
-          "hostname": "bao8gb",
+          "box": "host-b",
+          "hostname": "host-b",
           "nodeVersion": "v20.20.0",
           "wallMsOnBox": 1346,
           "ok": true,
@@ -111,8 +111,8 @@
         },
         {
           "idx": 3,
-          "box": "bao-testnet",
-          "hostname": "ubuntu-26",
+          "box": "host-c",
+          "hostname": "host-c",
           "nodeVersion": "v22.22.0",
           "wallMsOnBox": 1516,
           "ok": true,
@@ -187,8 +187,8 @@
       "perBox": [
         {
           "idx": 1,
-          "box": "vps16gb",
-          "hostname": "ubuntu-16gb-nbg1-1",
+          "box": "host-a",
+          "hostname": "host-a",
           "nodeVersion": "v22.22.0",
           "wallMsOnBox": 1535,
           "ok": true,
@@ -221,8 +221,8 @@
         },
         {
           "idx": 2,
-          "box": "bao8gb",
-          "hostname": "bao8gb",
+          "box": "host-b",
+          "hostname": "host-b",
           "nodeVersion": "v20.20.0",
           "wallMsOnBox": 1441,
           "ok": true,
@@ -255,8 +255,8 @@
         },
         {
           "idx": 3,
-          "box": "bao-testnet",
-          "hostname": "ubuntu-26",
+          "box": "host-c",
+          "hostname": "host-c",
           "nodeVersion": "v22.22.0",
           "wallMsOnBox": 1556,
           "ok": true,
@@ -331,8 +331,8 @@
       "perBox": [
         {
           "idx": 1,
-          "box": "vps16gb",
-          "hostname": "ubuntu-16gb-nbg1-1",
+          "box": "host-a",
+          "hostname": "host-a",
           "nodeVersion": "v22.22.0",
           "wallMsOnBox": 6891,
           "ok": false,
@@ -365,8 +365,8 @@
         },
         {
           "idx": 2,
-          "box": "bao8gb",
-          "hostname": "bao8gb",
+          "box": "host-b",
+          "hostname": "host-b",
           "nodeVersion": "v20.20.0",
           "wallMsOnBox": 1368,
           "ok": null,
@@ -395,8 +395,8 @@
         },
         {
           "idx": 3,
-          "box": "bao-testnet",
-          "hostname": "ubuntu-26",
+          "box": "host-c",
+          "hostname": "host-c",
           "nodeVersion": "v22.22.0",
           "wallMsOnBox": 7195,
           "ok": false,

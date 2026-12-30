@@ -169,8 +169,8 @@ export function computeRequiredBond(
  * BAO Markets Mempool UTXO verifier.
  *
  * Supports both the singular `/tx/:txid/outspend/:vout` path and the
- * array `/tx/:txid/outspends` path used by the public BAO Markets custom signet
- * mempool backend (`https://mempool.bao.markets/api`).
+ * array `/tx/:txid/outspends` path used by standard Esplora-compatible
+ * mempool backends.
  */
 export function createBaoMempoolVerifier(baseUrl: string): BondVerifier {
   const root = baseUrl.endsWith('/') ? baseUrl.slice(0, -1) : baseUrl;

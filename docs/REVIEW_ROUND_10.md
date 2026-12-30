@@ -185,7 +185,7 @@ line`, `… the other three echo sites are escaped too`).
 
 ### 1.4 Is the refusal an oracle? (CLOSED-BY-DESIGN)
 
-The brief asks whether the error is "constant-shape, i.e. no oracle
+The review asks whether the error is "constant-shape, i.e. no oracle
 distinguishing bad whitespace from bad length". It is **not** constant-shape, and
 that is deliberate:
 
@@ -224,7 +224,7 @@ halves pinned.
 
 ### 2.2 A bond cannot be re-bound to a second challenge (BLOCKED)
 
-The brief's "one-hash-one-index at the CHALLENGE level". Measured:
+The "one-hash-one-index at the CHALLENGE level". Measured:
 
 | probe | result |
 |---|---|

@@ -32,7 +32,7 @@ and must be re-locked) or `BOND_PROOF_UNPARSEABLE` (no juror key to bind against
 
 | Property | Evidence |
 |---|---|
-| Runs across **separate machines** | relay on `vps16gb`, jurors on `vps16gb` / `bao8gb` / `bao-testnet`, coordinator local — not loopback |
+| Runs across **separate machines** | relay on `host-a`, jurors on `host-a` / `host-b` / `host-c`, coordinator local — not loopback |
 | Threshold correctness | N=3: **k=2** and **k=3** both produce one group key and one signature, verified independently by the coordinator from the published commitments |
 | **Bond-gated seats** | `BAO_COURT_BOND_CHECK_CMD` per juror, enforced after key publication and **before the roster**; three funded bonds → three `bondVerified:true`, one signature |
 | Fails closed on a bad bond | a genuinely **spent** bond loses its seat → `ROSTER_BELOW_THRESHOLD` → **no key, no signature** |
@@ -52,7 +52,7 @@ and must be re-locked) or `BOND_PROOF_UNPARSEABLE` (no juror key to bind against
 | Independent implementation | `scripts/differential/` | a Python wire reference written from the spec; 100,000 cases → **0 disagreements**, 51,252 accepted requests byte-identical |
 | Mutation | `docs/MUTATION_TESTING*.md`; `scripts/mutation/pass{1,2}-*.json` | **101 mutants as found** across three campaigns, **102 post-closure** (campaign 3 added M102); as found 86.8 % (46/53) → 96.0 % (24/25) → 82.6 % (19/23); post-closure, separately: 100 % of 52 applicable (M40 equivalent) → 96.0 % (M66 equivalent, unchanged) → 24/24. The survivors that mattered became spec holes, all closed |
 | Corpora | `docs/benchmarks/SCALE_CAMPAIGN_V2.md` | 1,587,000 units / **8,286,823 assertions** / 0 failures |
-| Soak | `docs/benchmarks/SOAK_3DAY.md` | 30,000 settlements, 3 epoch boundaries, 32/32 assertions with fault injection |
+| Soak | the soak notes | 30,000 settlements, 3 epoch boundaries, 32/32 assertions with fault injection |
 | Contract | `scripts/reproduce.sh` | 13 stages, digit-exact fixture, `REPRODUCED` |
 | Cross-check | `scripts/cross-check.mjs` | 288 claims / 524 refs, dangling codes fail the build |
 
@@ -84,7 +84,7 @@ npm run campaign:full               # 1.59M units / 8.29M assertions
 node scripts/court/multi-process-ceremony.mjs --matrix     # Byzantine relay matrix
 ```
 
-Host-side rail checks are described in `docs/operations/RAIL_BACKED_BONDS.md`
+Host-side rail checks are described in the operations notes
 (Liquid / on-chain / Cashu / Lightning, per rail × network × source).
 
 ## 6. Not proven (and why)
@@ -97,7 +97,7 @@ Host-side rail checks are described in `docs/operations/RAIL_BACKED_BONDS.md`
 | Private-signet rails are not public evidence | Lightning and Cashu are not enabled on public testnet | public testnet enabling them |
 | One operator holds court key, wallet and boxes | test infrastructure | a second, independent operator |
 | Bonds prove collateral **at verification time** | a bond prices the option, it does not remove it | — (by design) |
-| **On-chain verdict enforcement (PO-15) is a prototype, not a rail** | the Liquid release covenant (`BaoCourtEscrow.simf`) enforces the verdict by consensus — a FROST aggregate under `P_dispute` over `settle(d,o) = sha256(prefix_o ‖ DISPUTE_ID ‖ plan_root(o))`, with `plan_root` recomputed by the same fold that pays — and passes a 9/9 matrix with a real Pedersen-DKG 2-of-3 aggregate (host `bao.markets` #2710; `docs/SETTLEMENT-BINDING-ONCHAIN.md`; paper App. A, S-30), **and then survived 23 adversarial `pset run` attacks** — reordered slots, an appended output, a winner in a different asset, a winner pointed at the fee address, one satoshi short, the other branch/dispute/plan/domain, early and inflated refunds, and a **final-sequence refund** (`nSequence=0xffffffff`, so consensus ignores `nLockTime`) which `check_lock_height` refuses (review round 13, host #2713). But nothing on any chain locks value in it: no funding/PSET flow, no post-dispute transfer into the covenant, `P_dispute` still host-issued (the script cannot verify the ceremony), the host still assembles and broadcasts, confidentiality forfeited, MAX 8 winners, and the evidence is `pset run`, not a regtest consensus spend. **Every deployed rail still releases host-mediated** | funding + deployment of the covenant, and an `elementsd` regtest spend |
+| **On-chain verdict enforcement (PO-15) is a prototype, not a rail** | the Liquid release covenant (`BaoCourtEscrow.simf`) enforces the verdict by consensus — a FROST aggregate under `P_dispute` over `settle(d,o) = sha256(prefix_o ‖ DISPUTE_ID ‖ plan_root(o))`, with `plan_root` recomputed by the same fold that pays — and passes a 9/9 matrix with a real Pedersen-DKG 2-of-3 aggregate (host-side changes; the on-chain settlement-binding notes; paper App. A, S-30), **and then survived 23 adversarial `pset run` attacks** — reordered slots, an appended output, a winner in a different asset, a winner pointed at the fee address, one satoshi short, the other branch/dispute/plan/domain, early and inflated refunds, and a **final-sequence refund** (`nSequence=0xffffffff`, so consensus ignores `nLockTime`) which `check_lock_height` refuses (review round 13, host-side changes). But nothing on any chain locks value in it: no funding/PSET flow, no post-dispute transfer into the covenant, `P_dispute` still host-issued (the script cannot verify the ceremony), the host still assembles and broadcasts, confidentiality forfeited, MAX 8 winners, and the evidence is `pset run`, not a regtest consensus spend. **Every deployed rail still releases host-mediated** | funding + deployment of the covenant, and an `elementsd` regtest spend |
 | Majority collusion is κ-bounded | mechanism design | — |
 | No external replication | needs an unaffiliated evaluator | submission |
 
@@ -116,7 +116,7 @@ The continuous programs end at `2026-11-16T04:18:12Z` (rail soak) with the cerem
 - they publish a transcript signed with **their** key.
 
 **Steps.**
-1. Hand them `docs/MULTI_PROCESS_CEREMONY.md` (§ provisioning → fund bonds → run) and the host's `scripts/court/verify-bond.mts`; they install nothing of ours beyond the released package.
+1. Hand them `docs/MULTI_PROCESS_CEREMONY.md` (§ provisioning → fund bonds → run) and the host's the bond verifier; they install nothing of ours beyond the released package.
 2. They run **two** ceremonies: `happy-k2` with their bonds (expect one verified signature) and `bonded-wrongseat` (expect `BOND_JUROR_MISMATCH`/`BOND_SCRIPT_MISMATCH`, roster below threshold, no key, no signature).
 3. They publish: group-key fingerprint, the signature, their bond refs (outpoints), and the refusal codes — public data only.
 4. **We verify their transcript independently** (re-derive the key from their published commitments, verify the FROST signature, re-check their bonds on-chain), and they verify ours.
@@ -129,6 +129,6 @@ The continuous programs end at `2026-11-16T04:18:12Z` (rail soak) with the cerem
 ## 7. Where the artifacts live
 
 - **Protocol**: `baocommunity/bao-court` — tags `v0.11.0 … v0.17.0`, each with a GitHub Release.
-- **Host**: `baocommunity/bao.markets` — `packages/lib/frost-court` byte-exact mirror, plus the rail verifiers and the soak programs.
+- **Host**: the reference implementation — the vendored package byte-exact mirror, plus the rail verifiers and the soak programs.
 - **Client**: `2140wtf/2140wtf` — `court-core` mirror, pinned to the tag.
-- **Paper**: three byte-identical copies (`docs/architecture/frost-plan/`, `public/`, and the protocol repo), sha256 `e7c45bbe…` (v0.17.0).
+- **Paper**: three byte-identical copies (the architecture notes, `public/`, and the protocol repo), sha256 `e7c45bbe…` (v0.17.0).

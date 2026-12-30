@@ -38,9 +38,9 @@
  * DOMAIN v2. R43 inserts the round-bond witness into the preimage and bumps the
  * domain string, because a v1 hash that ignores a field cannot be "fixed" by
  * adding it — the old digest would still verify for a request with a different
- * witness. The host carries a byte-identical implementation in
- * `CourtEscalationService.ts` (`ESCALATION_REQUEST_DOMAIN`), and both suites pin
- * the same known-answer digest so the two cannot drift.
+ * witness. The host carries a byte-identical implementation using
+ * `ESCALATION_REQUEST_DOMAIN`, and both suites pin the same known-answer
+ * digest so the two cannot drift.
  *
  * REVIEW ROUND 8 — what the round-7 codec did NOT do. The original shape had
  * three defects, all fixed here and pinned in `__tests__/reviewRound8.test.ts`:

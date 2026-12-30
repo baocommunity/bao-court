@@ -4,7 +4,7 @@
 `docs/review-round-4` · **Scope:** the newest layer — the per-round escalation
 bond (`roundBondProofHash` / `requireRoundBond`, R31), the derived ladder bound
 (`ladderEconomics.ts`), the decay pairing (`penaltyAging.ts`), and the host's
-churn cap (bao.markets R31a / migration 233 + 234).
+churn cap (the host R31a / host schema changes).
 
 **Method.** Rounds 2 and 3 reviewed and then attacked the *previous* fixes. This
 round takes the v0.13 surface and attacks it from the inside: the reducer is the
@@ -29,7 +29,7 @@ shipped here (§5). Everything else is a registered residual with a fix shape.
 | the same file against the unfixed base (`git show origin/main:<file>`) | **6 failed** — every closure is real, not asserted after the fact |
 | `npm test` (full suite) | **1,677 passed / 1 skipped (74 files + 1 skipped file)** — §7 |
 | `npm run typecheck` | clean |
-| host probe (bao.markets @ 77e63c222, source audit + its own tests) | §4, no runnable cross-repo harness |
+| host probe (the host @ 77e63c222, source audit + its own tests) | §4, no runnable cross-repo harness |
 
 **Verdict summary.** 2 EXPLOITABLE (both fixed here) · 1 EXPLOITABLE-at-host
 (registered) · 4 PARTIAL (1 fixed, 1 barrier hardened, 2 registered) · the rest
@@ -205,8 +205,8 @@ cases'*.
 (`courtConfirmationMachine.ts:290,318`), and a witness with no round bond is
 accepted on that case — a challenger reaches round 3 and 4 on the **one**
 membership bond, i.e. `ΔC = 0`, the r30-1 finding, live in the default config.
-The hosted deployment is on the permissive path twice over: `bao.markets`
-vendors **v0.12.0** (`packages/lib/frost-court/package.json`) and has no
+The hosted deployment is on the permissive path twice over: the host
+vendors **v0.12.0** (the vendored package) and has no
 `roundBond`/`requireRoundBond` reference anywhere, and its production code does
 not drive this machine (only the synthetic-juror harness imports
 `hashCourtConfirmation`).
@@ -293,8 +293,8 @@ frozen config**, and nothing refuses it:
   with `maxLadderRounds: 5` is constructible while `ladderCapWithinBound` says a
   `0.75` jury admits 2. Pinned: *'(registered r33-7) the machine accepts a frozen
   depth ABOVE the derived bound'*.
-- **In the host:** `bao.markets` creation writes the frozen pair
-  (`routes/markets.ts:2211` → migration 233 `court_max_ladder_rounds`) from
+- **In the host:** the host creation writes the frozen pair
+  (`the host route` → host schema changes `court_max_ladder_rounds`) from
   `BAO_COURT_MAX_LADDER_ROUNDS`, and **no code path calls
   `deriveMaxLadderRounds` / `ladderCapWithinBound` / `deriveLadderFlipRound`**
   (`git grep` over the hosted head returns only this package's own tests). Worse,
@@ -375,12 +375,12 @@ behaviour change in a review round); documented in the module and pinned by
 
 ---
 
-## 4. T4 — the churn cap (host, bao.markets @ 77e63c222)
+## 4. T4 — the churn cap (host, the host @ 77e63c222)
 
-`assessCourtCohortCapacity` (`packages/api/src/services/court/CourtCohortCapacity.ts`)
+`assessCourtCohortCapacity` (the host implementation)
 recomputes the cap at `min(N_cfg, drawable cohort)` and flags `cap_degraded`; the
 gate is called at creation, at `addLiquidity` and at escalation
-(`routes/courtEscalation.ts:163-180`). Four attacks.
+(`the host route`). Four attacks.
 
 ### 4.1 r33-10 — "unmeasured" means no cap change, and demo/mainnet are always unmeasured (EXPLOITABLE-at-host, registered)
 
@@ -390,7 +390,7 @@ gate is called at creation, at `addLiquidity` and at escalation
 so `capDegraded` is false and every gate passes. The host's own test asserts it:
 
 ```ts
-// CourtCohortCapacity.test.ts › 'a demo deployment without a stated cohort is UNMEASURED — no change'
+// host cohort-capacity module.test.ts › 'a demo deployment without a stated cohort is UNMEASURED — no change'
 expect(result!.cohortUnmeasured).toBe(true);
 expect(result!.capDegraded).toBe(false);          // and capEffectiveSats is the policy cap
 ```
@@ -413,7 +413,7 @@ becomes fail-closed instead of fail-open.
 
 - `court_jurors` is written only by `admitJuror` (`courtJurorAdmission.ts:47-56`)
   behind `POST /admin/court/jurors` with `requireAuth` + `requireScope('admin')`
-  (`routes/admin.ts:254-285`), plus the operator env seed
+  (`the host route`), plus the operator env seed
   (`BAO_COURT_JUROR_PUBKEYS`). The schema's `source` CHECK admits only
   `operator`/`turnstile`, and **no turnstile path exists** — so there is no
   self-registration: sybil inflation requires admin compromise.
@@ -447,10 +447,10 @@ the *next* value-increasing action.
 
 `assessCourtCohortCapacity` runs `readCourtCapacityRow` (one `pgQuery`) and then
 `resolveDrawableCourtCohortSize` (a second `pgQuery`) with **no transaction** when
-the caller omits `client` — and `routes/courtEscalation.ts:164` omits it. The
+the caller omits `client` — and `the host route` omits it. The
 exposure basis (`markets.liquidity + amm_pools.liquidity_l`) can therefore move
 between the two reads, and a concurrent `addLiquidity` (which *does* hold the
-pool row lock, per `courtExposureGate.ts`'s contract) can commit after the
+pool row lock, per `host exposure gate.ts`'s contract) can commit after the
 escalation gate read the old basis. Two requests each pass against the pre-state:
 the classic TOCTOU, in the same module that exists because of a TOCTOU (r29-8).
 
@@ -484,8 +484,8 @@ that treated the old clamp as a legal cap was being told the wrong thing).
 
 ## 6. Residuals registered (owner decides, host fixes)
 
-Disposition of every row in this table: `bao.markets`
-`docs/operations/REGISTERED_FINDINGS_SWEEP.md` (round 34, with an owner and the
+Disposition of every row in this table: the host
+the operations notes (round 34, with an owner and the
 trigger that would force each one).
 
 | # | Residual | Where | Fix shape |

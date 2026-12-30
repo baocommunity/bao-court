@@ -1,11 +1,11 @@
 # Lane projections — `projection: 'lane'` (v0.15.3)
 
-**Finding:** r12-1's second clause, measured by the host sync (bao.markets
-PR #2488, draft) — *"no `ladder` ⇒ `ladderRound` must be 0"* is true of every
+**Finding:** r12-1's second clause, measured by the host sync (the host
+host-side changes, draft) — *"no `ladder` ⇒ `ladderRound` must be 0"* is true of every
 state the machine produces and false of the state a host persists.
 
-**The defect.** `bao.markets` runs the escalation LANE of the confirmation
-machine (`packages/api/src/services/court/CourtCaseMachineState.ts`). Its row
+**The defect.** the host runs the escalation LANE of the confirmation
+machine (the host implementation). Its row
 holds a `Pick` of `CourtConfirmationMachineState` — `phase`, `ladderRound`, the
 policy flags, the roster, the challenge/excalation ledgers — and **no `ladder`**,
 because the ladder in that deployment is the case row's
@@ -107,7 +107,7 @@ unchanged in intent and both still red a hostile snapshot; the barrier's
 about (a FULL state), and the lane's refusal names the declaration that would
 have made it legal.
 
-## Host migration (bao.markets)
+## Host migration (the host)
 
 1. Add `'projection'` to `CourtCaseMachineLaneState`'s `Pick` and set
    `projection: 'lane'` in `buildCaseMachineLaneState`.

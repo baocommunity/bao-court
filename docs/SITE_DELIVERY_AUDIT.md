@@ -1,6 +1,6 @@
 # Site delivery audit — how `court.bao.network` reaches a reader
 
-On 2026-11-17 `bao.markets` answered **429** at the edge while
+On 2026-11-17 the BAO Markets host answered **429** at the edge while
 `https://court.bao.network/` answered **200**. That makes the court landing page
 the one BAO surface a visitor can still reach during an edge incident — so *how*
 it is delivered, and what happens when JavaScript, bandwidth or the origin are
@@ -186,7 +186,7 @@ curl -sSI https://baocommunity.github.io/bao-court/ | grep -i location
 
 GitHub Pages 301s its own `*.github.io` host to the custom domain, so the
 document exists at **exactly one origin behind exactly one Cloudflare zone**. If
-the rule that produced the `bao.markets` 429 were extended to the `bao.network`
+the rule that produced the BAO Markets 429 were extended to the `bao.network`
 zone, court.bao.network would go with it and there is no origin-side fallback to
 point readers at. Mitigations are edge-side only (cache + serve-stale, §7); the
 repo cannot create a second origin.
@@ -276,7 +276,7 @@ check it landed.)
    pin a 404 for a path that later exists.
 4. **Compression (F-3):** no action available — GitHub Pages chooses the
    encoding. Record the 2.9 kB rather than chase it. If the document is ever
-   served from BAO's own origin (bao8gb), prefer `br`/`gzip` over `zstd` for
+   served from BAO's own origin (host-b), prefer `br`/`gzip` over `zstd` for
    this payload.
 
 About deployments: a 600 s edge TTL means a deploy can lag up to 10 minutes at

@@ -1,15 +1,11 @@
-# The Expert Re-Verify — five economic attacks on the post-fix incentive layer
+# Economic re-verification — five attacks on the post-fix incentive layer
 
-**Round 30 (2 of 2), expert-verifier pass.** The two prior rounds asked whether
-each fix answered its reviewer (`REVIEW_ROUND_2.md`) and what each fix itself
-opened (`REVIEW_ROUND_3.md`). This round asks the *economic* version of the
-second question, on the layer as it now ships: **does the incentive structure
-still hold its inequality after the fixes, and where did a fix move an attack
-rather than remove it?**
+This note attacks the economics of the incentive layer as it ships: **does
+the incentive structure still hold its inequality after the earlier fixes, and
+where did a fix move an attack rather than remove it?**
 
-**Base:** `origin/main` @ `bb52800` (`v0.12.1`) plus the host-side R30 changes
-(`bao.markets` `7e71dd197`: exposure re-assessment + per-market ladder freeze).
-**Branch:** `docs/econ-verify`. **Premises:** the game of
+**Base:** the package at the reviewed revision, plus the host-side exposure
+re-assessment and per-market ladder freeze. **Premises:** the game of
 [`00-model.tex.md`](00-model.tex.md) (players, A1–A9, closed-budget lemma L-0),
 unchanged. Where an attack needed a model change it is stated in that attack's
 §*model change* and added to this file's own ledger (§8), never silently
@@ -28,7 +24,7 @@ not a finding.
 |---|---|---|---|
 | r30-1 | the escalation bond is an unbounded **option** (one bond, every round) | **EXPLOITABLE** — priced option not enforced (farming sign stays safe at $a_f = 0.9$) | farming EV improves from −2.40 % to −1.86 % of $V$ at the shipped cap (−0.543 % at the protocol cap); venue/griefer cost ratio **0.86× at $R{=}2$ but 54.1× at $R{=}5$** |
 | r30-2 | the frozen ladder vs a **shrinking cohort** | **EXPLOITABLE at host** | 135 → 45 seats: capacity $0.405V$ vs $1.215V$ = **2.47× short**; the honest cap falls from *unbounded* to **101,250 sats** |
-| r30-3 | the $\lceil 2N/3\rceil$ default vs an explicit **3-of-5** in the cap | **SAFE** (the brief's premise is false) | $\kappa_q = 2.75$–$4.64$ is **slack in the cap's favour**, not exposure; the cap binds at $\rho = 0.5325$ (4-of-5) vs $\rho = 0.3471$ (3-of-5) |
+| r30-3 | the $\lceil 2N/3\rceil$ default vs an explicit **3-of-5** in the cap | **SAFE** (the premise is false) | $\kappa_q = 2.75$–$4.64$ is **slack in the cap's favour**, not exposure; the cap binds at $\rho = 0.5325$ (4-of-5) vs $\rho = 0.3471$ (3-of-5) |
 | r30-4 | **decaying commitment** vs the retainer | **EXPLOITABLE** — the fix raised the loop's value | ramp average **0.6298 vs 0.5000** (6/6), **0.7225 vs 0.5000** (1/6), dominating the cliff at every finite cycle; retainer optimum unchanged at $p^{*} = \max(0, 2\tau-1)$ |
 | r30-5 | **shadow-mode** asymmetry | **SAFE** on the label, **EXPLOITABLE-lite** on grandfathering | no secret: every input is public; the grandfathering bound is exactly r30-2's 2.47×, and the frozen 135-seat config is scale-free ($\gamma\sigma N = 1.215$) |
 
@@ -49,10 +45,10 @@ changes is the **rule** attached to three of them.
 | escalation authority | witness-bound to **this** challenger's accepted bond (`idx` + hash); the log is re-verified at finalize | `confirmationMachineHandlers.ts:543–556` (r29-1), `confirmationMachineCore.ts:313–413` (r29-2) |
 | ladder depth | frozen **in state** at creation, default 2, bounded 1..5 | `courtConfirmationMachine.ts:280–287`, `confirmationMachineTypes.ts:205` |
 | round panel | host-supplied per round, bounded only by $[3, \text{MAX}]$ | `confirmationMachineHandlers.ts:262–263`, `confirmationMachineCore.ts:121–134` |
-| economic cap | $\gamma = 0.45$ fail-closed, derived per ladder config, re-assessed against **server-side** exposure, ladder **frozen per market** | host `packages/markets/services/bao-markets/courtEconomicRatio.ts` (`DEFAULT_COURT_ECON_GAMMA`, `deriveCourtEconomicCap`, `resolveCourtMarketExposureSats`, `resolveCourtLadderFreeze`) |
+| economic cap | $\gamma = 0.45$ fail-closed, derived per ladder config, re-assessed against **server-side** exposure, ladder **frozen per market** | host economic-ratio module (outside this package) |
 | bond schedule | $\max(0.05 V_m, 10{,}000)\cdot 2^{r-1}$ per round at the **helper**; the machine charges it once (§1) | `escrow.ts:117–129` (`calculateBondAmount`); `confirmationMachineHandlers.ts:546–552` |
-| retainer metric | $S = a_r(\tfrac12 + \tfrac12 p_r)$, FLOOR 0.5, window-local | host `courtSlaComposite.ts:24,59` |
-| reputation weight | $w_0\cdot g\cdot\Pi\text{pen}\cdot(1+\lambda\sum c_e 0.9^{\text{age}})$, floored at $0.5w_0$, **then** continuous idle decay $w = w_0 + (\text{earned}-w_0)e^{-\lambda\,\text{idle}}$, $\lambda = \ln 2/3$ | host `jurorReputationWeight.ts` (`decayLambda`, `computeJurorWeight` step 5) |
+| retainer metric | $S = a_r(\tfrac12 + \tfrac12 p_r)$, FLOOR 0.5, window-local | host SLA module |
+| reputation weight | $w_0\cdot g\cdot\Pi\text{pen}\cdot(1+\lambda\sum c_e 0.9^{\text{age}})$, floored at $0.5w_0$, **then** continuous idle decay $w = w_0 + (\text{earned}-w_0)e^{-\lambda\,\text{idle}}$, $\lambda = \ln 2/3$ | host reputation module (`decayLambda`, `computeJurorWeight` step 5) |
 | ladder price | $\Delta C_{r+1} = 3^{r+1}b_0$ cumulative $4/13/40/121/364\times$ | **spec-pinned** (05 §5.3) — see r30-1 |
 
 The last row is the hinge of the first attack: **the price curve is
@@ -80,7 +76,7 @@ state.challenges.some((c) => c.idx === idx && c.bondProofHash === event.bondProo
 That is a **membership** test, not a **consumption** test. No event in the
 machine carries a per-round bond amount, `accept_challenge` is the only event
 that admits a bond, and the escalation event carries no amount at all. The host
-agrees: `CourtEscalationService.EscalationRequest.bondTxid` is documented as
+agrees: `host escalation service.EscalationRequest.bondTxid` is documented as
 "the case's challenge bond" — one per case, reused (r29-3, registered as LOW
 "bounded at 5 rounds"). So the shipped marginal cost is
 
@@ -370,7 +366,7 @@ A market created with an explicit 3-of-5 quorum records
 `quorumBelowSupermajority: true` (`courtConfirmationMachine.ts:270`). The
 economic cap takes $\{V, \text{rail}, \text{cohort}, \gamma\}$ and **no quorum**
 (`assessCourtEconomicRatio`), and $\gamma = \alpha p_{\text{flip}}$ with no
-threshold term. So does a 3-of-5 market make the cap optimistic? The brief says
+threshold term. So does a 3-of-5 market make the cap optimistic? The review says
 yes, and proposes a correction factor. It does not — and the reason is worth
 writing down, because it is a defect in the cap's *contract*, not in its
 arithmetic.
@@ -407,7 +403,7 @@ $V_{\max}$ is **strictly decreasing in $\pi$**: the more likely the captured
 verdict is to survive, the *smaller* the admissible value, because a surviving
 capture is a capture the attacker did not have to pay the flip premium for. So a
 **weaker quorum — which raises $\pi$ — makes the cap TIGHTER, not looser.** The
-correction factor the brief asked for exists, and it points the other way:
+correction factor the review asked for exists, and it points the other way:
 
 $$\kappa_q = \frac{\pi(N, q, \rho)}{\pi(N, \lceil 2N/3\rceil, \rho)}
 \qquad\text{(exact binomial, shipped panels)}$$
@@ -419,7 +415,7 @@ $$\kappa_q = \frac{\pi(N, q, \rho)}{\pi(N, \lceil 2N/3\rceil, \rho)}
 | 0.45 | 0.406873 | 0.131220 | 3.1007 | 32,654 |
 | 0.49 | 0.481255 | 0.175250 | 2.7461 | 36,870 |
 
-**If the cap were divided by $\kappa_q$** (the brief's proposal) the shipped
+**If the cap were divided by $\kappa_q$** (the proposal) the shipped
 45-seat floor cap would fall from 101,250 to 21,838–36,870 sats. That would be
 *correct* only under the reading where the prize is $\pi$-weighted **and**
 $p_{\text{flip}}$ is held fixed — and that reading contradicts itself, because
@@ -444,7 +440,7 @@ and the P+ε free-attack share — both already published in 05 §1 and §3.
 
 ### 3.4 Verdict
 
-> **SAFE for the cap at the shipped ladder — the brief's premise is false.**
+> **SAFE for the cap at the shipped ladder — the premise is false.**
 > $\kappa_q \in [2.746, 4.636]$ is **slack in the cap's favour**: applying the
 > correction would refuse markets that are provably safe. The quorum's real cost
 > is two regime *thresholds* — the free-attack share ($\rho$ 0.686 → 0.500) and
@@ -486,7 +482,7 @@ a binomial tail at the call site (the R28 defect, one layer up).
 ### 4.1 Model change
 
 R23 replaced the idle-reset **cliff** with continuous decay (host
-`jurorReputationWeight.ts`, review item 3):
+`host reputation module`, review item 3):
 
 $$w(\text{idle}) = w_0 + \big(\text{earned} - w_0\big)\,e^{-\lambda\,\text{idle}},
 \qquad \lambda = \frac{\ln 2}{3}\ \text{(half-life 3 idle epochs)},$$
@@ -758,7 +754,7 @@ behaviour changed, so no consumer breakage.
 | r30-1a | the escalation bond is a membership test, not a consumption test — one bond funds every round | **MAJOR** (economic; bounded at 5 rounds) | `bao-court` v0.13: `accept_challenge.round` + `escalate.bondRound` + log monotonicity |
 | r30-1b | the spec's ladder triples ($3^{r}$) while `escrow.ts:117–129` doubles ($2^{r-1}$) | MEDIUM | reconcile `calculateBondAmount` with 05 §5.3 before wiring r30-1a |
 | r30-1c | the ladder cap is a constant while the option's sign depends on the **measured** $a_f$ | MEDIUM (policy) | host pre-flight: $a_f$ measurement + $\texttt{maxLadderRounds} \le \lfloor \ln(\rho/(\rho+\beta))/\ln a_f\rfloor$ |
-| r30-2a | the frozen cohort config is never compared with the eligible cohort | **MAJOR** (host) | `bao.markets`: cohort check at escalation + `min(cap)` at creation/deposit |
+| r30-2a | the frozen cohort config is never compared with the eligible cohort | **MAJOR** (host) | the host: cohort check at escalation + `min(cap)` at creation/deposit |
 | r30-2b | `open_ladder_round` accepts a round roster of 3 seats for a round-2 rung | MEDIUM | `v0.13`: enforce `≥ round0 · 3^{round}` with the event-shape work |
 | r30-3a | the cap quotes one number without its $\pi$; (5.2) and (5.6) of 05 weight $\pi$ inconsistently | MEDIUM (contract) | host: state $\pi$, default 1, log $\kappa_q$ |
 | r30-4a | idle decay is anchored at $w_0$ in both directions, so idleness never lowers a penalised weight | **MAJOR** (economic) | host: `anchor = earned >= w0 ? w0 : floor` (one line) |
@@ -805,7 +801,7 @@ behaviour changed, so no consumer breakage.
 8. **r30-1's EV assumes the bond is returned on a win.** If the host forfeits
    the bond on any lost *round* rather than on a lost *case*, the option is not
    free and the erosion vanishes; the closed-budget ledger's `bond_forfeit`
-   inflow is per case, and `CourtEscalationService` carries one bond per case,
+   inflow is per case, and `host escalation service` carries one bond per case,
    which is what this file assumes.
 
 ---

@@ -1,4 +1,4 @@
-# BAO Court — Symposium Figure Inventory
+# BAO Court — Presentation Figure Inventory
 
 **Version:** round 16 (presentation artifacts) · tracks `@bao/court` v0.10.2
 **Companion:** [`OUTLINE.md`](OUTLINE.md) (slide↔figure mapping) · [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md)
@@ -266,9 +266,9 @@ by a named adversarial test.
           CVE-2025-58359/RFC 6962) ── PR #49 ── 12 mechanisms
  R7   ──  differential parity + adversarial Nostr ── PR #52/#51 ── 3 real bugs
  R8   ──  performance: measured, byte-identical, refusals recorded ── PR #50/#54
- R9   ──  soak at 10k/day (virtual clock) ── host PRs #2293/#2295 ── found F6
+ R9   ──  soak at 10k/day (virtual clock) ── host-side changes/#2295 ── found F6
  R10  ──  host-side mechanism audit (economic: ack farming, redelivery
-          griefing, epoch replay) ── host PR #2294
+          griefing, epoch replay) ── host-side changes
       ──  + threat model formalization + claim cross-check ── PR #62/#63/#64
           (272 claims, 95.2% with executable proof, 0 dangling pointers)
 

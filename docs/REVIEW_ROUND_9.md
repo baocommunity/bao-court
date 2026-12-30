@@ -335,7 +335,7 @@ in `PER_ROUND_BOND.md`.)
 
 ### 2.3 The binding is a trust anchor, not a proof (REGISTERED, r9-6)
 
-**Attack.** The brief's question — can the binding be supplied *wrong*? — has the
+**Attack.** The question — can the binding be supplied *wrong*? — has the
 answer yes, trivially: pass the wire's own claims as the "authenticated" values.
 
 ```
@@ -351,7 +351,7 @@ pubkey — byte-for-byte the r8-2 attribution forgery.
 function receives two strings; it cannot tell the value the host *verified* from
 the same value *copied*, and the state has no idx→pubkey registry to check
 against (r29-5/r38-3). The fix therefore moved trust to the host — the doctrine
-question the brief raises (r40-3 preemption) is answered honestly here: the guard
+question the review raises (r40-3 preemption) is answered honestly here: the guard
 is real (the honest binding refuses that request), but it cannot audit its own
 input.
 
@@ -403,7 +403,7 @@ alternative if a future deployment needs the machine to prove it.
 The refusal is `challenges.filter(hash)` returning **more than one** record — one
 proof hash, two owners, on a restored snapshot (the r38-1 invariant already
 refuses to *create* that shape). The reverse shape — one owner with two bonds,
-which the brief also asks about — is a **different** case and is deliberately not
+which the review also asks about — is a **different** case and is deliberately not
 refused by the mapper: the filter matches the witness exactly, so exactly one row
 is selected and the attribution (`challengerIdx`) is the same for both. A
 mapper that "resolved" the two rows would be choosing which bond the request is

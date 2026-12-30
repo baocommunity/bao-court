@@ -14,7 +14,7 @@
 #   logs       follow the unit's journal
 #
 # Everything is a USER unit: no root, no system-wide service. `loginctl
-# enable-linger` makes the timer survive logout (already enabled on baospace).
+# enable-linger` makes the timer survive logout (already enabled on coordinator-host).
 #
 # The soak itself runs from THIS checkout (`--repo=`), so a checkout that gets
 # deleted takes the program with it: install it from a durable path.

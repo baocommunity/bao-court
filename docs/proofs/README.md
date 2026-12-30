@@ -1,11 +1,11 @@
 # docs/proofs/ — The Proofs Index
 
-Round 18 of the symposium program: complete, line-checked mathematical proofs
-of the six core properties of the BAO Court protocol. Every proof cites the
-actual guards (`file:lines`), states its premises explicitly, and maps to
-executable evidence (tests / model checking / differential parity). A proof
-step that could not be made rigorous is recorded as an explicit LEMMA-GAP in
-the file and in §4 below — none are papered over.
+Complete, line-checked mathematical proofs of the six core properties of the
+BAO Court protocol. Every proof cites the actual guards (`file:lines`), states
+its premises explicitly, and maps to executable evidence (tests / model
+checking / differential parity). A proof step that could not be made rigorous
+is recorded as an explicit LEMMA-GAP in the file and in §4 below — none are
+papered over.
 
 These proofs *formalize* what `docs/FORMAL_INVARIANTS.md` states and what
 `docs/CROSS_CHECK.md` maps to executable evidence; they generalize the finite

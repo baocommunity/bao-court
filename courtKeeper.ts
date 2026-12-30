@@ -1,8 +1,8 @@
 // Copyright © 2026 baocommunity — licenced under AGPL-3.0 (see LICENSE.txt).
 
 /**
- * Keeper designation and reveal verification for the BANOS direct-settlement
- * seam (Construction A of the Court x settlement plan; see README section 9).
+ * Keeper designation and reveal verification for the Court × settlement seam
+ * (Construction A of the settlement interface; see README section 9).
  *
  * For each matched contract, two DIFFERENT jurors are designated from the
  * Court roster: keeper_yes and keeper_no. Each keeper locally generates its

@@ -698,8 +698,8 @@ _KAT_REQUEST = {
     "signedAtSec": 1_790_000_000,
 }
 
-#: The digest the host's `CourtEscalationService.ts` and the package suite both
-#: pin (KNOWN ANSWER, v2 domain). Reproducing it from the prose is the cheapest
+#: The digest the host's escalation service and the package suite both pin
+#: (KNOWN ANSWER, v2 domain). Reproducing it from the prose is the cheapest
 #: independent confirmation that this file read the contract correctly.
 KAT_DIGEST = "38f94655c82847e158c451d02e338db9f6742d23556c029ed6b7773e0e0bab5f"
 KAT_PREIMAGE = "\u0000".join(

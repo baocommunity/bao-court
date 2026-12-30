@@ -1,15 +1,14 @@
-# docs/proofs/security/ — The Security-Definition Layer (Round 20)
+# docs/proofs/security/ — The Security-Definition Layer
 
-Round 20 of the symposium program, the **highest-theory round**: what does
-"universal confirmation" **guarantee**, as a formal game-based security
-definition — and does the shipped protocol **realize** the guarantee?
+What does "universal confirmation" **guarantee**, as a formal game-based
+security definition, and does the shipped protocol **realize** that
+guarantee?
 
-This layer sits **above** round 18's five proofs (`docs/proofs/01…05-*.tex.md`,
-the T1–T5 layer): those prove properties of the *pieces* (encoding, Merkle,
-tally, machines, threshold). Round 20 defines the *protocol-level* games and
-proves the composed protocol realizes them, by reduction to the pieces. The
-distinction is exactly 'proofs about the components' vs 'the protocol's
-security is a theorem'.
+This layer sits **above** the five component proofs
+(`docs/proofs/01…05-*.tex.md`, the T1–T5 layer): those prove properties of
+the pieces (encoding, Merkle, tally, machines, threshold). This layer defines
+the protocol-level games and proves the composed protocol realizes them by
+reduction to the pieces.
 
 ---
 
@@ -87,11 +86,11 @@ One-line version: **B1/B2/B3 (unconditional, structural) + S1–S5
 - **Economics round** (`proofs/economics/`): supplies the PO-1/κ-bounded
   majority-collusion analysis that 02-limitations §1 explicitly scopes out
   of the cryptographic layer.
-- **Round 18** (`docs/proofs/01…05`): the primitive layer T1–T5; every
+- **Primitive proofs** (`docs/proofs/01…05`): the T1–T5 layer; every
   non-elementary proof step here cites it by theorem number and section.
 - **Threat model** (`docs/THREAT_MODEL.md`): the adversary tuples (§2.1)
-  and proof obligations (§6, PO-1/2/3…) that round 20 formalizes as games;
-  PO-3 and PO-10/11 remain open exactly as registered there.
+  and proof obligations (§6, PO-1/2/3…) formalized here as games; PO-3 and
+  PO-10/11 remain open exactly as registered there.
 
 ## 5. Reviewer's checking path (≈ 90 minutes)
 

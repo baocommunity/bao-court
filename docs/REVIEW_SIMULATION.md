@@ -2,7 +2,7 @@
 
 **Version:** tracks `@bao/court` v0.13.0 · **Date:** 2026-11-11 · **Round:** 16
 (rounds 29–34 recorded in REVIEW_ROUND_3/4 and App. A.5 of the paper)
-(symposium external-review simulation)
+(review external-review simulation)
 
 **Method.** Three reviewer personas — a formal-methods skeptic (A), an applied
 cryptographer (B), a systems/economics reviewer (C) — were tasked with
@@ -233,11 +233,11 @@ machine-checked index, which is the authoritative count).
 *Conduct: read CRYPTO_AUDIT against the code (`crypto.ts`, `signing.ts`,
 `dkg.ts`, `independentDkg.ts`, `validator.ts`, `nip44Crypto.ts`), the
 `@vbyte/frost` dependency analysis, the selection-seed analysis, and the
-host-repo LLM-juror boundary (`hermesAdvisor.ts`, `marketQualityBot.ts`).*
+host-repo LLM-juror boundary (`the advisory-LLM module`, `the host sanitizer`).*
 
 ### B-1 (MAJOR) — The LLM-juror boundary is one adversary-table row; the untrusted-evidence→prompt flow is nowhere analyzed [FIX SHIPPED]
 
-**Attack.** THREAT_MODEL §2.1 defines ADV-LLM ("hermes-juror trust
+**Attack.** THREAT_MODEL §2.1 defines ADV-LLM ("advisory-LLM trust
 boundary… fully controls the advisory LLM's outputs… controls no keys") — and
 that one table row is the *entire* treatment. The paper never mentions the
 LLM juror at all (grep: zero hits). CROSS_CHECK has no ADV-LLM claim and no
@@ -247,10 +247,10 @@ prompt** — a disputant can write evidence whose prose is a prompt injection,
 so "LLM advises, key signs" inherits the strength of a sanitizer and a
 "mechanical policy" that this repository neither specifies nor pins.
 
-**Evidence-check.** Host repo: `packages/api/src/services/hermesAdvisor.ts`
+**Evidence-check.** Host repo: the host implementation
 does fail-closed network-marker + BIP-340 signature verification of the
 *report* (good — that boundary is real), and the shared sanitizer
-(`marketQualityBot.sanitizeMarketText`) is a **regex blacklist of English
+(the host text sanitizer) is a **regex blacklist of English
 injection phrases** ("ignore previous instructions", "you are now", "DAN"…)
 after Unicode normalization — semantically trivial to bypass in other
 languages, paraphrases, or structured-markdown injection. The boundary claim
@@ -433,7 +433,7 @@ admits this, but THREAT_MODEL §4.5-Y4 says "soak-verified: zero lost
 deadlines at 10k/day" without the fake-pg qualifier — the qualifier must
 travel with the claim everywhere it appears.
 
-**Evidence-check.** Confirmed: host PRs #2293/#2295 ship
+**Evidence-check.** Confirmed: host-side changes ship
 `courtSoakFakePg.mts` + `courtSoakPgHook.mjs` (module-resolve injection) +
 global `Date` patch. The soak did find real bugs (F6 cursor starvation) —
 it is a genuine instrument, just not a production-performance one.
@@ -459,8 +459,8 @@ when an overturn happens, which a good-faith-looking wrong voter can
 attribute to honest error). Also: who counts a "participation" is
 host-defined — the metric's gameability is inherited from that definition.
 
-**Evidence-check.** Host round-10 suite (bao.markets PR #2294,
-`mechanismAdversarial.test.ts`): the composite values above are pinned
+**Evidence-check.** Host round-10 suite (host-side changes,
+`host adversarial suite`): the composite values above are pinned
 exactly as stated; the participation definition and retainer threshold are
 not pinned anywhere in either repo. Paper §7.4 describes the floor without
 stating the threshold constraint.
@@ -595,7 +595,7 @@ correct answer to the reviewer's own objection.**
 ## Registered follow-ups (RS-n)
 
 Disposition of every RS row below (and of N1–N8 above):
-`bao.markets` `docs/operations/REGISTERED_FINDINGS_SWEEP.md` — round-34 sweep,
+the operations notes — round-34 sweep,
 the single source of truth. Nothing here is silently open.
 
 | ID | Finding | Obligation |

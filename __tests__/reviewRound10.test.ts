@@ -331,7 +331,7 @@ describe('T1 (r9-1 attacked) — every whitespace code point, both ends', () => 
   });
 
   it('the refusal SHAPE: typed, self-describing, and it discloses nothing secret', () => {
-    // The brief's oracle question. The reasons DO differ (whitespace vs length vs
+    // The oracle question. The reasons DO differ (whitespace vs length vs
     // NUL vs canonicality) — deliberately: the caller supplied that value, so
     // naming the rule is a diagnostic, not an oracle. What must NOT vary is the
     // error CLASS (hosts branch on it) and the presence of the value in a
@@ -466,7 +466,7 @@ describe('T2 (r9-2 attacked) — the hash, the txid, and the witness', () => {
     }));
     expect(err.message).toMatch(/already bound to participant 3/);
     // The copier's escalation maps to the copier — the machine cannot tell them
-    // apart, so this is the host bond verifier's obligation (r9-7, unchanged).
+    // apart, so this is the bond verifier's obligation (r9-7, unchanged).
     s = reduceCourtConfirmationMachine(s, { type: 'close_challenge_window', now: 2000 });
     s = voteRound(s, 1, 'NO', 2050);
     const event = escalationRequestToMachineEvent(s, request({
@@ -572,7 +572,7 @@ describe('T3 (r9-3 attacked) — is the claim bound at the SIGNATURE domain?', (
   });
 
   it('r10-3: the same nonce/event id cannot carry two kinds — the kind is inside the id', () => {
-    // "Same nonce, both kinds" is the replay the brief asks about. There is no
+    // "Same nonce, both kinds" is the replay the review asks about. There is no
     // nonce in this wire; the closest thing is the event id, so the question is
     // whether one id can authorise two claims. It cannot: `kind` is one of the
     // seven fields the Nostr id commits to, and the binder checks the host's
@@ -774,7 +774,7 @@ describe('T4 (r9-4 attacked) — the counters on EVERY reader', () => {
   });
 
   it('r10-4: the only transitions that ACCEPT a skew lock nothing in', () => {
-    // The sweep the brief asks for: hand the skewed snapshot every event in the
+    // The sweep the review asks for: hand the skewed snapshot every event in the
     // grammar and show the accepted ones are exactly the ones that move no value
     // (a clock tick, an abort, a fee-id append, a concede that finalize then
     // refuses). Anything that decides something refuses.

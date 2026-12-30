@@ -3,30 +3,30 @@
   "runId": "dist-2026-11-11T23-04-28-1",
   "threshold": 2,
   "kill": false,
-  "relayUrl": "http://46.225.208.172:18471",
-  "relayBox": "vps16gb",
-  "relayIp": "46.225.208.172",
+  "relayUrl": "http://relay.example.invalid:18471",
+  "relayBox": "host-a",
+  "relayIp": "relay.example.invalid",
   "boxes": [
     {
       "idx": 1,
-      "box": "vps16gb",
-      "hostname": "ubuntu-16gb-nbg1-1",
+      "box": "host-a",
+      "hostname": "host-a",
       "nodeVersion": "v22.22.0",
       "cores": 8,
       "kernel": "6.8.0-149-generic"
     },
     {
       "idx": 2,
-      "box": "bao8gb",
-      "hostname": "bao8gb",
+      "box": "host-b",
+      "hostname": "host-b",
       "nodeVersion": "v20.20.0",
       "cores": 8,
       "kernel": "6.8.0-149-generic"
     },
     {
       "idx": 3,
-      "box": "bao-testnet",
-      "hostname": "ubuntu-26",
+      "box": "host-c",
+      "hostname": "host-c",
       "nodeVersion": "v22.22.0",
       "cores": 8,
       "kernel": "7.0.0-43-generic"
@@ -35,7 +35,7 @@
   "identities": [
     {
       "idx": 1,
-      "box": "vps16gb",
+      "box": "host-a",
       "pubkey": "5ab843e5bfa0433f314b95fc370bd144db7526f7a9cb91388b522318c1488315",
       "bond": {
         "rail": "none",
@@ -46,7 +46,7 @@
     },
     {
       "idx": 2,
-      "box": "bao8gb",
+      "box": "host-b",
       "pubkey": "72de4649fe7a3629fd3ad8afa82d7dc9e1fef5cda21389fc8e9a1386b62401a4",
       "bond": {
         "rail": "none",
@@ -57,7 +57,7 @@
     },
     {
       "idx": 3,
-      "box": "bao-testnet",
+      "box": "host-c",
       "pubkey": "923c3ed02ed623e19f44053d410f177625ac0049ac688f4425a15c8cc31a8041",
       "bond": {
         "rail": "none",
@@ -164,8 +164,8 @@
   "perBox": [
     {
       "idx": 1,
-      "box": "vps16gb",
-      "hostname": "ubuntu-16gb-nbg1-1",
+      "box": "host-a",
+      "hostname": "host-a",
       "nodeVersion": "v22.22.0",
       "wallMsOnBox": 1322,
       "exitCode": 0,
@@ -218,8 +218,8 @@
     },
     {
       "idx": 2,
-      "box": "bao8gb",
-      "hostname": "bao8gb",
+      "box": "host-b",
+      "hostname": "host-b",
       "nodeVersion": "v20.20.0",
       "wallMsOnBox": 1346,
       "exitCode": 0,
@@ -272,8 +272,8 @@
     },
     {
       "idx": 3,
-      "box": "bao-testnet",
-      "hostname": "ubuntu-26",
+      "box": "host-c",
+      "hostname": "host-c",
       "nodeVersion": "v22.22.0",
       "wallMsOnBox": 1516,
       "exitCode": 0,

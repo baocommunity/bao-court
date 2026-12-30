@@ -1,7 +1,7 @@
 {
   "tool": "scripts/mutation/run-mutants.mjs",
   "generatedAt": "2026-11-11T20:02:27.136Z",
-  "repoRoot": "/home/bob/Documents/bao-court--mutation3",
+  "repoRoot": "/workspace/bao-court",
   "precision": "single semantic mutation per source file, applied to a sandbox copy",
   "testDetectorScope": "full suite minus __tests__/modelChecking.test.ts (Detector B) and __tests__/simulateCourt.test.ts (wall-clock budget gate)",
   "cleanTree": {
@@ -176,42 +176,42 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=913 refuse=1087 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with a NUL id is refused, not hashed",
             "message": "AssertionError: expected function to throw an error, but it didn't"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) reordering relay: per-juror delivery order differs yet the outcome is identical",
             "message": "AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends the refusal SHAPE: typed, self-describing, and it discloses nothing secret",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-1) — caseId encodes injectively, or not at all a NUL cannot blur a preimage field boundary, and the id is byte-bounded",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded U+0000 is refused at the start, the middle, the end, and alone",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-5) — the r8 injectivity pin measured sha256, not the encoding the differential pin: dangerous pairs differ in the PREIMAGE BYTES or are refused",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 15/1001 failed check(s)"
           }
@@ -262,32 +262,32 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=922 refuse=1078 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) honest relay: every juror completes with one group key and one signature",
             "message": "AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends the refusal SHAPE: typed, self-describing, and it discloses nothing secret",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-1) — caseId encodes injectively, or not at all a NUL cannot blur a preimage field boundary, and the id is byte-bounded",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded the byte bound is exact at 256 bytes for every UTF-8 width",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 10/996 failed check(s)"
           }
@@ -334,57 +334,57 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=917 refuse=1083 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49 D3/D4) the two encoding corners the differential forced D4: leading U+FEFF is \"not canonical\", trailing U+FEFF is \"whitespace\"",
             "message": "AssertionError: expected 'escalation request caseId must not ha…' to match /canonical UTF-8/"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49 D3/D4) the two encoding corners the differential forced a lone surrogate is still refused (the r8-1 injectivity rule)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with an unpaired surrogate is refused (the r8-1 guard runs in hash too)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) reordering relay: per-juror delivery order differs yet the outcome is identical",
             "message": "AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends the refusal SHAPE: typed, self-describing, and it discloses nothing secret",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-1) — caseId encodes injectively, or not at all a lone surrogate no longer collides with U+FFFD in the request hash",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded a trailing/leading whitespace id is refused instead of silently folded",
             "message": "AssertionError: expected [Function] to throw error matching /canonical UTF-8/ but got 'escalation request caseId must not ha…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded lone surrogates are refused at every position; a real surrogate pair is accepted",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-5) — the r8 injectivity pin measured sha256, not the encoding the differential pin: dangerous pairs differ in the PREIMAGE BYTES or are refused",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 30/986 failed check(s)"
           }
@@ -430,7 +430,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) replaying relay: duplicates are idempotent and never yield a second signature",
             "message": "AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []"
           }
@@ -472,42 +472,42 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=898 refuse=1102 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49 D1) \"leading or trailing whitespace\" is the ECMAScript set, pinned no folding and no normalisation: edge characters are part of the digest",
             "message": "AssertionError: expected 'a8eae27a4507e74f0e7590be46de702d49068…' not to be 'a8eae27a4507e74f0e7590be46de702d49068…' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mutationClosuresV014.test.ts",
             "name": "C12 (M83) — an accepted id is returned byte-for-byte (no silent normalisation) NFD is accepted unchanged, and NFC is a different id",
             "message": "AssertionError: expected 'café:1' to be 'café:1' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mutationClosuresV014.test.ts",
             "name": "C12 (M83) — an accepted id is returned byte-for-byte (no silent normalisation) the two forms do not share a digest, and the wire does not rewrite the id",
             "message": "AssertionError: expected '6b05859adb156b0e1be969618378782e9f5de…' not to be '6b05859adb156b0e1be969618378782e9f5de…' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T5 (r9-5 attacked) — is the byte-differential pin actually strong? the pin has TEETH: lossy, folding and re-joining encoders all fail it",
             "message": "AssertionError: court:café:1 vs court:café:1: expected Uint8Array[ 99, 111, 117, 114, …(238) ] to not deeply equal Uint8Array[ 99, 111, 117, 114, …(238) ]"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded there is NO Unicode normalisation — NFC and NFD are different ids (documented)",
             "message": "AssertionError: expected '6083bff48f9ce1e1a560a5ac3e84a6d99d46a…' not to be '6083bff48f9ce1e1a560a5ac3e84a6d99d46a…' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-5) — the r8 injectivity pin measured sha256, not the encoding the differential pin: dangerous pairs differ in the PREIMAGE BYTES or are refused",
             "message": "AssertionError: court:café:1 vs court:café:1: expected Uint8Array[ 99, 111, 117, 114, …(238) ] to not deeply equal Uint8Array[ 99, 111, 117, 114, …(238) ]"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 10/986 failed check(s)"
           }
@@ -558,32 +558,32 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49 D2) a tampered snapshot is a typed refusal, never a raw TypeError a non-object descriptor is refused by every entry point of the codec",
             "message": "AssertionError: expected error to be instance of CourtConfirmationTransitionError"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with a NUL id is refused, not hashed",
             "message": "AssertionError: expected function to throw an error, but it didn't"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with malformed hex is refused, not hashed",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with an unpaired surrogate is refused (the r8-1 guard runs in hash too)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with a foldable id is refused (r9-1 applies in hash too)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/r30MultiProcessCeremony.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/r30MultiProcessCeremony.test.ts",
             "name": "multi-process ceremony (round 30) fails closed with SIGN_MISSING_REVEAL when a process dies mid-signing",
             "message": "AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []"
           }
@@ -630,27 +630,27 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=898 refuse=1102 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the request hash binds the round-bond witness two requests differing ONLY in the round bond hash differently",
             "message": "AssertionError: expected 'court:market-r43-wire:1\\u00001\\u00007…' to contain '\\u0000eeeeeeeeeeeeeeeeeeeeeeeeeeeeeee…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound10.test.ts",
             "name": "T5 (r9-5 attacked) — is the byte-differential pin actually strong? the pin has TEETH: lossy, folding and re-joining encoders all fail it",
             "message": "AssertionError: expected '' to be '-' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T1 (H-6) — the \"-\" sentinel is a value no request field can be a literal \"-\" witness is refused, and absent ≠ present in the preimage",
             "message": "AssertionError: expected 'court:market-r48-wire:1\\u00001\\u00007…' to be 'court:market-r48-wire:1\\u00001\\u00007…' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 5/986 failed check(s)"
           }
@@ -697,22 +697,22 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=898 refuse=1102 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/differentialWire.test.ts",
             "name": "(r49) the wire stays scalar, so depth-1 duplicate detection is sufficient the domain is v2 and the digest is the shared known answer",
             "message": "AssertionError: expected '3b54ce4600a38a68f53d793d28cf38616f53e…' to be '38f94655c82847e158c451d02e338db9f6742…' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the request hash binds the round-bond witness pins the v2 domain and a known-answer digest shared with the host",
             "message": "AssertionError: expected '3b54ce4600a38a68f53d793d28cf38616f53e…' to be '38f94655c82847e158c451d02e338db9f6742…' // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound10.test.ts",
             "name": "T5 (r9-5 attacked) — is the byte-differential pin actually strong? a DOMAIN-ONLY change fails the pin: the domain is re-derived, not read back",
             "message": "AssertionError: expected '4cc74e801ed12e767bd7a6d4c1f86db8c1fbc…' to be 'ad35c8ec7dec21f628218a916cc44c19197a0…' // Object.is equality"
           }
@@ -759,37 +759,37 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=952 refuse=1048 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the escalation request wire round-trips, and the parse is strict refuses unknown fields (additionalProperties: false is the wire contract)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends r10-1: the other three echo sites are escaped too (round, unknown field, repeated field)",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T3 (r9-3 attacked) — is the claim bound at the SIGNATURE domain? r10-3: the same nonce/event id cannot carry two kinds — the kind is inside the id",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound11.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound11.test.ts",
             "name": "T1 (r10-1 attacked) — the echo path must be TOTAL and its bound real r11-1: every refusal that echoes a wire or snapshot value escapes it",
             "message": "AssertionError: unknown field: expected 'escalation request round must be an i…' to match /\\\\u\\{a\\}|<not an integer>/"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved unknown fields, __proto__ and confusables are still refused",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 48/1014 failed check(s)"
           }
@@ -836,32 +836,32 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=921 refuse=1079 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the escalation request wire round-trips, and the parse is strict refuses unknown fields (additionalProperties: false is the wire contract)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends r10-1: the other three echo sites are escaped too (round, unknown field, repeated field)",
             "message": "AssertionError: expected 'escalation request has an unknown fie…' not to match /[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}\\p{Cs}]/u"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound11.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound11.test.ts",
             "name": "T1 (r10-1 attacked) — the echo path must be TOTAL and its bound real r11-1: every refusal that echoes a wire or snapshot value escapes it",
             "message": "AssertionError: unknown field: expected 'escalation request has an unknown fie…' not to match /[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}\\p{Cs}]/u"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved unknown fields, __proto__ and confusables are still refused",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 36/994 failed check(s)"
           }
@@ -908,47 +908,47 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=975 refuse=1025 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49) the wire stays scalar, so depth-1 duplicate detection is sufficient every field is string | number | boolean | null, and the parser refuses a repeat",
             "message": "Error: expected a refusal, got acceptance"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends r10-1: the other three echo sites are escaped too (round, unknown field, repeated field)",
             "message": "AssertionError: expected 'escalation request has an unknown fie…' to match /repeats the field/"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved \"null then real\" no longer parses to the real witness (JSON.parse last-wins)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved a repeated field spelled with a JSON escape is the same field",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved a repeated `concession` cannot flip a signed flag",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound the refusal is TYPED, and the scanner cannot be fooled by a value that looks like a key",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound an already-parsed object has lost the duplicate — the documented hole, pinned",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 12/998 failed check(s)"
           }
@@ -995,27 +995,27 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/differentialWire.test.ts",
             "name": "(r49) the wire stays scalar, so depth-1 duplicate detection is sufficient every field is string | number | boolean | null, and the parser refuses a repeat",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends r10-1: the other three echo sites are escaped too (round, unknown field, repeated field)",
             "message": "AssertionError: expected 'escalation request repeats the field …' to contain '\\u{a}'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound11.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound11.test.ts",
             "name": "T1 (r10-1 attacked) — the echo path must be TOTAL and its bound real r11-1: every refusal that echoes a wire or snapshot value escapes it",
             "message": "AssertionError: repeated field: expected 'escalation request repeats the field …' to match /\\\\u\\{a\\}|<not an integer>/"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-4) — a repeated field is refused, not silently resolved a repeated field spelled with a JSON escape is the same field",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 4/990 failed check(s)"
           }
@@ -1062,52 +1062,52 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=904 refuse=1096 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49) the wire stays scalar, so depth-1 duplicate detection is sufficient every field is string | number | boolean | null, and the parser refuses a repeat",
             "message": "Error: expected a refusal, got acceptance"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/mutationClosuresV014.test.ts",
             "name": "C14 (M91) — parse shape-checks caseId instead of coercing it a numeric id is refused (String() would mint the id \"42\")",
             "message": "AssertionError: expected function to throw an error, but it didn't"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/mutationClosuresV014.test.ts",
             "name": "C14 (M91) — parse shape-checks caseId instead of coercing it a MISSING id is refused (String(undefined) would mint the id \"undefined\")",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/mutationClosuresV014.test.ts",
             "name": "C14 (M91) — parse shape-checks caseId instead of coercing it an id that is not a string at all never reaches the preimage",
             "message": "AssertionError: expected function to throw an error, but it didn't"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) split-view after DKG: the key is agreed but the reveal gate starves on both sides",
             "message": "AssertionError: expected 2 to be 1 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound a nested duplicate object is refused by the type guard (typed), not silently parsed",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound an array with duplicate elements is refused the same way",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound a pathological body is still a typed refusal, never a raw RangeError",
             "message": "AssertionError: expected RangeError: Maximum call stack size excee… to be an instance of CourtConfirmationTransitionError"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 16/1002 failed check(s)"
           }
@@ -1154,17 +1154,17 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=899 refuse=1101 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mutationClosuresV014.test.ts",
             "name": "C15 (M92) — parse shape-checks round instead of coercing it a stringly round is refused (Number(\"2\") would accept it as 2)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 4/990 failed check(s)"
           }
@@ -1211,62 +1211,62 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=975 refuse=1025 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the escalation request wire round-trips, and the parse is strict refuses junk: bad JSON, non-objects, malformed hex, bad rounds, bad clock",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with malformed hex is refused, not hashed",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosuresV014.test.ts",
             "name": "C15 (M92) — parse shape-checks round instead of coercing it a stringly round is refused (Number(\"2\") would accept it as 2)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosuresV014.test.ts",
             "name": "C15 (M92) — parse shape-checks round instead of coercing it a non-integer number is refused",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) reordering relay: per-juror delivery order differs yet the outcome is identical",
             "message": "AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends r10-1: the other three echo sites are escaped too (round, unknown field, repeated field)",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound11.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound11.test.ts",
             "name": "T1 (r10-1 attacked) — the echo path must be TOTAL and its bound real r11-1: every refusal that echoes a wire or snapshot value escapes it",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound11.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound11.test.ts",
             "name": "T1 (r10-1 attacked) — the echo path must be TOTAL and its bound real r11-1: a hostile value OBJECT is described, never stringified",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound a nested duplicate object is refused by the type guard (typed), not silently parsed",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound an array with duplicate elements is refused the same way",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 24/1010 failed check(s)"
           }
@@ -1317,32 +1317,32 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=903 refuse=1097 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mechanisedArtifacts.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mechanisedArtifacts.test.ts",
             "name": "escalation.qnt — invBinding: the recorded claims agree with the HOST binding (r8-2) refuses a request that disagrees with the binding (case, pubkey, round)",
             "message": "AssertionError: expected 'NO THROW' to match /not the pubkey the request authentica…/"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) reordering relay: per-juror delivery order differs yet the outcome is identical",
             "message": "AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check (a) challengerPubkey must be the pubkey the request authenticated as",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T2 (r9-6) — the binding is a TRUST ANCHOR a host can fill from the wire an echoed binding reproduces the r8-2 harm — registered, visible, pinned",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 4/990 failed check(s)"
           }
@@ -1389,132 +1389,132 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=621 refuse=1379 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49 D2) a tampered snapshot is a typed refusal, never a raw TypeError a null row in the ledger is skipped, not dereferenced",
             "message": "TypeError: Cannot read properties of undefined (reading '0')"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the machine event built from the wire is field-for-field the reducer's carries every witness field, and takes only the host-known fields from the CASE",
             "message": "AssertionError: expected { type: 'escalate', …(8) } to deeply equal { type: 'escalate', …(8) }"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the strict path ACCEPTS a transported round bond a request with a round bond escalates a requireRoundBond case and is logged",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the strict path ACCEPTS a transported round bond the SAME transported request without the witness is refused by the strict case",
             "message": "AssertionError: expected [Function] to throw error matching /requires a per-round bond witness/ but got 'escalation bond proof hash does not m…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/findingR46.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/findingR46.test.ts",
             "name": "a signed concession must never be minted as an escalation (r9-3, corpus-found) still mints the escalation for a NON-concession request (no regression)",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/mechanisedArtifacts.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mechanisedArtifacts.test.ts",
             "name": "escalation.qnt — invBinding: the recorded claims agree with the HOST binding (r8-2) accepts the bound request and derives roundIndex from the CASE",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T2 (r9-2 attacked) — the hash, the txid, and the witness the txid is NOT the bond identity: one transaction may fund two bonds",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T2 (r9-2 attacked) — the hash, the txid, and the witness a derivable witness preemptor locks the PAYER out of the challenge, not just the attribution",
             "message": "AssertionError: expected 1 to be 3 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T3 (r9-3 attacked) — is the claim bound at the SIGNATURE domain? r10-3: that guard is a FIELD check — the SAME signed event re-labelled escalates",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T3 (r9-3 attacked) — is the claim bound at the SIGNATURE domain? r10-3 closes r9-6: the binding is DERIVED from the signature, not echoed from the body",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader the machine never produces a skew — the counters agree at every step",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader r10-4: finalize accepted a skewed ladder and minted an EARLIER round's verdict",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader r10-4: the skew cannot be laundered through concede → finalize either",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader r10-4: escalate and open_ladder_round refuse a skew before spending a seat",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check (a) challengerPubkey must be the pubkey the request authenticated as",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check the wire `now` is the HOST clock: the request cannot steer it, and NaN is refused",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check over-strictness: the strict case still escalates end-to-end through the wire",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check over-strictness: a request built for the round the case IS resolving is accepted",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T3 (r8-6) — resolve_round re-checks that the history is ONE record per resolved round every legal resolve still passes (over-strictness control)",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T2 (r9-3) — a CONCESSION is not an ESCALATION a signed concession cannot be minted into an escalate event",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T2 (r9-6) — the binding is a TRUST ANCHOR a host can fill from the wire an echoed binding reproduces the r8-2 harm — registered, visible, pinned",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T2 (r9-6) — the binding is a TRUST ANCHOR a host can fill from the wire bond OWNERSHIP is still the host verifier's (r40-3 is not preempted)",
             "message": "AssertionError: expected 1 to be 3 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T2 (r9-6) — the binding is a TRUST ANCHOR a host can fill from the wire the case state carries NO case identity, so the binding is the only case check",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T2 (r8-2) — the unambiguous parts of the bond ledger one hash bound to two owners is refused; the reverse is attributable",
             "message": "AssertionError: expected 1 to be 2 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound9.test.ts",
             "name": "T4 (r8-6 attacked) — the history/ladder rule at every lag lag 0 is the only legal lag: exactly the resolved rounds are on the history",
             "message": "CourtConfirmationTransitionError: escalation bond proof hash does not match an accepted challenge bond of this challenger"
           }
@@ -1561,22 +1561,22 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=901 refuse=1099 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound10.test.ts",
             "name": "T2 (r9-2 attacked) — the hash, the txid, and the witness a witness cannot be re-bound to a second challenge (one hash, one owner)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check an ambiguous bond ledger (one hash, two owners) is refused rather than resolved",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound9.test.ts",
             "name": "T2 (r8-2) — the unambiguous parts of the bond ledger one hash bound to two owners is refused; the reverse is attributable",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -1622,22 +1622,22 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=899 refuse=1101 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/mechanisedArtifacts.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mechanisedArtifacts.test.ts",
             "name": "escalation.qnt — invBinding: the recorded claims agree with the HOST binding (r8-2) refuses a request that disagrees with the binding (case, pubkey, round)",
             "message": "AssertionError: expected 'NO THROW' to match /signed to escalate past round/"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check (b) a stale request cannot open a round its signer never authorised",
             "message": "AssertionError: expected [Function] to throw error matching /signed to escalate past round 1 but t…/ but got 'the round counters disagree: ladderRo…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 8/994 failed check(s)"
           }
@@ -1679,52 +1679,52 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=898 refuse=1102 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/escalationRequestWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/escalationRequestWire.test.ts",
             "name": "(H-6) the machine event built from the wire is field-for-field the reducer's carries every witness field, and takes only the host-known fields from the CASE",
             "message": "AssertionError: expected { type: 'escalate', …(8) } to deeply equal { type: 'escalate', …(8) }"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader the machine never produces a skew — the counters agree at every step",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader r10-4: finalize accepted a skewed ladder and minted an EARLIER round's verdict",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader r10-4: the skew cannot be laundered through concede → finalize either",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T4 (r9-4 attacked) — the counters on EVERY reader r10-4: escalate and open_ladder_round refuse a skew before spending a seat",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check the wire `now` is the HOST clock: the request cannot steer it, and NaN is refused",
             "message": "AssertionError: expected 9999999999 to be 3200 // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check over-strictness: a request built for the round the case IS resolving is accepted",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound8.test.ts",
             "name": "T3 (r8-6) — resolve_round re-checks that the history is ONE record per resolved round every legal resolve still passes (over-strictness control)",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T4 (r8-6 attacked) — the history/ladder rule at every lag lag 0 is the only legal lag: exactly the resolved rounds are on the history",
             "message": "CourtConfirmationTransitionError: now must not precede a previously observed timestamp"
           }
@@ -1771,12 +1771,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=943 refuse=1057 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-2/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/reviewRound8.test.ts",
             "name": "T2 (r8-2) — the mapping binds the three claims the reducer cannot check the wire `now` is the HOST clock: the request cannot steer it, and NaN is refused",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -1823,12 +1823,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/r30MultiProcessCeremony.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/r30MultiProcessCeremony.test.ts",
             "name": "multi-process ceremony (round 30) fails closed with SIGN_MISSING_REVEAL when a process dies mid-signing",
             "message": "AssertionError: expected [ …(4) ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-3/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-3/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-5) — validate what you return: no getter double-fetch a shifting getter cannot be validated as A and returned as B",
             "message": "AssertionError: expected 2 to be 1 // Object.is equality"
           }
@@ -1875,37 +1875,37 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=1002 refuse=998 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) reordering relay: per-juror delivery order differs yet the outcome is identical",
             "message": "AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) replaying relay: duplicates are idempotent and never yield a second signature",
             "message": "AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound8.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound8.test.ts",
             "name": "T1 (r8-3) — a signed flag is not a truthiness test a non-boolean concession is refused instead of coerced to false",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound a nested duplicate object is refused by the type guard (typed), not silently parsed",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/reviewRound9.test.ts",
             "name": "T3 (r8-4 attacked) — the depth-1 scope, and why it is sound an array with duplicate elements is refused the same way",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-1/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 20/1002 failed check(s)"
           }
@@ -1952,82 +1952,82 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49) the differential harness agrees over the fast corpus run.mjs --only: 2 000 cases, every boundary sweep, zero disagreements",
             "message": "AssertionError: expected 'cases=2000 accept=976 refuse=1024 dis…' to contain 'disagreements=0'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49 D1) \"leading or trailing whitespace\" is the ECMAScript set, pinned every ECMAScript whitespace character at either edge is refused",
             "message": "Error: expected a refusal, got acceptance"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/differentialWire.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/differentialWire.test.ts",
             "name": "(r49 D3/D4) the two encoding corners the differential forced D4: leading U+FEFF is \"not canonical\", trailing U+FEFF is \"whitespace\"",
             "message": "Error: expected a refusal, got acceptance"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosuresV014.test.ts",
             "name": "C11 (M82) — the id is validated EXACTLY, never folded surrounding whitespace of any kind is refused, not trimmed away",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosuresV014.test.ts",
             "name": "C11 (M82) — the id is validated EXACTLY, never folded two ids that differ only by the whitespace a fold would remove do not collide",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/mutationClosuresV014.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosuresV014.test.ts",
             "name": "C13 (M84) — the digest covers the RE-VALIDATED request a hand-built request with a foldable id is refused (r9-1 applies in hash too)",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/r33ByzantineRelay.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/r33ByzantineRelay.test.ts",
             "name": "multi-process ceremony under a Byzantine relay (round 33) inverting one sender's commit/reveal pair: order-sensitivity yields at most one signature",
             "message": "AssertionError: expected [ { …(2) } ] to deeply equal []"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends the whole ES-trim class is refused, at the front and at the back",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends the refusal is TOTAL: no id differing only by a refused character can verify",
             "message": "AssertionError: U+0009 TAB: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T1 (r9-1 attacked) — every whitespace code point, both ends the refusal SHAPE: typed, self-describing, and it discloses nothing secret",
             "message": "Error: expected a refusal, got none"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound10.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound10.test.ts",
             "name": "T5 (r9-5 attacked) — is the byte-differential pin actually strong? the 2 000-id sweep is kept as a smoke test, not as the injectivity proof",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded a trailing/leading whitespace id is refused instead of silently folded",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded the binding compares EXACTLY, so a request cannot ride a case id across the whitespace class",
             "message": "AssertionError: expected [Function] to throw error matching /binding caseId must not have leading …/ but got 'escalation request names case \"court:…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-1) — the case id is validated, never folded the byte bound is exact at 256 bytes for every UTF-8 width",
             "message": "AssertionError: expected [Function] to throw error matching /whitespace/ but got 'escalation request caseId exceeds 256…'"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/reviewRound9.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/reviewRound9.test.ts",
             "name": "T1 (r9-5) — the r8 injectivity pin measured sha256, not the encoding the differential pin: dangerous pairs differ in the PREIMAGE BYTES or are refused",
             "message": "AssertionError: expected [Function] to throw an error"
           },
           {
-            "file": "/tmp/bao-court-mutation-Qp9zxR/work-0/__tests__/scale/scaleCampaign.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/scale/scaleCampaign.test.ts",
             "name": "scale campaign: escalation-request transport (v0.14.0 wire) fails closed on every boundary id, duplicate key, pollution attempt and binding disagreement",
             "message": "AssertionError: escalationTransport campaign: 10/996 failed check(s)"
           }

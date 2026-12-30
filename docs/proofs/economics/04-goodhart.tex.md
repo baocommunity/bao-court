@@ -1,10 +1,10 @@
 # Theorem 4 — Goodhart under the composite SLA: the farmer's optimum, the pass-mark condition, and the reset loop
 
-**Binds to:** `courtSlaComposite.ts:24,59` (composite + FLOOR = 0.5, bao.markets),
-pins `mechanismAdversarial.test.ts:347–362` (0.5 / 0.75 / 1.0 exactly),
-`jurorReputationWeight.ts:38–62,292–335` (SLA-miss penalty ×0.8 with ack-rate
+**Binds to:** `host SLA module` (composite + FLOOR = 0.5, the host),
+pins `host adversarial suite` (0.5 / 0.75 / 1.0 exactly),
+`host reputation module` (SLA-miss penalty ×0.8 with ack-rate
 target 0.95, floor 0.5·$w_0$, idle expiry 6 epochs → $w_0$),
-`SummonsAckService.ts:1093–1096` (ackRate = acked ÷ published),
+`host summons service` (ackRate = acked ÷ published),
 paper §7.4 lines 593–627 (the two consumption obligations), findings R10b /
 C-2 (`REVIEW_SIMULATION.md:443–467`), PO-12 (`THREAT_MODEL.md` §6 PO-12).
 **Status:** proof complete; the R10/R16 holes are upgraded from TODOs to
@@ -20,12 +20,12 @@ The retainer layer scores each juror per window on the shipped composite
 $$S \;=\; \underbrace{\text{ackRate}}_{=\,a_r}\cdot\big(\tfrac12 + \tfrac12\,\underbrace{\text{participationRate}}_{=\,p_r}\big)
 \;=\; a_r\Big(\tfrac12 + \tfrac12 p_r\Big), \qquad 0 \le a_r, p_r \le 1, \tag{4.1}$$
 
-(`courtSlaComposite.ts:59`, FLOOR = 0.5 at `:24`), and the host pays the
+(`host SLA module`, FLOOR = 0.5 at `:24`), and the host pays the
 retainer $R_{\mathsf{ret}}$ iff $S \ge \tau$ (the retainer/retention
 threshold — a **host duty**; paper §7.4 obligation (i)). The reputation
 layer (independent of $S$) penalizes **ack-rate** misses only:
 $\times 0.8$ per epoch with ackRate $< 0.95$ and denominator ≥ 3
-(`jurorReputationWeight.ts:60–62,292–296`); participation does not enter the
+(`host reputation module`); participation does not enter the
 weight at all. A **farmer** runs an auto-ack agent: ackRate $= 1$ at zero
 marginal cost, participation $p_r$ chosen, participation cost $c_p > 0$ per
 summons (A8). Juror case fees are earned only through participation (seated
@@ -35,7 +35,7 @@ work), so a farmer at participation $p$ forgoes the fee flow proportionally.
 
 > **Lemma 4.1 (Farmer ceiling).** With $p_r = 0$: $S = a_r \cdot 0.5 \le 0.5$,
 > with equality at $a_r = 1$ — the all-ack/zero-participation farmer scores
-> **exactly 0.5**. (Pinned: `mechanismAdversarial.test.ts:352`,
+> **exactly 0.5**. (Pinned: `host adversarial suite`,
 > `expect(farm.composite).toBe(0.5)`.) For any $p_r$: $S \le a_r \le 1$, and
 > $S$ is **linear, strictly increasing** in both $a_r$ and $p_r$ on
 > $[0,1]^2$ — no curvature, no interaction, no memory across windows.
@@ -120,7 +120,7 @@ deployment obligation rather than a protocol constant.
 
 > **Theorem 4.4 (Reset-loop average weight).** The shipped weight function
 > resets to $w_0$ once the record is > 6 idle epochs behind
-> (`jurorReputationWeight.ts:255–259`), the earned record — penalties
+> (`host reputation module`), the earned record — penalties
 > *included* — wiped. Two farmer regimes, kept separate because they fare
 > differently:
 >
@@ -133,7 +133,7 @@ deployment obligation rather than a protocol constant.
 >   cheap-ack farmer at ackRate $< 0.95$): penalties compound
 >   $\times 0.8$ per miss-epoch to the floor $0.5 w_0$
 >   ($0.8, 0.64, 0.512, 0.5$ — floored from $k = 4$ since
->   $0.8^4 = 0.4096$; pinned at `mechanismAdversarial.test.ts:541–545` for
+>   $0.8^4 = 0.4096$; pinned at `host adversarial suite` for
 >   the alternating case: 3 miss-epochs → $0.8^3 = 0.512$, unfloored). Its
 >   optimal reset cycle is:
 >   **farm 6 epochs** (weight path $0.8, 0.64, 0.512, 0.5, 0.5, 0.5\,w_0$),
@@ -155,7 +155,7 @@ deployment obligation rather than a protocol constant.
 > lives in the composite (C4.1), not here.
 
 *Proof.* The cycle arithmetic is direct from the shipped evaluation order
-(`jurorReputationWeight.ts:200–226` docstring; penalty floor `:332–335`;
+(`host reputation module` docstring; penalty floor `:332–335`;
 expiry branch `:255–259` returns $w_0$ unconditionally — the *entire*
 computed weight including penalties is discarded). Long-run average weight =
 cycle average by renewal-reward (the cycle is i.i.d. across periods). ∎

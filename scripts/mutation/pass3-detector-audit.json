@@ -1,7 +1,7 @@
 {
   "tool": "scripts/mutation/run-mutants.mjs",
   "generatedAt": "2026-11-11T01:31:47.795Z",
-  "repoRoot": "/home/bob/Documents/bao-court--test-mutation",
+  "repoRoot": "/workspace/bao-court",
   "precision": "single semantic mutation per source file, applied to a sandbox copy",
   "testDetectorScope": "full suite minus __tests__/modelChecking.test.ts (Detector B) and __tests__/simulateCourt.test.ts (wall-clock budget gate)",
   "cleanTree": {
@@ -161,7 +161,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-wlP5Ws/work-2/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C8 (M47) — canonical session params reject uppercase hex rejects an UPPERCASE block hash (one value, two spellings)",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -203,7 +203,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-wlP5Ws/work-1/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C9 (M52) — proof index bound is index < count rejects index === count before recomputing the root",
             "message": "AssertionError: expected 'Proof does not recompute the batch ro…' to match /outside the declared batch count/"
           }

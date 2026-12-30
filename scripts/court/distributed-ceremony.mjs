@@ -42,7 +42,7 @@
  *   node scripts/court/distributed-ceremony.mjs                       # both happy runs
  *   node scripts/court/distributed-ceremony.mjs --scenario=all         # + kill run
  *   node scripts/court/distributed-ceremony.mjs --scenario=kill --threshold=3
- *   node scripts/court/distributed-ceremony.mjs --boxes=vps16gb,bao8gb
+ *   node scripts/court/distributed-ceremony.mjs --boxes=host-a,host-b
  *
  * Exit 0 = every assertion passed. Artifacts are written to
  * docs/benchmarks/distributed-ceremony/.
@@ -97,8 +97,8 @@ const relayMode = relayModeArg !== 'honest'
   : (['replay', 'reorder', 'silence'].includes(scenario) ? scenario : 'honest');
 const jurorCount = Number(arg('jurors', '3'));
 const killThreshold = Number(arg('threshold', arg('kill-threshold', '3')));
-const relayBox = arg('relay-box', 'vps16gb');
-const boxes = arg('boxes', 'vps16gb,bao8gb,bao-testnet').split(',').map((b) => b.trim()).filter(Boolean);
+const relayBox = arg('relay-box', 'host-a');
+const boxes = arg('boxes', 'host-a,host-b,host-c').split(',').map((b) => b.trim()).filter(Boolean);
 const port = Number(arg('port', '18471'));
 const dkgDeadlineMs = Number(arg('dkg-deadline-ms', '15000'));
 const signDeadlineMs = Number(arg('sign-deadline-ms', '12000'));
@@ -120,7 +120,7 @@ const ARTIFACTS = arg('artifacts', DEFAULT_ARTIFACTS);
 const silenceIdx = Number(arg('silence-idx', '2'));
 const replayP = Number(arg('replay-p', '0.35'));
 const reorderWindowMs = Number(arg('reorder-window-ms', '90'));
-const sshDir = arg('ssh-dir', '/tmp/opencode/bao-dist-ssh');
+const sshDir = arg('ssh-dir', '/tmp/bao-court/bao-dist-ssh');
 /**
  * BOND REFERENCE carried on every roster entry (operator direction: rosters
  * become stake-backed later, Liquid testnet first). This round sets
@@ -302,9 +302,9 @@ function transientCodeOf(error) {
  */
 const jurorKeysDirArg = arg('juror-keys', '');
 const identitySource = jurorKeysDirArg === '' ? 'generated' : 'provisioned';
-/** Node per box. bao-testnet has no system Node: static tarball under /opt. */
+/** Node per box. host-c has no system Node: static tarball under /opt. */
 function nodeFor(box) {
-  if (box === 'bao-testnet') return '/opt/bao-court-node/bin/node';
+  if (box === 'host-c') return '/opt/bao-court-node/bin/node';
   return '/usr/bin/node';
 }
 
@@ -561,7 +561,7 @@ function remoteDirFor(runId) {
 
 /**
  * Probe the relay box's public address. The jurors live behind different
- * networks (and `vps16gb` is not resolvable from the others), so the relay URL
+ * networks (and `host-a` is not resolvable from the others), so the relay URL
  * is the box's public IP: a real, routable address, not a hostname alias.
  */
 function relayAddress(box) {
@@ -1513,7 +1513,7 @@ touch "$D/done-$IDX"
 // ---------------------------------------------------------------------------
 
 const runIdBase = `dist-${runStamp}`;
-const workDir = `/tmp/opencode/bao-court-dist/${runIdBase}`;
+const workDir = `/tmp/bao-court/bao-court-dist/${runIdBase}`;
 mkdirSync(workDir, { recursive: true, mode: 0o700 });
 
 const token = randomBytes(32).toString('hex');
@@ -1523,7 +1523,7 @@ const runs = [];
 let exitCode = 0;
 
 (async () => {
-  console.log(`distributed ceremony — ${boxes.length} boxes, relay on ${relayBox}, coordinator on ${process.env.HOSTNAME ?? 'baospace'}`);
+  console.log(`distributed ceremony — ${boxes.length} boxes, relay on ${relayBox}, coordinator on ${process.env.HOSTNAME ?? 'coordinator-host'}`);
   console.log(
     bondGateArmed
       ? `  bond gate: ARMED — ${BOND_CHECK_ENV} runs on the coordinator, once per juror, before the DKG `
@@ -1672,7 +1672,7 @@ let exitCode = 0;
     join(ARTIFACTS, `${runIdBase}-summary.json`),
     JSON.stringify({
       generatedAt: new Date().toISOString(),
-      coordinator: process.env.HOSTNAME ?? 'baospace',
+      coordinator: process.env.HOSTNAME ?? 'coordinator-host',
       relay: { box: relayBox, port, protocol: 'HTTP/1.1 JSON envelopes, relay-assigned monotonic seq' },
       boxes, jurorCount, pollMs, dkgDeadlineMs, signDeadlineMs, killSignDeadlineMs,
       bond: {

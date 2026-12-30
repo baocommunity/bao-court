@@ -378,7 +378,7 @@ describe('T2 / the derived ladder bound', () => {
   it('(registered r33-7) the machine accepts a frozen depth ABOVE the derived bound', () => {
     // The machine has no `a_f` and must not invent one: a case frozen at 5
     // rounds is constructible even when a_f = 0.75 admits 2. The derived bound
-    // is a creation-time pre-flight, and bao.markets' creation gate does not
+    // is a creation-time pre-flight, and the host's creation gate does not
     // call it (no a_f is measured anywhere in the host) — so nothing refuses
     // this config today. Pinned so the host wiring is the thing that changes.
     const overBound = createCourtConfirmationMachine({

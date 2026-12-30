@@ -37,7 +37,7 @@
  * owner's user-held x-only pubkey (D1-no): no court aggregate key, no oracle
  * key, no BAO-mnemonic-derived key appears in any leaf.
  *
- * @see docs/proposals/WS-A-TAPROOT-ESCROW-SPEC.md (bao.markets) — §4, §6, §8
+ * @see docs/SETTLEMENT-RAILS.md and docs/SETTLEMENT-BINDING.md
  * @see Elements Core: src/script/interpreter.cpp (SignatureHashSchnorr,
  *      Get*SHA256 helpers), src/primitives/confidential.h, transaction.h
  */
@@ -246,10 +246,10 @@ export function buildWsARefundLeaf(pkXOnly: string, refundLocktime: number): str
  * OP_2 OP_EQUAL` — succeeds IFF both signatures are valid.
  * Hex shape: `20 <pk_A> ac 20 <pk_B> ba 52 87`.
  *
- * ⚠️ Deliberate divergence from WS-E `buildCoopStakeLeaf` (bao.markets
- * TournamentStakeService, #1055): that leaf is `… CHECKSIGADD` WITHOUT the
- * `OP_2 OP_EQUAL` tail, which tapscript evaluates as 1-of-2 (CHECKSIGADD sums
- * valid-sig counts; any one valid sig leaves a non-zero top-of-stack). WS-E
+ * ⚠️ This differs deliberately from a cooperative-stake leaf shape that uses
+ * `… CHECKSIGADD` without the `OP_2 OP_EQUAL` tail: that shape evaluates as
+ * 1-of-2 in tapscript (CHECKSIGADD sums valid-sig counts; any one valid sig
+ * leaves a non-zero top-of-stack). This leaf requires both signatures. WS-E
  * can afford 1-of-2 because the operator is server-controlled and enforces
  * the sponsor signature before finalizing. For user-vs-user pairs that is a
  * theft vector — the refusing loser would unilaterally claim BOTH UTXOs — so

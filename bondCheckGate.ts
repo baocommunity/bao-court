@@ -7,7 +7,7 @@
  * `bondVerification.ts` carries the roster bond reference (`rail`, `network`,
  * `proofRef`) but has never verified anything: the distributed ceremony records
  * it verbatim with `bondVerified:false`. The per-rail proof lives in the HOST
- * (bao.markets `CourtBondVerifier`: Liquid testnet dual-Esplora, Bitcoin
+ * (the host `CourtBondVerifier`: Liquid testnet dual-Esplora, Bitcoin
  * testnet4 first-party node + mempool.space), and this repository is a protocol
  * library that must stay free of host dependencies (no RPC credentials, no
  * explorer clients, no rail adapters).

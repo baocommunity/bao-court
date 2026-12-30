@@ -2,9 +2,9 @@
 
 **Binds to:** challenger-bond schedule (spec-pinned $\beta = 3\%$, symmetric,
 spec L213–214), loser-bond funding $\ell = 2\%$ (spec L212), closed-budget
-ledger (`JurorPoolLedger.ts`, bao.markets), reputation caps
-(`jurorReputationWeight.ts:52–56`), escrow-before-validity
-(`BaoCourtService.ts:340–373` bao.markets; ledger lock paper §8.2).
+ledger (`host pool ledger`, the host), reputation caps
+(`host reputation module`), escrow-before-validity
+(`host court service` the host; ledger lock paper §8.2).
 **Status:** proof complete under A1–A8; the flip boundary is stated in closed
 form (§5) — that boundary IS the operator's tuning guard.
 **Premises:** model + assumptions A1–A8 of [`00-model.tex.md`](00-model.tex.md).
@@ -54,7 +54,7 @@ Per attack, the farmer:
 2. wins with probability $1 - a_f$ (the jury errs; A4), earning the
    challenger reward $R_c$ — bounded by the loser-bond budget (Lemma 1.1);
 3. loses with probability $a_f$, forfeiting $B_c$ into the juror pool as a
-   `bond_forfeit` inflow (`JurorPoolLedger.ts:53–54`);
+   `bond_forfeit` inflow (`host pool ledger`);
 4. pays operating cost $c_f \ge 0$ per attack (bond capital float, evidence
    fabrication, key management).
 5. optionally also sits as a juror; that income channel is *independent of
@@ -71,7 +71,7 @@ Per attack, the farmer:
 > ($\ell = 0.02V$ fee mass, $B_p = 0.03V$), $R_c \in [0.01V,\ 0.03V]$.
 >
 > *Proof.* Every sat paid to the challenger on a won challenge originates in
-> the proposer's forfeited bond: by A6 (`JurorPoolLedger.ts` entry signs,
+> the proposer's forfeited bond: by A6 (`host pool ledger` entry signs,
 > lines 52–62) the only inflows are `fee_accrual`, `bond_forfeit`,
 > `case_credit`, and the case's own bond is the only new `bond_forfeit` on a
 > rejected dispute. The ledger's never-negative guard (`:229–233`,
@@ -92,7 +92,7 @@ Per attack, the farmer:
 > contribution bonus has selection weight
 > $w \le w_0 \cdot 1 \cdot \Pi\pen \cdot (1 + \lambda \sum c_e 0.9^{\text{age}})$
 > with caps 4/epoch and 24 lifetime, most-recent-first
-> (`jurorReputationWeight.ts:319–323`). The weighted sum is maximized by
+> (`host reputation module`). The weighted sum is maximized by
 > packing all 24 contribution events into the 6 most recent epochs (per-epoch
 > cap 4, recency 0.9^age, lifetime cap reached before age 7):
 > $\sum c_e 0.9^{\text{age}} \le 4\sum_{a=0}^{5} 0.9^a = 4\cdot\frac{1-0.9^6}{0.1} = 18.74$,

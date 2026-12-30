@@ -205,9 +205,9 @@ but the tests only ever exercised with well-formed input.
 Five mutants survived the v0.14.1 repository. Four are closed by a pin in
 `__tests__/mutationClosuresV014.test.ts`; the fifth became an **equivalence** when
 the base moved (§3.4). **Each pin was proven RED** by applying its mutation to a
-sandbox copy of the tree and re-running the pin file there (`/tmp/opencode/proofs.sh`;
-transcript `/tmp/opencode/proofs.log`, repeated on the rebased base in
-`/tmp/opencode/proofs2.log`):
+sandbox copy of the tree and re-running the pin file there (`/tmp/bao-court/proofs.sh`;
+transcript `/tmp/bao-court/proofs.log`, repeated on the rebased base in
+`/tmp/bao-court/proofs2.log`):
 
 ```
 base (unmutated)      : Test Files 1 passed (1) · Tests 15 passed (15)
@@ -408,7 +408,7 @@ failure in `__tests__/r33ByzantineRelay.test.ts` (the split-view/silence matrix,
 M82 applied, all five transport-relevant suites pass
 (`reviewRound8`, `escalationRequestWire`, `reviewRound9`, `reviewRound10`,
 `mutationClosuresV014` — **113/113**), and the same file also failed on the
-**pristine** tree in a plain full-suite run during this session under load ~35.
+**pristine** tree in a plain full-suite run during this review under load ~35.
 M82 is a survivor (equivalent); the corrected pass-2 score is **95.8 % (23/24)**.
 
 The artifact is committed **undoctored** and the correction is here, with its
@@ -448,7 +448,7 @@ Four qualifications, in order of how much they should worry a reader:
    relation; the explorer will never see it. If a future round wants a model of
    this surface, the shape is not a phase machine but a property-based
    equivalence between the codec and an independently written reference
-   encoder — which now partly exists on the host side (`bao.markets`' Python
+   encoder — which now partly exists on the host side (the host's Python
    differential, r49) and not in this package.
 
 What the transport's pinning actually **is**, after this round: one known-answer

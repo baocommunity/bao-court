@@ -119,7 +119,7 @@ fields  = caseId, String(round), challengerPubkey, bondTxid, bondProofHash,
   preimage, and a hash that ignores a field cannot be fixed by adding it — the
   old digest would still verify for a request with a different witness. The v2
   domain makes v1 digests fail closed everywhere.
-- **Known answer** (shared with the host's `CourtEscalationService.ts`):
+- **Known answer** (shared with the host escalation service):
   `38f94655c82847e158c451d02e338db9f6742d23556c029ed6b7773e0e0bab5f` for the
   r43 fixture. `wire_ref.py --selftest` reproduces it from the prose — the
   cheapest possible confirmation that the reference read the contract, not the
@@ -432,7 +432,7 @@ Stated plainly, because a differential harness is easy to oversell:
    inherit it and the differential stays green. Only a reader (or a third
    implementation by someone who never saw this doc) catches that. The one
    anchor against it is the shared known-answer digest, which is pinned by the
-   **host** too (`CourtEscalationService.ts`) — but a host that ported the same
+   **host** too (`host escalation service`) — but a host that ported the same
    sentence is in the same boat.
 2. **What neither implements.** A *missing* rule (a freshness/replay window for
    `signedAtSec`, a case-id→case binding in the state, bond ownership) is absent
