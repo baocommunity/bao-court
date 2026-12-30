@@ -58,11 +58,11 @@ here is discoverability *around* the page (knowledge panel, sitelinks, richer
 unfurl), not comprehension. It costs ~1 KB in an already-inline head and cannot
 go stale the way prose does, so it is carried.
 
-**Deliberately not `Article`.** The proposal in the brief was
+**Deliberately not `Article`.** The proposal in the review was
 `Organization`/`WebSite` + `Article` for the paper link. `Article` was rejected:
 this URL is a *landing page*, not a copy of the paper — the paper is a separate
 document in the repository (`docs/FROST_COURT_ORACLE_PAPER.md`, also served from
-`bao.markets`). Marking the landing as an `Article` would assert a duplicate
+the host). Marking the landing as an `Article` would assert a duplicate
 that does not exist, and a `mainEntityOfPage` pointing at GitHub would be worse.
 
 ### 1.3 Crawl files
@@ -78,7 +78,7 @@ that does not exist, and a `mainEntityOfPage` pointing at GitHub would be worse.
 | 18 | `/.well-known/security.txt` | **FINDING → fixed** | 404. Added with `Contact` (the repo's private advisory form — `SECURITY.md` asks reporters not to use a public channel and publishes no mailbox), `Expires: 2027-05-17`, `Canonical`, `Policy`, `Preferred-Languages`. |
 | 19 | `favicon.ico` | **WEAK → fixed** | 404 — the page shipped only a `data:` SVG icon, so every browser and every agent probing the conventional path paid a 9.4 KB error page. Added a real `favicon.ico` (32×32 PNG in an ICO shell), `favicon-32.png` and an opaque `apple-touch-icon.png` (180×180); the `data:` SVG stays first for crispness. |
 | 20 | `llms.txt` accuracy | **WEAK → fixed** | It claimed "release tags (v0.7.2 at the time of writing)"; `package.json` was **0.17.2** — ten minor versions stale in the one document agents read first. The version number is gone (it cannot go stale silently again); a test forbids a bare `vX.Y.Z` there. |
-| 21 | every link in `llms.txt` resolves | **WEAK — external, documented** | `bao.markets` returns **429** to this host today (edge block 1027) — including the first "Start here" link and two "Optional" links. Not our host and not our fix: the same paper is linked from the repo. All other brief links verified 200, including `bao.network/agent/onboarding.md` (10.7 KB `text/markdown`). |
+| 21 | every link in `llms.txt` resolves | **WEAK — external, documented** | the host returns **429** to this host today (edge block 1027) — including the first "Start here" link and two "Optional" links. Not our host and not our fix: the same paper is linked from the repo. All other brief links verified 200, including `bao.network/agent/onboarding.md` (10.7 KB `text/markdown`). |
 
 ```bash
 # original failures
@@ -116,7 +116,7 @@ curl -sSL -o /dev/null -w '%{http_code} %{url_effective} %{num_redirects}\n' htt
 | 29 | heading outline | **PASS** | `h1 → h2 → h3…`, no level skips (33 headings). |
 | 30 | link targets | **PASS** | Every `href` is an absolute `https://` URL or an in-page fragment; no root-relative anchors to break under the mirror. The head's root-relative discovery links (`/llms.txt`, the icons) all resolve to files in `site/` — now asserted. |
 | 31 | `rel="noopener"` on new tabs | **PASS** | 6/6 `target="_blank"` anchors carry it (now asserted). |
-| 32 | dead hosts | **PASS** | Every external host resolves today: `bao.markets` 200, `bao.network` 200, `bao.bao.network` 200 (`₿AO₿AO`, a real Nostr client — not a typo for `bao.network`), `fund.bao.network` 200, `github.com`. |
+| 32 | dead hosts | **PASS** | Every external host resolves today: the host 200, `bao.network` 200, `bao.bao.network` 200 (`₿AO₿AO`, a real Nostr client — not a typo for `bao.network`), `fund.bao.network` 200, `github.com`. |
 | 33 | legacy host labelled | **WEAK → fixed (brief) / documented (page)** | `llms.txt` called `bao.network` "the canonical hub" and the court's mirror target; it is now labelled the **legacy network host** (it still serves; it is not being renewed). The visible nav/CTA and footer keep pointing at it — it is live and is the network hub today — so the machine-facing correction is the label plus the new canonical tag, not a rewrite of human copy. |
 | 34 | `href="#"` placeholder | **WEAK → fixed** | One anchor (`#zap-open`) shipped `href="#"` as a placeholder, replaced with a `lightning:` URI on invoice creation. It stays an anchor (the target really is a `lightning:` deep link), the placeholder is now documented, and the URI is assigned **before** the element is unhidden so the `#` is never the live target. |
 

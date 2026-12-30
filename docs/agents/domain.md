@@ -1,39 +1,46 @@
 # Domain Docs
 
-How the engineering skills should consume this repo's domain documentation when exploring the codebase.
+How to use this repository's domain documentation when exploring or changing
+the codebase.
 
 ## Before exploring, read these
 
-- **`CONTEXT.md`** at the repo root, or
-- **`CONTEXT-MAP.md`** at the repo root if it exists: it points at one `CONTEXT.md` per context. Read each one relevant to the topic.
-- **`docs/adr/`**: read ADRs that touch the area you're about to work in.
-
-If any of these files don't exist, **proceed silently**. Don't flag their absence; don't suggest creating them upfront. Domain-modeling creates them lazily when terms or decisions actually get resolved.
+- **`CONTEXT.md`** at the repo root — the domain glossary and its `Avoid`
+  notes.
+- **`docs/GLOSSARY.md`** — the longer glossary with protocol definitions.
+- **`docs/adr/`** — architecture decisions that touch the area you are working
+  in.
 
 ## File structure
 
-This is a single-context repo:
+This is a single-context repository:
 
 ```
 /
 ├── CONTEXT.md
+├── docs/GLOSSARY.md
 ├── docs/adr/
 │   └── 0001-appeal-coordinator-stays-a-driver.md
 └── (protocol modules + __tests__/)
 ```
 
-Note: this repo additionally carries an `AGENTS.md` with hard protocol
-rules (versioning, IP boundary, vendor-sync). Those rules bind alongside
-the domain docs — read both before proposing changes.
+The repository also carries `AGENTS.md` with repository rules (versioning,
+public-boundary rules, and downstream vendoring). Read it along with the
+domain docs before proposing changes.
 
 ## Use the glossary's vocabulary
 
-When your output names a domain concept (in an issue title, a refactor proposal, a hypothesis, a test name), use the term as defined in `CONTEXT.md`. Don't drift to synonyms the glossary explicitly avoids.
+When naming a domain concept in an issue, refactor, hypothesis, or test, use
+the term defined in `CONTEXT.md`. Do not drift to synonyms the glossary
+explicitly avoids.
 
-If the concept you need isn't in the glossary yet, that's a signal: either you're inventing language the project doesn't use (reconsider) or there's a real gap (note it for `/domain-modeling`).
+If a concept is missing from the glossary, either reconsider the term or note
+the gap for a documentation update.
 
 ## Flag ADR conflicts
 
-If your output contradicts an existing ADR, surface it explicitly rather than silently overriding:
+If a change contradicts an existing ADR, surface it explicitly rather than
+silently overriding it:
 
-> _Contradicts ADR-0001 (appeal coordinator stays a driver), but worth reopening because…_
+> _Contradicts ADR-0001 (appeal coordinator stays a driver), but worth
+> reopening because…_

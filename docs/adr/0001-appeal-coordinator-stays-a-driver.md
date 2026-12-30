@@ -10,9 +10,8 @@ considered during the 2026-08-21 architecture review (candidate #4, rated
 Speculative) and rejected.
 
 Why: the coordinator's phase bookkeeping and mutable maps are the JIT appeal
-pipeline's integration surface, which is expected to keep changing as the
-pipeline evolves in bao.markets. The ceremony machines' reducer pattern pays
-off where the transition set is frozen and audited; the coordinator's is not.
-Future architecture reviews should not re-suggest this conversion while the
-coordinator's shape is still moving — revisit only if the JIT pipeline
-stabilizes as protocol.
+pipeline's integration surface, which is expected to keep changing as host
+integrations evolve. The ceremony machines' reducer pattern pays off where the
+transition set is frozen and audited; the coordinator's is not. This conversion
+should not be revisited while the coordinator's shape is still moving — revisit
+only if the JIT pipeline stabilizes as protocol.

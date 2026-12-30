@@ -265,6 +265,11 @@ describe('FrostAppealCoordinator', () => {
 
     let commits: ReturnType<typeof finalizeEvent>[] = [];
     let reveals: ReturnType<typeof finalizeEvent>[] = [];
+    const resolverContexts: Array<{
+      disputeId: string;
+      round: number;
+      selected: readonly { idx: number; nostrPubkey: string }[];
+    }> = [];
     const pool: FrostRelayPool = {
       publish: () => [Promise.resolve()],
       querySync: async (_urls, filter) => {
@@ -282,7 +287,10 @@ describe('FrostAppealCoordinator', () => {
       timings: TEST_APPEAL_TIMINGS,
       jurySize: 3,
       backupCount: 1,
-      resolveJurorRoundKeys: async () => mapping,
+      resolveJurorRoundKeys: async (params) => {
+        resolverContexts.push(params);
+        return mapping;
+      },
       signer: async (event) => finalizeEvent(event, randomBytes(32)) as unknown as ReturnType<typeof finalizeEvent>,
     });
 
@@ -350,6 +358,13 @@ describe('FrostAppealCoordinator', () => {
     // The tally maps the round keys back to the real roster slots.
     expect(settled.voteCommits.size).toBe(3);
     expect(settled.voteReveals.size).toBe(3);
+    // The resolver receives the full context, not just the roster.
+    expect(resolverContexts.length).toBeGreaterThan(0);
+    const resolverContext = resolverContexts[0]!;
+    expect(resolverContext).toMatchObject({ disputeId, round: 1 });
+    expect(resolverContext.selected.map((s) => s.nostrPubkey)).toEqual(
+      selected.map((s) => s.nostrPubkey),
+    );
   });
 
   it('detects a published FROST dispute event and starts tracking it', async () => {

@@ -1,13 +1,12 @@
-# Limitations — the honesty register (Round 20)
+# Limitations — the honesty register
 
 What DEF-1…4 (`00-definitions.tex.md`) and THE-1…4 (`01-theorems.tex.md`)
-**do not** cover. Each entry states: the gap, **why it is out of scope** (a
-modeling decision, not an oversight), and **which artifact covers it
-empirically** (so the gap has an owner and an owner's evidence). This file
-is the round-20 extension of the lemma-gap registers of round 18
-(`docs/proofs/04-machine-safety.tex.md` §8, `05-threshold-soundness.tex.md`
-§7) — nothing here contradicts them; several entries are their
-game-level consequences.
+**do not** cover. Each entry states the gap, why it is out of scope (a
+modeling decision, not an oversight), and which artifact covers it
+empirically. This file extends the lemma-gap registers in
+`docs/proofs/04-machine-safety.tex.md` §8 and
+`05-threshold-soundness.tex.md` §7 — nothing here contradicts them; several
+entries are their protocol-level consequences.
 
 ---
 
@@ -25,7 +24,7 @@ slashing, ×3-per-round ladder clawbacks, 0.8^k compounding. Whether those
 mechanics make bribery unprofitable is a *game-theoretic* claim — an
 equilibrium argument about the bribe game under unpredictable selection —
 which is a different proof discipline (mechanism design) from the
-cryptographic reductions of round 20. Round 18 registered this as PO-1
+cryptographic reductions here. The threat model registers this as PO-1
 (`docs/THREAT_MODEL.md` §6): no bribe-equilibrium model exists for
 $\lceil 2N/3 \rceil$-of-$N$-style majorities under the implemented economics.
 
@@ -72,7 +71,7 @@ in `courtConfirmationMachine.test.ts`.
 
 ## 3. LLM-juror advice quality — *orthogonal by construction*
 
-**The gap.** The advisory LLM (ADV-LLM, hermes-juror trust boundary) can be
+**The gap.** The advisory LLM (ADV-LLM, advisory-LLM trust boundary) can be
 prompt-injected, compromised, down, or simply wrong. Nothing in DEF-1…4
 constrains the *quality* of juror deliberation; the definitions constrain
 what the cohort's **key** certifies about the **tally**, not how jurors
@@ -87,7 +86,7 @@ threshold. "The key still signs" is the whole point: attestation security is
 different evaluation (advice accuracy benchmarks), not to this proof layer.
 
 **Covered empirically by.** ADV-LLM's threat-model row and the §4.7
-evidence-prompt analysis (`docs/THREAT_MODEL.md`); the hermes-juror tests'
+evidence-prompt analysis (`docs/THREAT_MODEL.md`); the advisory-LLM tests'
 mechanical-policy overrides (the LLM advisory path is advisory-only in the
 dispatcher). Accuracy-of-advice is an open empirical question tracked in the
 paper's limitations, not a proof obligation here.

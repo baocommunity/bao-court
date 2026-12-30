@@ -35,8 +35,8 @@
  * Usage:
  *   node scripts/court/provision-jurors.mjs                # all three boxes
  *   node scripts/court/provision-jurors.mjs --check        # print pubkeys, change nothing
- *   node scripts/court/provision-jurors.mjs --dir=/home/bob/.bao-court/jurors
- *   node scripts/court/provision-jurors.mjs --boxes=vps16gb,bao8gb --json
+ *   node scripts/court/provision-jurors.mjs --dir=~/.bao-court/jurors
+ *   node scripts/court/provision-jurors.mjs --boxes=host-a,host-b --json
  */
 
 import { spawnSync } from 'node:child_process';
@@ -51,11 +51,11 @@ function arg(name, fallback) {
 }
 const flag = (name) => process.argv.includes(`--${name}`);
 
-const boxes = arg('boxes', 'vps16gb,bao8gb,bao-testnet').split(',').map((b) => b.trim()).filter(Boolean);
+const boxes = arg('boxes', 'host-a,host-b,host-c').split(',').map((b) => b.trim()).filter(Boolean);
 /**
  * Outside the repo on purpose: a juror key is not a build artifact. The default
  * is resolved ON EACH BOX as `$HOME/.bao-court/jurors` — the boxes do not share
- * a username (root on vps16gb/bao8gb, `deploy` on bao-testnet), so a fixed
+ * a username (root on host-a/host-b, `deploy` on host-c), so a fixed
  * absolute path would put the key somewhere unwritable or, worse, somewhere a
  * different run would not look.
  */
@@ -66,7 +66,7 @@ const jsonOut = flag('json');
 
 const SSH = ['-o', 'BatchMode=yes', '-o', 'ConnectTimeout=12', '-o', 'LogLevel=ERROR'];
 function nodeFor(box) {
-  return box === 'bao-testnet' ? '/opt/bao-court-node/bin/node' : '/usr/bin/node';
+  return box === 'host-c' ? '/opt/bao-court-node/bin/node' : '/usr/bin/node';
 }
 
 /**

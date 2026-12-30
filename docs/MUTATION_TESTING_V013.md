@@ -1,6 +1,6 @@
 # Mutation testing — the v0.13 surface (CAMPAIGN 2)
 
-*Round 37. Companion: `bao.markets/docs/MUTATION_TESTING_V013.md` (the host
+*Round 37. Companion: host-side documentation (the host
 economics leg). Evidence: `scripts/mutation/pass1-v013.json` (as found, base
 **v0.13.1 `bedb476`** + this round's harness) and
 `scripts/mutation/pass2-v013-postclosure.json` (after closure, re-run on the
@@ -268,7 +268,7 @@ Four qualifications, in order of how much they should worry a reader:
    here and 86.8 % in campaign 1 measure different mutant sets on different
    code — the useful comparison is per class, not per total.
 
-Host leg (bao.markets side of the same surface): `bao.markets/docs/MUTATION_TESTING_V013.md`
+Host leg (the host side of the same surface): `host-side documentation`
 — 11 mutants, 81.8 % as found, 100 % after two pinning tests, with one
 equivalence and one registered inconsistency of its own.
 

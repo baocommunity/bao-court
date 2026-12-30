@@ -6,7 +6,7 @@ It is **not** a distributed deployment, and this page exists to keep us from
 claiming it is.
 
 **Status (round 34):** F1–F4 are dispositioned in the cross-repo register
-`bao.markets` `docs/operations/REGISTERED_FINDINGS_SWEEP.md` — that table is the
+the operations notes — that table is the
 single source of truth for every registered finding in this repository.
 
 ```
@@ -255,7 +255,7 @@ records the relay marked `injected`, and the equivocation list must be empty.
 These are the three properties the harness asserts and the deployment may rely
 on. They are stated here as the reference; R34 made them explicit because F1–F4
 below were previously only prose in this file. Disposition of every row in this
-section: `bao.markets` `docs/operations/REGISTERED_FINDINGS_SWEEP.md` (round 34).
+section: the operations notes (round 34).
 
 | property | statement | what it does **not** say |
 |---|---|---|
@@ -268,7 +268,7 @@ every cell (`NO_EQUIVOCATION`), N on `fork`/`silence`/`drop`
 (`ALL_FAILED_CLOSED`), and P on `reorder --reorder-style=invert` (one signature,
 `PARTIAL`); `__tests__/r30MultiProcessCeremony.test.ts` asserts the same on the
 process-kill paths. The host-side deployment notes mirror this table in
-`bao.markets` `docs/operations/COURT_MULTIHOST_CEREMONY.md` §0.1.
+the operations notes §0.1.
 
 ### Findings (registered, with severity)
 
@@ -472,12 +472,12 @@ timer the command:
 
 ```bash
 # (a) the host CLI directly; the soak composes the plan's public config onto it
-export BAO_COURT_BOND_CLI=/path/to/bao.markets/scripts/court/verify-bond.mts
+export BAO_COURT_BOND_CLI=/path/to/the bond verifier
 
 # (b) the full command verbatim (the driver's own contract; wins over (a))
 export BAO_COURT_BOND_CHECK_CMD="npx tsx /path/to/verify-bond.mts \
   --court-group-pubkey=<group x-only> --asset=<asset id> \
-  --court-pubkey=<court x-only> --bitcoind-ssh=bao8gb --confirmations=2"
+  --court-pubkey=<court x-only> --bitcoind-ssh=host-b --confirmations=2"
 
 ./scripts/court/ceremony-soakctl.sh install   # persists either one into
                                              # ~/.config/bao-court/ceremony-soak.env
@@ -561,7 +561,7 @@ A bond-gated run carries the same record plus what the GATE did:
 ```jsonc
 {"ts":"…","scenario":"bonded-liquid-k2","bondMode":"liquid","k":2,"n":3,
  "outcome":"pass","signatureVerified":true,"signatures":1,
- "bonds":[{"seat":1,"box":"bao8gb","rail":"liquid","network":"testnet",
+ "bonds":[{"seat":1,"box":"host-b","rail":"liquid","network":"testnet",
            "proofRef":"63342daa…:0"}, …],
  "bondGate":{"enforced":true,"admitted":[1,2,3],"excluded":[],
              "classification":null,"codes":["BOND_RAIL_PROVEN"],
@@ -660,8 +660,8 @@ recorded with `bondVerified:false`. A well-formed reference for a bond nobody
 ever paid was a free seat.
 
 The gate closes that **in the ceremony**, without teaching this repository any
-chain dependency. The proof is the HOST's (bao.markets `CourtBondVerifier`, live
-for public Liquid testnet and Bitcoin testnet4 since bao.markets #2464); the
+chain dependency. The proof is the HOST's (the host `CourtBondVerifier`, live
+for public Liquid testnet and Bitcoin testnet4 since host-side changes); the
 ceremony decides only what a verdict **means**.
 
 ### The contract
@@ -834,7 +834,7 @@ juror:
 
 ```jsonc
 "identities": [
-  {"seat":1, "idx":1, "box":"vps16gb", "pubkey":"4775…",
+  {"seat":1, "idx":1, "box":"host-a", "pubkey":"4775…",
    "bond":{"rail":"liquid","network":"testnet","proofRef":"0f11…:0"},
    "bondRef":"liquid/testnet:0f11…:0",
    "bondIdentity":"liquid/testnet:0f11…:0", "duplicateOf":null,
@@ -868,11 +868,11 @@ No key, seed, nonce, token or RPC credential.
 
 ### The runs (2026-11-12, four boxes)
 
-Command shape (the host CLI is bao.markets `scripts/court/verify-bond.mts`, a
+Command shape (the host CLI is the bond verifier, a
 thin adapter over the shipped verifier):
 
 ```bash
-export BAO_COURT_BOND_CHECK_CMD="cd <bao.markets> && npx tsx scripts/court/verify-bond.mts --allow-own-script --bitcoind-ssh=bao8gb"
+export BAO_COURT_BOND_CHECK_CMD="cd <the host> && npx tsx the bond verifier --allow-own-script --bitcoind-ssh=host-b"
 ```
 
 | run | command | result |
@@ -886,10 +886,10 @@ Bonds used, exactly:
 
 | juror | rail | proofRef | verdict |
 |---|---|---|---|
-| A/1 `vps16gb`, A/2 `bao8gb`, A/3 `bao-testnet` | liquid | `0f1186fabb1fbeb1862f67edadedb291f0a41a0bc0ca5936c3f1028577465d2a:0` | proven (the **same** audited outpoint for all three — see the limit below) |
+| A/1 `host-a`, A/2 `host-b`, A/3 `host-c` | liquid | `0f1186fabb1fbeb1862f67edadedb291f0a41a0bc0ca5936c3f1028577465d2a:0` | proven (the **same** audited outpoint for all three — see the limit below) |
 | B/1, B/2 | liquid | `0f1186fab…:0` | proven |
-| B/3 `bao-testnet` | liquid | `cce002762fc697a9debd5edd91d3587b34bbd403fb8e88561c2ed422d82cf699:1` | **BOND_SPENT** (spent by the very transaction that created the bond above) |
-| C/1 `vps16gb` | onchain | `f1a394de9060f7156a43d607c13ab5cb6920b86308fcd4b875afe11a6e382e74:0` | proven on testnet4 |
+| B/3 `host-c` | liquid | `cce002762fc697a9debd5edd91d3587b34bbd403fb8e88561c2ed422d82cf699:1` | **BOND_SPENT** (spent by the very transaction that created the bond above) |
+| C/1 `host-a` | onchain | `f1a394de9060f7156a43d607c13ab5cb6920b86308fcd4b875afe11a6e382e74:0` | proven on testnet4 |
 | C/2, C/3 | liquid | `0f1186fab…:0` | proven |
 
 A refusal the gate also produces, shown directly against the CLI (same outpoint,
@@ -970,7 +970,7 @@ box, and never replaced.
 A blocked identity is not a driver crash: the run records it and fails closed
 with `ROSTER_BELOW_THRESHOLD` (no roster written, no juror launched, no key, no
 signature). Measured: with juror 3's file renamed away, `IDENTITY BLOCKED juror 3
-(bao-testnet): JUROR_KEY_MISSING` → `ROSTER BELOW THRESHOLD` → `RESULT: PASS` on
+(host-c): JUROR_KEY_MISSING` → `ROSTER BELOW THRESHOLD` → `RESULT: PASS` on
 the fail-closed assertion.
 
 ### Provisioning
@@ -989,9 +989,9 @@ and regenerates on the spot until it gets an even-Y key. Output is public:
 
 ```
 juror identities on 3 box(es) ($HOME/.bao-court/jurors)
-  1 → d02c52e2ff3ef3c9640c3944859bc1943a389067105fa030e51adfe510918326  (vps16gb, created)
-  2 → 3579338a464872ccde515664edcfac187f0e7005cff2078bcaa0add3e9ae1a50  (bao8gb, created)
-  3 → 326cd3f25f952a8d14e05ef16f651e16b37284f20abebee4d51fe1641f89eeda  (bao-testnet, created)
+  1 → d02c52e2ff3ef3c9640c3944859bc1943a389067105fa030e51adfe510918326  (host-a, created)
+  2 → 3579338a464872ccde515664edcfac187f0e7005cff2078bcaa0add3e9ae1a50  (host-b, created)
+  3 → 326cd3f25f952a8d14e05ef16f651e16b37284f20abebee4d51fe1641f89eeda  (host-c, created)
 ```
 
 ### Fund bonds, then run
@@ -1014,8 +1014,8 @@ juror identities on 3 box(es) ($HOME/.bao-court/jurors)
 
 ```bash
 export BAO_COURT_BOND_CHECK_CMD="npx tsx $HOME/.bao-court/ceremony/verify.mts \
-  --court-pubkey=0be886d2…bacde --bitcoind-ssh=bao8gb \
-  --second-source=https://mempool.bao.markets/api --min-confirmations=1"
+  --court-pubkey=0be886d2…bacde --bitcoind-ssh=host-b \
+  --second-source=https://the host mempool/api --min-confirmations=1"
 
 node --import tsx scripts/court/distributed-ceremony.mjs \
   --scenario=happy-kn --juror-keys='$HOME/.bao-court/jurors' \
@@ -1029,7 +1029,7 @@ used here derives the expected script from the host's `onchainCourtBondScript`
 and requires TWO independent sources to agree that the outpoint is unspent, pays
 that script, and carries ≥ `--bond-sats`: the first-party node
 (`ssh … gettxout`, the RPC is loopback-bound) and the private signet's Esplora
-(`mempool.bao.markets`). Spent-ness is treated as monotone: if **either** source
+(the host mempool endpoint). Spent-ness is treated as monotone: if **either** source
 reports the outpoint spent, the bond is refused (`BOND_SPENT`) — measured on this
 network, the two nodes do not always share a mempool, so a lagging source must
 never be able to re-seat a spent bond.
@@ -1037,16 +1037,16 @@ never be able to re-seat a spent bond.
 ### Results
 
 **Positive (N=3, k=3, all-of-N):** all three bonds `PROVEN` by
-`bitcoind-first-party+mempool.bao.markets` **at 1 confirmation** (the private
+`bitcoind-first-party+the host mempool` **at 1 confirmation** (the private
 signet's miner is irregular, so 1 is what the chain offered; `--min-confirmations=1`
 makes depth a requirement rather than a hope), then the ceremony ran on the
 provisioned keys:
 
 | seat | box | juror pubkey (x-only) | bondVerified |
 |---|---|---|---|
-| 1 | vps16gb | `d02c52e2…8326` | **true** |
-| 2 | bao8gb | `3579338a…a50` | **true** |
-| 3 | bao-testnet | `326cd3f2…eda` | **true** |
+| 1 | host-a | `d02c52e2…8326` | **true** |
+| 2 | host-b | `3579338a…a50` | **true** |
+| 3 | host-c | `326cd3f2…eda` | **true** |
 
 One group key (`d823cd2aea92344e48d82b62fe09a7ddaa553863c2800c4375aa63d587f2f301`,
 fingerprint `sha256[0:16]=9c3a862af6bb63e5`), one aggregate signature
@@ -1061,7 +1061,7 @@ outpoint `dcda5eaf…c30c:1` genuinely no longer exists. Presented as juror 3's
 bond:
 
 ```
-bond check juror 3 (bao-testnet): REFUSED BOND_SPENT onchain/private-signet:dcda5eaf…:1
+bond check juror 3 (host-c): REFUSED BOND_SPENT onchain/private-signet:dcda5eaf…:1
 EXCLUDED juror 3: BOND_CHECK_REFUSED (BOND_SPENT)
 ROSTER BELOW THRESHOLD: 2 admitted, 3 required — ceremony refuses to start
 RESULT: PASS (failed closed with ROSTER_BELOW_THRESHOLD, NO key, NO signature)

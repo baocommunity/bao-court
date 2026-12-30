@@ -32,7 +32,7 @@ as a bare "registered".
 | the **legal-state hunt** (5 × 2 × 2 × 2 × authority × bond-shape walk, §2.1) | **0** barrier refusals of reducer-reachable states |
 | `npm test` (full suite) | **1,739 passed / 1 skipped (78 files + 1 skipped)** — §6 |
 | `npm run typecheck` · `npm run typecheck:tests` | clean / clean |
-| host probe (`bao.markets` @ `867beb6ad`, R39 in) | §3 — the gate exists; **one bypass** and **one predicate divergence** below |
+| host probe (the host @ `867beb6ad`, R39 in) | §3 — the gate exists; **one bypass** and **one predicate divergence** below |
 
 **Verdict summary.** 2 EXPLOITABLE (**both fixed here**, both the same shape: the
 one-hash-one-index rule and the complete-ledger rule were re-derived at *some*
@@ -138,7 +138,7 @@ assertValidEscalationLog(state);
 assertValidConfirmationLedger(state);
 ```
 
-**The entry matrix** (the brief's "does the barrier apply at EVERY entry"),
+**The entry matrix** (the "does the barrier apply at EVERY entry"),
 pinned test by test in *'the barrier runs at EVERY entry that READS the challenge
 pool'*:
 
@@ -199,7 +199,7 @@ docstring now says **preemptable**, not just "may collide".
 
 ### 1.4 Cross-case reuse — refused, or correct by construction? (BLOCKED, semantics documented)
 
-The brief asks whether the same bond hash legitimately appearing across cases is
+The review asks whether the same bond hash legitimately appearing across cases is
 refused, and whether refusing it would be over-strict. **It is accepted**, and
 that is correct at this layer:
 
@@ -287,7 +287,7 @@ passes every barrier) so the fix cannot regress into the bug round 37 fixed.
 
 ### 2.3 The no-challenge path — could a legitimate flow now be REJECTED? (BLOCKED, 20 combinations)
 
-The brief's specific worry: a case that **concedes without ever opening a round**
+The specific worry: a case that **concedes without ever opening a round**
 has `ladderRound 0` and an empty log, while the rule reads "one record per opened
 round". Measured across all 20 combinations (`maxLadderRounds` 1…5 × strict ×
 host): `close_challenge_window` → `fee_settlement` with `ladderRound 0`, log `[]`,
@@ -363,13 +363,13 @@ rather than patched.
 
 The gate enforces the bound on the **two creation writers** (`POST
 /markets/create`, `POST /admin/markets`) — the admin route is covered, which is
-the brief's first question. It is not covered on the two paths that write the
+the first question. It is not covered on the two paths that write the
 same column afterwards:
 
 1. **`auditFrozenCourtLadders` (boot audit)** writes
    `resolveCourtCohortConfig(env).{round0Panel,maxLadderRounds}` into every court
    market whose `court_max_ladder_rounds` is NULL — with **no**
-   `assessLadderDepthBound` call (`CourtLadderFreeze.ts`, the backfill `UPDATE`).
+   `assessLadderDepthBound` call (`the host ladder-freeze module`, the backfill `UPDATE`).
    `resolveCourtCohortConfig` clamps only to the panel-growth ceiling
    (`round0·3^R ≤ 405`); nothing economic enters it.
 2. **`readFrozenCourtLadderForMarket`** falls back to the same unbounded config
@@ -403,12 +403,12 @@ sides.
 ## 4. T4 — do the round-5 docs describe the SHIPPED behaviour?
 
 Three corrections, all fixed here (r40-6). The r37-1 fix postdates both round-5
-documents, so this is exactly the drift the brief predicted.
+documents, so this is exactly the drift the review predicted.
 
 | claim | where | was it true? | action |
 |---|---|---|---|
 | "`assertValidEscalationLog` — the barrier `finalize` re-runs **and** `escalate` now re-runs before a rung opens" | `PER_ROUND_BOND.md` | **incomplete** — `open_ladder_round` is the third caller (and the one that spends the seat) | rewritten to name all three, plus the challenge-ledger half |
-| "`escalate` re-runs that barrier; every attack the brief names is pinned" | `REVIEW_ROUND_5.md` §2.4 | true **as of #107**, superseded by r37-1 (#108) and r40-1 (here) | post-publication note added (history kept, supersession named) |
+| "`escalate` re-runs that barrier; every attack the review names is pinned" | `REVIEW_ROUND_5.md` §2.4 | true **as of #107**, superseded by r37-1 (#108) and r40-1 (here) | post-publication note added (history kept, supersession named) |
 | the reducer rule list (1…5) | `PER_ROUND_BOND.md` | **missing** the r33-1/r38-1 pool-uniqueness precondition that r40-1 now re-derives at the entry | rule 6 added |
 | "a restored snapshot cannot re-open the option by editing the log" | `PER_ROUND_BOND.md` | true for the **log**; false for the **challenge pool** until this round | corrected, with both barriers named |
 | nothing on restoring a **`ladder_pending`** snapshot | `PER_ROUND_BOND.md`, `FORMAL_INVARIANTS.md` | the barrier refused it before r37-1 — a host reading the restore contract would have concluded the opposite | one paragraph + INV-ESC-8 text updated |
@@ -455,7 +455,7 @@ machine could not have produced — which was never a legitimate state.
 | r33-7 | no measured `a_f` | host | unchanged: **DEFERRED-v0.14**; R39 gates the *assumed* accuracy (0.85) — the gate is only as good as the number typed |
 
 Handover: the `r40-*` codes are this package's review-round namespace; the host
-disposition register is `bao.markets` `docs/operations/REGISTERED_FINDINGS_SWEEP.md`,
+disposition register is the operations notes,
 whose rows r33-7/r38-4 should absorb r40-4 and r40-5. The `r29-*`/`r30-*` codes in
 the paper's appendix A.3 are unchanged; `REVIEW_ROUND_4.md`, `REVIEW_ROUND_5.md`
 and this document are the canonical record for `r33-*`/`r38-*`/`r40-*` until the

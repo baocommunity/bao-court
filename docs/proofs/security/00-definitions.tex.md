@@ -1,4 +1,4 @@
-# Security definitions — the game-based layer (Round 20)
+# Security definitions — the game-based layer
 
 These are the **ideal-level security definitions** of BAO Court's attestation
 layer, in the GMR/CryptoVerse game-based style: for each property, an

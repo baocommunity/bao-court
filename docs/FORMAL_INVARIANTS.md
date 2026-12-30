@@ -1876,7 +1876,7 @@ hash collision resistance.
   (`docs/ATTRIBUTABLE_SIGNING.md` §4) and the primitives of the check are
   exported (`buildBatchMerkleTree`, `hashBatchManifest`). **Not covered:** a
   mechanical hook — v0.11 signing-schema change. This invariant is the
-  documented half of Claude #9 (one signature certifies up to 10 000 verdicts:
+  documented half of Reviewer #9 (one signature certifies up to 10 000 verdicts:
   the compression must not be in the verification duty).
 
 **Traceability gaps.** INV-ATTRIB-3 has no executable proof yet (registered in

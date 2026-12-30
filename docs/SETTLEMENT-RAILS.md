@@ -1,10 +1,10 @@
 # BAO Court — Settlement Rails (Panel A: Lightning, Panel B: Liquid)
 
-**Version:** 0.6.3 (implemented; signet execution by hosts)
-**Status:** Protocol-side settlement implemented and test-covered. Rail
-execution (node access, keys, broadcasting) is HOST-INJECTED per the secrecy
-boundary — this package contains no keys, no node URLs, no credentials.
-**Tests:** hermetic (default suite) + signet integration (opt-in, host-side).
+**Status:** Protocol-side settlement primitives are implemented and
+test-covered. Rail execution (node access, keys, broadcasting) is
+host-injected per the boundary below — this package contains no keys, node
+URLs, or credentials. Tests are hermetic; integration tests against a live
+node are host-side and opt-in.
 
 ---
 
@@ -49,8 +49,8 @@ penalty, so "slashing" = denial of reward + reputation damage.
   preimage is NEVER included (only the payment hash).
 
 **Host contract** (`LnRail`): `createHoldInvoice`, `settleHold(invoiceId,
-preimage)`, `cancelHold`, `getStatus`, `waitForPayment`. bao.markets
-implements it against LNbits/CLN/LND on BAO signet — never in this package.
+preimage)`, `cancelHold`, `getStatus`, `waitForPayment`. The host
+implements it against its own LNbits/CLN/LND node — never in this package.
 
 ## 3. Panel B — Liquid P2WSH / Taproot escrow
 
@@ -98,8 +98,8 @@ specified and gated).
   and verifies leaf+control block → output key.
 
 **Host contract** (`LiquidRail`): `getUtxo`, `broadcast`, `getConfirmations`.
-bao.markets implements it against the Liquid node + Electrs on BAO signet —
-never in this package.
+The host implements it against its own Liquid node and Electrs/Esplora
+backend — never in this package.
 
 ## 4. Determinism & observability
 
@@ -115,10 +115,9 @@ This package is PUBLIC (AGPL-3.0) and contains: protocol math, script trees,
 address derivation, state machines, adapter contracts, and test fakes.
 
 It must NEVER contain: private keys, seed phrases, node URLs, macaroons /
-credentials, treasury/business policy, or the bao.markets rail
-implementations (those live in `baocommunity/bao.markets`, closed-source, per
-`docs/plans/REAL_RAIL_SEND_V2.md`). Hosts consume `lnSettlement` /
-`liquidEscrow` as a library and implement `LnRail` / `LiquidRail` privately.
+credentials, treasury/business policy, or live rail implementations. Hosts
+consume `lnSettlement` / `liquidEscrow` as a library and implement `LnRail` /
+`LiquidRail` privately.
 
 ## 6. Test coverage
 
@@ -141,6 +140,5 @@ Default suite (hermetic, no network):
   proof: a real on-chain script-path spend on elementsregtest
   (`npm run test:live`; skipped in the default suite).
 
-Signet integration tests are HOST-SIDE (opt-in, need credentials): bao.markets
-runs them against BAO signet before release and records evidence in release
-notes. They are not part of this package's default suite by design.
+Live-node integration tests are host-side (opt-in and credential-dependent)
+and are not part of this package's default suite by design.

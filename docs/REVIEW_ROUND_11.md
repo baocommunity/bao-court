@@ -112,7 +112,7 @@ lives one layer up, in the *expression* that produced the value.
 
 ### 1.1 The escape class is right (BLOCKED)
 
-The brief asks whether ANSI/OSC sequences render. They do not: `ESC` (U+001B),
+The review asks whether ANSI/OSC sequences render. They do not: `ESC` (U+001B),
 `BEL` (U+0007) and the C1 introducer `CSI` (U+009B) are **`Cc`**, and the escape
 pattern is `[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Cs}]`. Measured through a *legal* case id
 (interior control characters are not whitespace, so they pass the id rules):

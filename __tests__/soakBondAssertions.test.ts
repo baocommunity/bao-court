@@ -30,8 +30,8 @@ import {
 
 const PLAN: BondPlan = {
   bondSats: 100000,
-  jurorKeysDir: '/home/deploy/.bao-court/jurors',
-  boxes: ['bao8gb', 'vps16gb', 'bao-testnet'],
+  jurorKeysDir: '~/.bao-court/jurors',
+  boxes: ['host-b', 'host-a', 'host-c'],
   liquid: {
     network: 'testnet',
     courtGroupPubkey: 'ccabb21044676d058dc44c8241941c69f0663f449bb148889d5c68326198dc51',
@@ -40,27 +40,27 @@ const PLAN: BondPlan = {
   onchain: {
     network: 'testnet',
     courtPubkey: '7245899da3af4aee68a9237fef38c4bf08ce5b572bb99f2cc53cc9383dae84f3',
-    bitcoindSsh: 'bao8gb',
+    bitcoindSsh: 'host-b',
   },
   legacyLiquid: { proofRef: 'c2f115659cb4c5e715ba6d1ad8303c5cab4c59a71ca17e63b483c6a3fd9a6b10:0' },
   seats: [
     {
       seat: 1,
-      box: 'bao8gb',
+      box: 'host-b',
       jurorPubkey: '83afd76d1cc2a52933b35112ff3c61bead1f4e9b3db7b025bf0f512f1052d493',
       liquid: '63342daaba79074f0062990ddbd1d3c61f7888114096355bf1df39c19c1a73f2:0',
       onchain: 'd4967edf70e57835891902830da7b6e558a8a5e10a62fba8484e99c1b9dcb267:1',
     },
     {
       seat: 2,
-      box: 'vps16gb',
+      box: 'host-a',
       jurorPubkey: '94532943fe5c0d16d75ee5dbe03521d7e670ac013c002e79c6ed61183421d615',
       liquid: 'be0daf8513c79ea5dcd2001f03e48a37ef938dd58f71a5a11164097d5548c7bb:0',
       onchain: '14f88077e6f2344e9343fe942883f08636529f1b6ab94c33ee81f89528b36100:1',
     },
     {
       seat: 3,
-      box: 'bao-testnet',
+      box: 'host-c',
       jurorPubkey: '8fdb1e222e4460ebc77fc13147797d38eea66243bf07573a2f43a597f2bf84b0',
       liquid: '0bb85a03f412609be677963e1e14d4521732e9e78ffbb868e1ace146baa3bd4b:0',
       onchain: '9d9269efade40d19c8498822a02ee8645a752a68f4215cc875c8ef1d6cf9a22d:1',
@@ -382,9 +382,9 @@ describe('the stopped-run artifact shape (verdict objects, not indices)', () => 
 describe('assertCleanup — zero strays, zero listeners, zero held HTLCs', () => {
   const clean = {
     boxes: [
-      { box: 'bao8gb', left: 0, listen: 0 },
-      { box: 'vps16gb', left: 0, listen: 0 },
-      { box: 'bao-testnet', left: 0, listen: 0 },
+      { box: 'host-b', left: 0, listen: 0 },
+      { box: 'host-a', left: 0, listen: 0 },
+      { box: 'host-c', left: 0, listen: 0 },
     ],
     coordinatorListening: false,
     heldHtlcs: 0,
@@ -400,8 +400,8 @@ describe('assertCleanup — zero strays, zero listeners, zero held HTLCs', () =>
   });
 
   it('fails on a stray process', () => {
-    const boxes = clean.boxes.map((b) => (b.box === 'vps16gb' ? { ...b, left: 2 } : b));
-    expect(assertCleanup({ ...clean, boxes }).join(' ')).toMatch(/vps16gb: 2 stray process\(es\)/);
+    const boxes = clean.boxes.map((b) => (b.box === 'host-a' ? { ...b, left: 2 } : b));
+    expect(assertCleanup({ ...clean, boxes }).join(' ')).toMatch(/host-a: 2 stray process\(es\)/);
   });
 
   it('fails on a listener that outlived the run', () => {
@@ -409,7 +409,7 @@ describe('assertCleanup — zero strays, zero listeners, zero held HTLCs', () =>
   });
 
   it('fails when the cleanup probe could not answer', () => {
-    const boxes = clean.boxes.map((b) => (b.box === 'bao-testnet' ? { box: b.box, left: null, listen: null } : b));
-    expect(assertCleanup({ ...clean, boxes }).join(' ')).toMatch(/bao-testnet: the cleanup probe did not answer/);
+    const boxes = clean.boxes.map((b) => (b.box === 'host-c' ? { box: b.box, left: null, listen: null } : b));
+    expect(assertCleanup({ ...clean, boxes }).join(' ')).toMatch(/host-c: the cleanup probe did not answer/);
   });
 });

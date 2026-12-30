@@ -1,9 +1,9 @@
 # bao-court
 
-Canonical BAO Court protocol package: FROST threshold-oracle math, ceremony
-state machines, the JIT appeal pipeline, and settlement-rail contracts. This
-glossary gives names to the domain concepts so code, docs, and reviews share
-one language.
+Domain glossary for the canonical BAO Court protocol package: FROST
+threshold-oracle math, ceremony state machines, the JIT appeal pipeline, and
+settlement-rail contracts. These terms are used consistently across code,
+tests, and documentation.
 
 ## Language
 
@@ -31,9 +31,17 @@ _Avoid_: participants, members, signers (a signing-roster member).
 _Avoid_: signer, participant, node.
 
 **Vote commit / vote reveal**: The two phases of the voting ceremony. A commit
-binds a juror to a salted outcome hash under the session; a reveal publishes
-outcome + salt and must match the juror's commit.
-_Avoid_: ballot, ballot hash.
+binds a juror to a salted outcome hash under the session hash; a reveal
+publishes outcome + salt and must match the juror's commit.
+_Avoid_: ballot hash.
+
+**Round key / pseudonymous ballot (v2)**: A per-`(dispute, round)` key pair
+whose public key signs kind 39004/39014 events with no roster index. The host
+registers and resolves the real-juror → round-key mapping and maps ballots
+back to roster slots for tally and bonds. The mapping is never published; v2
+is pseudonymous against third parties, not anonymous. See
+`docs/PSEUDONYMOUS_BALLOTS.md`.
+_Avoid_: anonymous vote, anonymous jury.
 
 **Verdict**: The tally winner of a voting ceremony — the ONLY outcome the
 signing ceremony may attest. Carries a dispute verdict hash bound to the
@@ -65,7 +73,7 @@ _Avoid_: unwrap helper, parser.
 **Appeal**: A disputed market escalated to the JIT FROST appeal pipeline,
 coordinated by the appeal coordinator (a mutable driver, not a ceremony
 machine — see ADR-0001).
-_Avoid_: case, dispute (the on-chain dispute event the appeal responds to).
+_Avoid_: case, dispute (the dispute event the appeal responds to).
 
 **Lane projection**: A host-persisted PARTIAL confirmation-machine state — the
 escalation lane's `Pick` of `CourtConfirmationMachineState` — that declares

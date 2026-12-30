@@ -26,7 +26,7 @@
  *   4. THE HASH BINDS THE ROUND BOND — two requests differing only in
  *      `roundBondProofHash` have different hashes (the r7 H-6 collision), and
  *      the known-answer digest is pinned so the host's byte-identical
- *      implementation (`CourtEscalationService.ts`) cannot drift;
+ *      implementation (`host escalation service`) cannot drift;
  *   5. THE COMPAT MATRIX says transport must ship first (doc pin).
  */
 

@@ -1,15 +1,15 @@
 # Review Round 2 — does the response actually answer the reviewers?
 
 **Date:** 2026-11-11 · **Base:** `origin/main` @ 6d6165e (v0.11.0 + #89) · **Scope:**
-the eight demand classes of the three external reviews (GPT / Claude / Gemini,
+the eight demand classes of the three external reviews (independent external reviewers,
 2026-11-10, paper-text-only) as triaged in the host's review note
-(`bao.markets` `memory/2026-11-10.md` §156), each audited against the *shipped
+(the review notes §156), each audited against the *shipped
 tree* rather than the release notes.
 
 **Method.** Three reviewer personas again — A (formal-methods skeptic),
 B (applied cryptographer), C (systems/economics). Each claimed fix was read in
 place, its tests executed, its numbers reproduced, and its cross-repo half
-checked in `baocommunity/bao.markets` where the fix does not live here. The
+checked in the reference implementation where the fix does not live here. The
 question asked of every item is the reviewer's own: **did the fix answer the
 objection, or move it?**
 
@@ -35,8 +35,8 @@ economic-ratio market cap cannot bind on the shipped ladder configuration.
 |---|---|---|---|---|
 | (a) | The paper's "Path B / no single party can release" did not describe the shipped rail | **SATISFIED** | `docs/SETTLEMENT-BINDING.md`; paper §1.2/§3.2/§9.2/§10.1/§12.6; A6 + INV-SETTLE-1 + F-13; PO-15 | Spend-session binding + signer policy unshipped; v1 release stays host-mediated |
 | (b) | The five quantitative economics gaps | **SATISFIED** | `docs/proofs/economics/05-review-gapfills.tex.md`; `scripts/review-quant/economics.mjs`; paper §4.1/§4.2/§10.2 | GAP-5a…5f (the doc's own ledger); ρ unobservable; `L_stream` a deployment datum |
-| (c) | Parameter hardening: quorum default + economic-ratio market cap | **PARTIALLY** | `confirmationMachineCore.ts:51`; `courtConfirmationMachine.ts:239,252`; host `courtEconomicRatio.ts` (#2397) | Cap is **advisory-by-default** and **fails at the shipped round-2 rung**; γ drift 0.5 (doc) vs 0.45 (code) |
-| (d) | Mechanism fixes: escalation-right, abort penalty, decaying commitment, verifier's-dilemma audits | **PARTIALLY** | host `bao.markets` #2389 (`CourtEscalationService`, `courtLadderParticipation`, decay, `spotAuditScheduler`) | **No machine-level authority witness** on `escalate`/`concede`; none of it appears in this repo's paper or docs |
+| (c) | Parameter hardening: quorum default + economic-ratio market cap | **PARTIALLY** | `confirmationMachineCore.ts:51`; `courtConfirmationMachine.ts:239,252`; host `host economic-ratio module` (#2397) | Cap is **advisory-by-default** and **fails at the shipped round-2 rung**; γ drift 0.5 (doc) vs 0.45 (code) |
+| (d) | Mechanism fixes: escalation-right, abort penalty, decaying commitment, verifier's-dilemma audits | **PARTIALLY** | host-side changes (`host escalation service`, `host ladder-participation module`, decay, `host audit scheduler`) | **No machine-level authority witness** on `escalate`/`concede`; none of it appears in this repo's paper or docs |
 | (e) | Attribution: a FROST signature names no one | **PARTIALLY → SATISFIED by edit** | `attribution.ts`; `docs/proofs/attribution.tex.md` (Thm 6); `docs/ATTRIBUTABLE_SIGNING.md`; INV-ATTRIB-1…3; PO-18 | The paper did not cite any of it (T6/S-row/§13) — edit E1–E6 closes this |
 | (f) | Lean 4 mechanisation of single finality | **SATISFIED** | `proofs/lean4/` (Lean 4.14.0, `oracle_single_finality`, no `sorry`, axiom audit clean) | Crypto abstracted (`Signed` uninterpreted); threshold-intersection arithmetic unmechanised |
 | (g) | Paper hygiene: related work, corrections, disclosure, scope | **SATISFIED** | paper §1.5 (six-row table), §11.5 (disclosure), §13 (five claim classes), App. A (provenance) | Two overclaims survived in Abstract/Conclusion — edits E8/E9 |
@@ -137,7 +137,7 @@ mechanism will proceed.
 **Market cap: the rule does not bind on the shipped panel configs.**
 `bao-court` (this repo) contains no implementation at all — only the derivation
 (§2.5–2.6 of the gap-fills). The implementation is host-side
-(`bao.markets` #2397, `courtEconomicRatio.ts`) and it is **advisory by
+(the host-side changes, `host economic-ratio module`) and it is **advisory by
 default**: `BAO_COURT_ECON_RATIO` off logs the ratio and creates the market; on,
 an over-cap market is refused 422 `ECON_RATIO_BELOW_MINIMUM`. When on, the
 shipped configuration still fails its own invariant: at `maxLadderRounds = 2`
@@ -157,10 +157,10 @@ The four mechanism findings shipped — in the **host repository**, not here:
 
 | Finding | Shipped where | Shape |
 |---|---|---|
-| Escalation is the platform's power (Claude #7) | `bao.markets` #2389 | `CourtEscalationService` + NIP-98 `POST /v1/court/cases/:id/escalate` + migration 232 + `BAO_COURT_HOST_ESCALATION` **default false**; ESC-RIGHT-1…5 in the host spec |
-| Round-2 abort is free (Gemini C) | #2389 | `courtLadderParticipation.ts` ⇒ `non_participation` clawback flags + ×0.8 reputation unit per aborted round |
-| Idle-reset cliff (Gemini) | #2389 | `w_eff = w₀ + (w−w₀)e^(−λ·idle)`, half-life 3 epochs; `idleExpiryEpochs` reporting-only |
-| Verifier's dilemma / blind confirming (Claude #6) | #2389 | spot-audit rate as a signal function of panel agreement speed (≤4× baseline, ceiling 50%, seeded); canary proposals **spec-only** |
+| Escalation is the platform's power (Reviewer #7) | the host-side changes | `host escalation service` + NIP-98 `POST /v1/court/cases/:id/escalate` + host schema changes + `BAO_COURT_HOST_ESCALATION` **default false**; ESC-RIGHT-1…5 in the host spec |
+| Round-2 abort is free (Reviewer C) | #2389 | `host ladder-participation module` ⇒ `non_participation` clawback flags + ×0.8 reputation unit per aborted round |
+| Idle-reset cliff (Reviewer) | #2389 | `w_eff = w₀ + (w−w₀)e^(−λ·idle)`, half-life 3 epochs; `idleExpiryEpochs` reporting-only |
+| Verifier's dilemma / blind confirming (Reviewer #6) | #2389 | spot-audit rate as a signal function of panel agreement speed (≤4× baseline, ceiling 50%, seeded); canary proposals **spec-only** |
 
 **Did the escalation fix remove host power, or gate it behind a flag that
 defaults off?** The default is the *strong* setting, not a neutral one: with
@@ -354,7 +354,7 @@ validator path.
 ## Edits made in this PR
 
 All are documentation-only; each is ≤ 20 lines. Nothing under
-`packages/lib/frost-court`-equivalent vendored paths was touched (this repo has
+the vendored package-equivalent vendored paths was touched (this repo has
 none), and no production code changed.
 
 | # | File | Edit | Closes |

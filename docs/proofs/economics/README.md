@@ -1,30 +1,25 @@
 # docs/proofs/economics/ — The Incentive Theorems
 
-Round 19 of the symposium program: the incentive **design** of the BAO Court
-turned into theorems, with every parameter bound to the shipped code (or,
-where a constant is a merged design constant rather than TypeScript, marked
-**spec-pinned** and cited to its document line — the distinction is never
-blurred; see `00-model.tex.md` §7). Companion to this round's parallel
-mechanization track (`proofs/mechanized`, landing as
-`docs/proofs/mechanized/`), which machine-checks the *protocol* theorems; the
-four theorems here are the
-*economics* layer and are analytic. This round's deliverable discharges or
-precisely bounds the two residuals the threat model left open: **PO-1**
-(majority-collusion) and the R10/R16 Goodhart findings.
+The incentive design of BAO Court, turned into theorems, with every parameter
+bound to the shipped code or marked **spec-pinned** where a constant is a
+design parameter rather than TypeScript (see `00-model.tex.md` §7). The
+mechanized protocol models under `docs/proofs/mechanized/` cover the protocol
+theorems; the four theorems here are the *economics* layer and are analytic.
+They discharge or precisely bound the two residuals the threat model left
+open: **PO-1** (majority collusion) and the Goodhart findings.
 
-The **review-response round** added `05-review-gapfills.tex.md`: the five
-quantitative items three external reviews asked for (capture-probability table,
-per-rail cost-of-corruption, P+ε, seed-grinding bound, the √stake splitting
-result), each with its reviewer attribution, derivation and honest residual —
-and each number reproducible from `scripts/review-quant/economics.mjs`.
+[`05-review-gapfills.tex.md`](05-review-gapfills.tex.md) adds the five
+quantitative items requested in external review (capture-probability table,
+per-rail cost-of-corruption, P+ε, seed-grinding bound, and the √stake
+splitting result), each with its derivation and honest residual, and
+reproducible from `scripts/review-quant/economics.mjs`.
 
-The **expert re-verify** added `06-expert-verify.tex.md`: a mechanism-design
-pass over the layer *after* the round-29/30 fixes, run as an adversary rather
-than as a reviewer. Five attacks, three verdicts of EXPLOITABLE with bounds, two
-SAFE with the inequality that makes them so — including one brief whose premise
-the algebra refutes (r30-3). Its arithmetic is partly code now:
-`quorumEconomics.ts` (exact binomial capture tail + the sub-supermajority
-factor κ) ships with it, so no host has to re-derive a tail from a doc table.
+[`06-expert-verify.tex.md`](06-expert-verify.tex.md) re-verifies the layer
+after the earlier fixes with five adversarial attacks: three EXPLOITABLE
+verdicts with bounds and two SAFE verdicts with the inequality that makes them
+so (one review premise is refuted by the algebra). Its arithmetic is partly
+code now: `quorumEconomics.ts` (exact binomial capture tail and the
+sub-supermajority factor κ) ships with the package.
 
 ---
 
@@ -100,12 +95,12 @@ whose referee is broken would be worthless.
 
 | Theorem | Code-pinned parameters | Spec-pinned parameters | Pinned by tests |
 |---|---|---|---|
-| T1 | `JurorPoolLedger.ts:52–62,229–233` (closed budget, bond_forfeit inflow); `jurorReputationWeight.ts:52–56,319–335` (caps, recency, floor); `selection.ts:275` (1% gate) | β = 3% symmetric bonds, ρ ≤ 3% reward, ℓ = 2% loser-bond funding (`UNIVERSAL_JURY_CONFIRMATION.md` L212–214, L200–201) | `mechanismAdversarial.test.ts` (attack suite, #2294); escrow tests |
+| T1 | `host pool ledger` (closed budget, bond_forfeit inflow); `host reputation module` (caps, recency, floor); `selection.ts:275` (1% gate) | β = 3% symmetric bonds, ρ ≤ 3% reward, ℓ = 2% loser-bond funding (`UNIVERSAL_JURY_CONFIRMATION.md` L212–214, L200–201) | `host adversarial suite` (attack suite, #2294); escrow tests |
 | T2 | `courtConfirmationMachine.ts:242–247` (maxLadderRounds default 2, 1..5); `confirmationMachineTypes.ts:160`; INV-CONF-29 | ladder table 4×→364×, skip-rule, 25%-of-value gate for r ≥ 3 (spec L108–121) | `multiRoundLadder.test.ts`; `propertiesConfirmation.test.ts` P3 |
 | T3 | `selection.ts:163–229` (unpredictable draw); `escrow.ts:93–96,147` (α_I, stake); retention monitors are host policy | round-0 quorum 3-of-5; retention thresholds 20/35/50%, ejection (spec L191, L253–254); J ≈ 500 sats/d steady state (spec L221–223) | clawback idempotency INV-CONF-26/27/28; `simulateCourt.test.ts` |
-| T4 | `courtSlaComposite.ts:24,59` (composite, FLOOR 0.5); `SummonsAckService.ts:1093–1096`; `jurorReputationWeight.ts:60–62,255–259,292–335` (ack target 0.95, expiry→w0, ×0.8, floor) | τ (retainer threshold — **open host duty**, theorems stated in τ) | `mechanismAdversarial.test.ts:347–362` (0.5/0.75/1.0), `:541–545` (0.8³) |
+| T4 | `host SLA module` (composite, FLOOR 0.5); `host summons service`; `host reputation module,292–335` (ack target 0.95, expiry→w0, ×0.8, floor) | τ (retainer threshold — **open host duty**, theorems stated in τ) | `host adversarial suite` (0.5/0.75/1.0), `:541–545` (0.8³) |
 | 05 | `selection.ts:150–173` (seed), `:204–229` (`quadraticPriority`/`weightedPriority`), `:263–286` + `:275` (eligibility, 1 % gate); `escrow.ts:93–96,133–155` (α, stake schedule); `courtConfirmationMachine.ts:223` (`confirmQuorum ?? 1`); `liquidEscrow.ts:6` + `liquidRail.ts:37` (seizable Panel B); `lnSettlement.ts:3–10` (Panel A is *social* slashing) | $\rho$ (adversary weight share — **not observable**, GAP-5b); $p_{\text{flip}}$, $p_{\text{eject}}$, $J$ (A1/A7 numerics) | none new — every 05 figure is arithmetic over the parameters the other rows pin; `npx vitest run __tests__/selection.test.ts` covers the draw modes |
-| 06 | `confirmationMachineHandlers.ts:546–552` (bond **membership**, not consumption), `:262–263` + `confirmationMachineCore.ts:121–134` (round roster bounds $[3,\text{MAX}]$), `escrow.ts:117–129` (`calculateBondAmount`, $2^{r-1}$); host `courtEconomicRatio.ts` ($\gamma = 0.45$, `resolveCourtLadderFreeze`), `courtSlaComposite.ts`, `jurorReputationWeight.ts` (`decayLambda`) | $a_f$ (A4 — the flip round is a function of it, 06 §1.3); $c_s$ (per-summon operator cost, §1.4); the retainer cadence $k$ (§4.3); $\rho$ again | `__tests__/quorumEconomics.test.ts` (13, exact tails + κ) |
+| 06 | `confirmationMachineHandlers.ts:546–552` (bond **membership**, not consumption), `:262–263` + `confirmationMachineCore.ts:121–134` (round roster bounds $[3,\text{MAX}]$), `escrow.ts:117–129` (`calculateBondAmount`, $2^{r-1}$); host `host economic-ratio module` ($\gamma = 0.45$, `resolveCourtLadderFreeze`), `host SLA module`, `host reputation module` (`decayLambda`) | $a_f$ (A4 — the flip round is a function of it, 06 §1.3); $c_s$ (per-summon operator cost, §1.4); the retainer cadence $k$ (§4.3); $\rho$ again | `__tests__/quorumEconomics.test.ts` (13, exact tails + κ) |
 
 ## 4. Empirical validation — the incentive Monte Carlo (spec'd, not built)
 
@@ -156,7 +151,7 @@ loop, reproduced — and the pure ack-farmer's composite pinned at 0.5.
 engine (selection → confirmation → ladder → escrow ledger → weight
 function), drive $H$ by the shipped cron semantics, run 10⁴ epochs × 50
 seeds; output the sweep tables as fixtures next to
-`mechanismAdversarial.test.ts`. Estimated ~600 lines; deliberately **not
+`host adversarial suite`. Estimated ~600 lines; deliberately **not
 built in this round** — the theorems define what it must confirm, so
 building it before the theorems landed would have validated nothing.
 

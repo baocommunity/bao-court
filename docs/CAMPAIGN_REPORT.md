@@ -20,8 +20,8 @@ This report is the narrative companion to:
 |---|---|---|
 | **Adversarial review rounds** (attack the last round's fixes) | 11 (rounds 2–12) | `docs/REVIEW_ROUND_{2..12}.md` |
 | **Instrument rounds** (campaigns, mutation, determinism, ceremony, bonds, proofs, differential) | 14 (rounds 29–37, 51–54) | `docs/benchmarks/`, `docs/MUTATION_TESTING*.md`, `docs/TEST_DETERMINISM.md`, `docs/MULTI_PROCESS_CEREMONY.md`, `docs/LANE-PROJECTION.md`, `docs/proofs/07-*.md`, `docs/DIFFERENTIAL_WIRE.md` |
-| **External-review responses** (GPT / Claude / Gemini) | 8 demand classes | `docs/REVIEW_RESPONSE_R23.md`, `R25` |
-| **Sync rounds** (vendored mirror + client) | 15 | vendor `VENDORED.md` per release |
+| **External-review responses** (independent external reviewers) | 8 demand classes | `docs/REVIEW_RESPONSE_R23.md`, `R25` |
+| **Sync rounds** (vendored mirror + client) | 15 | vendor `the vendored package manifest` per release |
 | **Continuous programs** (unattended, ~100 h) | 2 (rail soak; 6-hourly ceremony soak) | `docs/MULTI_PROCESS_CEREMONY.md` §"The continuous program"; host rail-soak series |
 | **Releases** | 10 tags (`v0.11.0` … `v0.16.0`) | GitHub Releases |
 
@@ -105,9 +105,9 @@ Release ladder, each tag on `main` with a GitHub Release:
 | `v0.15.3` | **Over-strictness closed** (`projection:'lane'` + reader-aware counters, 42/185 host tests → 189/189) and the **determinism** work (no test asserts a duration; the ceiling is derived from the box) |
 | `v0.16.0` | **Bond-gated ceremony** (`bondCheckGate.ts`, enforced before the roster), **stable juror identities** (`--juror-keys`, odd-Y refused), **replay is not equivocation** (identity = signed event id), plus the unattended ceremony soak |
 
-Host (`bao.markets`) and client (`2140wtf`) were synced to each tag; the
+Host (the host) and client (`2140wtf`) were synced to each tag; the
 vendored mirror is byte-exact modulo two documented transforms
-(`package.json` version, `VENDORED.md`).
+(`package.json` version, `the vendored package manifest`).
 
 ---
 
@@ -123,10 +123,10 @@ Each layer checks the one beneath it.
 | **Independent implementation** | `scripts/differential/wire_ref.py` | Written from the spec; reproduced the known-answer digest on first run. 100 k cases → **0 disagreements**, 51,252 accepted requests byte-identical |
 | **Mutation testing** | `docs/MUTATION_TESTING*.md`; `scripts/mutation/pass{1,2}-*.json` | Campaign 1: 53 mutants / 18 classes. Campaign 2: +25 (v0.13 surface). Campaign 3: +23 (wire) — **101 as found**. **As found:** 86.8 % (46/53) → 96.0 % (24/25) → **82.6 %** (19/23, 78.3 % on the corrected denominator). **Post-closure, separately:** 100 % (52/52 applicable, M40 adjudicated equivalent) → 96.0 % (24/25, M66 equivalent — unchanged, and claiming otherwise would be dishonest) → 100 % (24/24 on a catalogue that grew to 24 with M102, so **102** post-closure). The chain is *not* monotone: campaign 3's repository missed 4 of its 23 mutants where campaign 2's missed 1 of 25 — a fresher surface, not a regression |
 | **Corpora** | `docs/benchmarks/SCALE_CAMPAIGN_V2.md` | 1,587,000 units / 8,286,823 assertions / 0 failures |
-| **Fault soak** | `docs/benchmarks/SOAK_3DAY.md` | 30,000 settlements, 3 epoch boundaries, 32/32 assertions, with partitions, churn, restarts, witness storms, cursor rollbacks |
+| **Fault soak** | the soak notes | 30,000 settlements, 3 epoch boundaries, 32/32 assertions, with partitions, churn, restarts, witness storms, cursor rollbacks |
 | **Distributed ceremony** | `docs/MULTI_PROCESS_CEREMONY.md`, `docs/DISTRIBUTED_CEREMONY.md` | N real OS processes, real DKG + signing over a relay; **Byzantine relay NO_EQUIVOCATION** (split views starve both halves — mechanism, not luck); then three separate hosts + relay + coordinator, k = 2 / k = 3 / a real `SIGKILL` over ssh |
 | **Bond gate** | `bondCheckGate.ts`, `__tests__/bondCheckGate.test.ts`, `docs/MULTI_PROCESS_CEREMONY.md` §"The bond gate" | a seat costs a *proven* bond: typed refusal for every non-proof, enforced before the roster; three boxes × three bonds → one key, one **verified** signature; a spent bond → `ROSTER_BELOW_THRESHOLD` with no key and no signature |
-| **Bond rails (public)** | host `bao.markets` #2616 (testnet4), #2597 (Liquid testnet), `scripts/court/verify-bond.mts` | **testnet4**: 3 × 100,000 sat court-locked 2-of-2 bonds from a real 0.00563475 tBTC deposit (block 161026), `BOND_RAIL_PROVEN`, `scriptBinding:"configured"`, two agreeing sources, slash spend validated (`testmempoolaccept allowed, vsize 137`) **not broadcast**. **Liquid testnet**: 3 × 100,000 sat court-locked, `blockstream` + `liquid.network` agreeing (one fail-closed `BOND_ORACLE_DISAGREEMENT` before they did) |
+| **Bond rails (public)** | host-side changes (testnet4), #2597 (Liquid testnet), the bond verifier | **testnet4**: 3 × 100,000 sat court-locked 2-of-2 bonds from a real 0.00563475 tBTC deposit (block 161026), `BOND_RAIL_PROVEN`, `scriptBinding:"configured"`, two agreeing sources, slash spend validated (`testmempoolaccept allowed, vsize 137`) **not broadcast**. **Liquid testnet**: 3 × 100,000 sat court-locked, `blockstream` + `liquid.network` agreeing (one fail-closed `BOND_ORACLE_DISAGREEMENT` before they did) |
 | **Continuous programs** | `docs/MULTI_PROCESS_CEREMONY.md` §"The continuous program"; host rail-soak series | rail soak 5-min / hourly / 6-hourly with boot-gap accounting and per-source health; 6-hourly ceremony soak with scenario rotation; running tally **1 rail bug / 8 harness bugs**, all regression-locked |
 | **Determinism** | `docs/TEST_DETERMINISM.md`, `__tests__/determinism.test.ts` | 1,432 latency sites removed (1,383 implicit 5 s defaults + 49 literals + 8 fixed deadlines); 18 failing test-runs / 1,340 → **0 / 1,280**; the harness ceiling derived from the running box; the juror phase deadline now bounds silence |
 | **Unit/integration** | suite | **2,029 passing / 1 skipped, 95 files** (measured at v0.16.0; **2,150 / 99 files** re-measured at `v0.17.2` — `docs/CROSS_CHECK.md` §1) |
@@ -236,6 +236,6 @@ npx vitest run __tests__/determinism.test.ts                   # the static dete
 
 The two public-testnet bond runs are **not** regenerable from this repository:
 they need funded coins, a court key and a chain verifier, all of which live in
-the host (`bao.markets` PRs #2616/#2597). The artifacts record every public value
+the host-side changes. The artifacts record every public value
 (outpoints, scripts, heights, sources) so a reviewer can re-check them against
 the chains directly.

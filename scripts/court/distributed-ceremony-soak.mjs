@@ -98,8 +98,8 @@ const stateDir = arg(
   'state-dir',
   join(process.env.XDG_STATE_HOME ?? join(homedir(), '.local', 'state'), 'bao-court-ceremony-soak'),
 );
-const boxes = arg('boxes', 'vps16gb,bao8gb,bao-testnet').split(',').map((b) => b.trim()).filter(Boolean);
-const relayBox = arg('relay-box', 'vps16gb');
+const boxes = arg('boxes', 'host-a,host-b,host-c').split(',').map((b) => b.trim()).filter(Boolean);
+const relayBox = arg('relay-box', 'host-a');
 const port = Number(arg('port', '18471'));
 const intervalHours = Number(arg('interval-hours', '6'));
 /** Whole-run hard budget. The systemd unit also bounds it; this is the inner bound. */
@@ -109,12 +109,12 @@ const forcedScenario = arg('scenario', undefined);
 /** Extra argv passed straight to the driver (test seams, --keep, …). */
 const driverExtra = arg('driver-extra', '').trim().split(/\s+/).filter(Boolean);
 const withSilence = flag('with-silence');
-const sshDir = arg('ssh-dir', '/tmp/opencode/bao-dist-ssh');
+const sshDir = arg('ssh-dir', '/tmp/bao-court/bao-dist-ssh');
 /** The Lightning node the held-HTLC probe asks, and the CLI it uses there. */
-const lnBox = arg('ln-box', 'bao8gb');
+const lnBox = arg('ln-box', 'host-b');
 const lnCli = arg(
   'ln-cli',
-  'lightning-cli --lightning-dir=/home/cln/.lightning --network=signet',
+  'lightning-cli --lightning-dir=~/.lightning --network=signet',
 );
 
 const RECORDS = join(stateDir, 'records.jsonl');
@@ -333,9 +333,9 @@ function ssh(box, command, { timeout = 60000 } = {}) {
   });
   return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '' };
 }
-/** bao-testnet has no system Node: the distributed run installed a static one. */
+/** host-c has no system Node: the distributed run installed a static one. */
 function nodeFor(box) {
-  return box === 'bao-testnet' ? '/opt/bao-court-node/bin/node' : '/usr/bin/node';
+  return box === 'host-c' ? '/opt/bao-court-node/bin/node' : '/usr/bin/node';
 }
 
 /**
@@ -385,7 +385,7 @@ function cleanStrays() {
     notes.push({ box, ...(r.status === 0 ? parseKv(r.stdout) : { left: null, listen: null }) });
   }
   // Local scratch from the driver (contains that run's bearer token).
-  rmSync('/tmp/opencode/bao-court-dist', { recursive: true, force: true });
+  rmSync('/tmp/bao-court/bao-court-dist', { recursive: true, force: true });
   return notes;
 }
 function parseKv(text) {

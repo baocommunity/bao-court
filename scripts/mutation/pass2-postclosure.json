@@ -1,7 +1,7 @@
 {
   "tool": "scripts/mutation/run-mutants.mjs",
   "generatedAt": "2026-11-11T01:46:32.624Z",
-  "repoRoot": "/home/bob/Documents/bao-court--test-mutation",
+  "repoRoot": "/workspace/bao-court",
   "precision": "single semantic mutation per source file, applied to a sandbox copy",
   "testDetectorScope": "full suite minus __tests__/modelChecking.test.ts (Detector B) and __tests__/simulateCourt.test.ts (wall-clock budget gate)",
   "cleanTree": {
@@ -128,7 +128,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-1/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C5 (M07) — jury draw tie-break is pubkey-ascending orders exactly-tied jurors by ascending pubkey bytes (not descending)",
             "message": "AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]"
           }
@@ -169,7 +169,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-0/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C3 (M15) — resolve_round re-verifies the confirmation ledger refuses to resolve on a confirmation ledger whose hashes were never accepted",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -216,7 +216,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-2/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C6 (M24) — quadraticPriority clamps r = 1 clamps r = 1 to 1 - EPS (a positive priority, never 0)",
             "message": "AssertionError: expected 0 to be greater than 0"
           }
@@ -257,12 +257,12 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-1/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C1 (M30) — v2 finality: |signerSet| must equal threshold rejects a correctly-rooted signer set that is smaller than the threshold",
             "message": "AssertionError: expected true to be false // Object.is equality"
           },
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-1/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C1 (M30) — v2 finality: |signerSet| must equal threshold rejects a correctly-rooted signer set that is LARGER than the threshold",
             "message": "AssertionError: expected true to be false // Object.is equality"
           }
@@ -303,7 +303,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-2/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-2/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C2 (M31) — signing restore barrier: finalizedSignerSet ⊆ commitments rejects a restored signer set that is a PREFIX of the committed set",
             "message": "AssertionError: expected [Function] to throw an error"
           }
@@ -356,7 +356,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-0/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-0/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C7 (M35) — batch size cap is inclusive at MAX accepts exactly MAX_BATCH_VERDICTS leaves",
             "message": "BatchAttestationError: verdictHashes length 10000 exceeds maximum of 10000"
           }
@@ -397,7 +397,7 @@
         "failedSuites": 0,
         "failing": [
           {
-            "file": "/tmp/bao-court-mutation-4mQLJD/work-1/__tests__/mutationClosures.test.ts",
+            "file": "/workspace/mutation/work-1/__tests__/mutationClosures.test.ts",
             "name": "mutation closure C4 (M37) — round_flip flags stay idempotent does not duplicate a round_flip flag already present for that round",
             "message": "AssertionError: expected [ 1, 1, 2 ] to deeply equal [ 1, 2 ]"
           }

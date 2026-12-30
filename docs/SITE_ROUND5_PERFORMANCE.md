@@ -1,16 +1,16 @@
-# The landing page, measured — round 5 of the GUI red-team
+# The landing page: layout and tap-target measurements
 
-`site/index.html` is one static document on GitHub Pages behind Cloudflare. The
-GUI red-team's round 5 pass
-([`bao.markets/docs/benchmarks/GUI_REDTEAM_ROUND5.md`](https://github.com/baocommunity/bao.markets/blob/main/docs/benchmarks/GUI_REDTEAM_ROUND5.md),
-PR #3008) measured it on production and found two things:
+`site/index.html` is one static document on GitHub Pages behind Cloudflare.
+Browser measurements on production found two layout issues:
 
 | finding | measured | budget |
 |---|---|---|
 | **CLS 0.167** — `main#main` shifted **23 px at 593 ms** | the page's only shift | 0.1 |
 | two of three CTAs at **36 px** tall (`Read the paper` 166×36, `The ₿AO Network` 175×36) | `—` | 44 px floor |
 
-Both are fixed here, and both fixes are measurable in the same harness.
+Both are fixed here, and both fixes are measurable with any Chromium CDP
+harness using a `layout-shift` `PerformanceObserver` and an element box
+measurement.
 
 ---
 
@@ -96,19 +96,14 @@ neither.
 
 ## 3. Reproducing
 
-The measurement runs from a `bao.markets` checkout (it owns the harness):
+Serve the before/after copies of `site/index.html` locally and measure with any
+headless Chromium CDP session (412×915 and 390×844, cold cache, Slow 4G
+throttling):
 
 ```bash
 # before / after copies of the page
 git show <base>:site/index.html > /tmp/court-before/index.html
 cp site/index.html            /tmp/court-after/index.html
-
-cd ~/Documents/bao.markets
-node scripts/gui-redteam/round5/serve.mjs /tmp/court-before 8098
-node scripts/gui-redteam/round5/serve.mjs /tmp/court-after  8099
-
-node scripts/gui-redteam/round5/local.mjs --url court=http://127.0.0.1:8098/ --checks perf
-node scripts/gui-redteam/round5/local.mjs --url court=http://127.0.0.1:8099/ --checks perf,mobile
 ```
 
 ## 4. What still is not fixed

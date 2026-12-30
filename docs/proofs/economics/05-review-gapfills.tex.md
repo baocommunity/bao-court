@@ -1,9 +1,9 @@
-# The Review Gap-Fills — capture probability, cost-of-corruption per rail, P+ε, seed grinding, and the √stake splitting result
+# Quantitative gap-fills — capture probability, cost-of-corruption per rail, P+ε, seed grinding, and the √stake splitting result
 
-**Round:** symposium review-response round. Five quantitative gaps named by three
-external reviews of the proof set (`docs/proofs/economics/00–04`) are closed
-here: three with exact numbers, one with a corrected inequality, one with a
-proof plus a correction to the paper's own anti-plutocracy claim.
+This note closes five quantitative gaps identified in external reviews of the
+economics proof set (`docs/proofs/economics/00–04`): three with exact numbers,
+one with a corrected inequality, and one with a proof plus a correction to the
+paper's earlier anti-plutocracy claim.
 **Status:** every table below is computed by
 `node scripts/review-quant/economics.mjs` (exact BigInt rational arithmetic;
 no dependencies, no network) — the numbers are reproducible, not asserted.
@@ -17,26 +17,24 @@ Sibling files: [`01-farming`](01-farming.tex.md), [`02-ladder`](02-ladder.tex.md
 
 ---
 
-## 0. Reviewer attribution — what was asked, and what the answer turned out to be
+## 0. External review items — what was asked, and what the answer became
 
-The numbering below is the review round's own item numbering, preserved so a
-reviewer can check that their point was actually answered. **Two of the
-reviewers' figures are confirmed to their stated precision; one is corrected
-(P+ε); one is sharpened in the mechanism's disfavour (√stake); one is
-strengthened (cost-of-corruption: the Lightning rail cannot satisfy the
-condition at all).**
+The numbering preserves the external review's item numbering. Two reviewer
+figures are confirmed to their stated precision, one is corrected (P+ε), one
+is sharpened in the mechanism's disfavour (√stake), and one is strengthened
+(cost-of-corruption: the Lightning rail cannot satisfy the condition at all).
 
-| § | Reviewer item | Reviewer's claim | Verdict of this file |
+| § | Review item | Reviewer's claim | Verdict of this file |
 |---|---|---|---|
-| 1 | **Claude #5** — jury-capture probability table | N ∈ {15,45,105,201} at ⌈2N/3⌉; sanity: ⅓ weight at N=15 ≈ **0.9%**, at N=45/t=30 ≈ **0.0005%** | **CONFIRMED.** Exact values 0.850427% and 0.00050011%. Both reviewer figures are right to their stated precision. Table extended to the *actually shipped* ladder panels (5/15/45/135/405) and to the round-0 quorum, where the answer is much worse than the reviewers assumed (§1.3). |
-| 2 | **Claude #4 + Gemini A** — cost of corruption per rail | "State $V_{\max}$ per rail; condition (i) holds only where colluders have at-risk capital; propose the market-cap invariant $V_{\max} \le \gamma \sum S_i$" | **STRENGTHENED + IMPLEMENTED.** Per-rail $V_{\max}$ derived and tabulated (§2.2–2.4); the Lightning rail has $\gamma = 0$, so the invariant is *unsatisfiable* there and the reduction must be a value cap, not a capital cap (§2.5). The collateral invariant **fails at the shipped round-2 panel** (0.45·V) and first holds at round 3 (1.35·V) — a new, actionable finding (§2.6). |
-| 3 | **Claude #4 + Gemini A** — P+ε / bribery asymmetry | "A promise to compensate only on losing makes a successful bribe cost ε; pure-pay rails cannot resist it" | **CORRECTED, then confirmed in the limit.** The exact expected cost is $\max(0,\,1-2\pi)\cdot X$ per juror — a *discount factor*, not a constant: $X$ at $\pi = 0$, $0.1X$ at $\pi=0.45$, and **exactly zero for every $\pi \ge \tfrac12$**. So "costs ε" is right in the strong-cartel limit and wrong for weak cartels, where the attack pays full price. The pure-pay-rail half of the claim is **confirmed and proved** (§3.4). |
-| 4 | **Claude #2** — seed-grinding honest bound | "The lottery seed's block-withholding attack costs one block reward; state the real bound, the fix (fix the seed block height after candidate freeze), and the residual" | **BOUND PROVED.** Viability $V > R_{\text{blk}}/\Delta P$ with $\Delta P \le \Pr[X = t-1]$; the honest table says grinding needs a **2.2·10¹⁰ sat (223 BTC) dispute** in the most attacker-favourable shipped configuration — **≥ 220×** above any BAO market (§4.3). The proposed fix is *ordered* here in the only form that works, and its residual (the seed-block miner's one-block option) is named as irreducible by the multi-block beacon (§4.4). |
-| 5 | **Claude #3** — √stake splitting | "Splitting stake $w$ across $k$ identities yields $\sqrt{k}$ weight gain — prove it, and align the paper's anti-plutocracy claim" | **PROVED, AND THE PAPER CORRECTED.** The $\sqrt{k}$ gain is one line of algebra (§5.2); the ceiling is set by the 1 %-of-volume gate, and *at the ceiling the weight becomes **linear** in stake* — the quadratic concavity is an artefact of indivisible identity, so §4.2 of the paper's "anti-plutocracy" sentence is **false in the saturated regime** and is rewritten in this PR (§5.5). |
+| 1 | **Reviewer #5** — jury-capture probability table | N ∈ {15,45,105,201} at ⌈2N/3⌉; sanity: ⅓ weight at N=15 ≈ **0.9%**, at N=45/t=30 ≈ **0.0005%** | **CONFIRMED.** Exact values 0.850427% and 0.00050011%. Both reviewer figures are right to their stated precision. Table extended to the *actually shipped* ladder panels (5/15/45/135/405) and to the round-0 quorum, where the answer is much worse than the reviewers assumed (§1.3). |
+| 2 | **Reviewer #4 + Reviewer A** — cost of corruption per rail | "State $V_{\max}$ per rail; condition (i) holds only where colluders have at-risk capital; propose the market-cap invariant $V_{\max} \le \gamma \sum S_i$" | **STRENGTHENED + IMPLEMENTED.** Per-rail $V_{\max}$ derived and tabulated (§2.2–2.4); the Lightning rail has $\gamma = 0$, so the invariant is *unsatisfiable* there and the reduction must be a value cap, not a capital cap (§2.5). The collateral invariant **fails at the shipped round-2 panel** (0.45·V) and first holds at round 3 (1.35·V) — a new, actionable finding (§2.6). |
+| 3 | **Reviewer #4 + Reviewer A** — P+ε / bribery asymmetry | "A promise to compensate only on losing makes a successful bribe cost ε; pure-pay rails cannot resist it" | **CORRECTED, then confirmed in the limit.** The exact expected cost is $\max(0,\,1-2\pi)\cdot X$ per juror — a *discount factor*, not a constant: $X$ at $\pi = 0$, $0.1X$ at $\pi=0.45$, and **exactly zero for every $\pi \ge \tfrac12$**. So "costs ε" is right in the strong-cartel limit and wrong for weak cartels, where the attack pays full price. The pure-pay-rail half of the claim is **confirmed and proved** (§3.4). |
+| 4 | **Reviewer #2** — seed-grinding honest bound | "The lottery seed's block-withholding attack costs one block reward; state the real bound, the fix (fix the seed block height after candidate freeze), and the residual" | **BOUND PROVED.** Viability $V > R_{\text{blk}}/\Delta P$ with $\Delta P \le \Pr[X = t-1]$; the honest table says grinding needs a **2.2·10¹⁰ sat (223 BTC) dispute** in the most attacker-favourable shipped configuration — **≥ 220×** above any BAO market (§4.3). The proposed fix is *ordered* here in the only form that works, and its residual (the seed-block miner's one-block option) is named as irreducible by the multi-block beacon (§4.4). |
+| 5 | **Reviewer #3** — √stake splitting | "Splitting stake $w$ across $k$ identities yields $\sqrt{k}$ weight gain — prove it, and align the paper's anti-plutocracy claim" | **PROVED, AND THE PAPER CORRECTED.** The $\sqrt{k}$ gain is one line of algebra (§5.2); the ceiling is set by the 1 %-of-volume gate, and *at the ceiling the weight becomes **linear** in stake* — the quadratic concavity is an artefact of indivisible identity, so §4.2 of the paper's "anti-plutocracy" sentence is **false in the saturated regime** and is rewritten in this PR (§5.5). |
 
 ---
 
-## 1. Jury-capture probability (Claude #5)
+## 1. Jury-capture probability (Reviewer #5)
 
 ### 1.1 The draw model, stated
 
@@ -208,7 +206,7 @@ $\rho = 0.49$):
 > $\varepsilon = 10^{-6}$ for $\rho \le 0.45$ ($3.20\cdot10^{-7}$) but not at
 > $\rho = 0.49$ ($2.56\cdot10^{-5}$ — 25× above target).
 
-## 2. Cost-of-corruption inequality, per rail (Claude #4 + Gemini A)
+## 2. Cost-of-corruption inequality, per rail (Reviewer #4 + Reviewer A)
 
 ### 2.1 The definition, and the condition the reviewers asked about
 
@@ -298,7 +296,7 @@ $$V_{\max} = t\big(\alpha s_0 + \delta p_{\text{eject}} L_{\text{stream}}\big)
 | $t$ | 4 | 10 | 30 | 70 | 90 | 134 | 270 |
 | $V_{\max}$ (sats) | 143,000 | 357,500 | 1,072,500 | 2,502,500 | 3,217,500 | 4,790,500 | 9,652,500 |
 
-The floor regime is where **Gemini A's market-cap invariant is literally the
+The floor regime is where **Reviewer A's market-cap invariant is literally the
 right object**: a fixed stake cannot scale with value, so the only lever is the
 seat count, and the region of resistance is a straight line in $t$.
 
@@ -339,9 +337,9 @@ rail's default outcome). The honest reading:
 > $\kappa_0 m$ and nothing else** — it is a reputational rail, and the economics
 > must say so instead of quoting an escrow bound it cannot enforce.
 
-### 2.5 Gemini A's invariant, in implementable form
+### 2.5 Reviewer A's invariant, in implementable form
 
-Gemini A's proposal — $V_{\max} \le \gamma \sum_i S_i$ with $\gamma < 1$ — is
+Reviewer A's proposal — $V_{\max} \le \gamma \sum_i S_i$ with $\gamma < 1$ — is
 adopted, with $\gamma$ pinned to the rail's actual seizure arithmetic:
 
 $$\boxed{\;V_{\max} \;\le\; \gamma \sum_i S_i, \qquad \gamma = \alpha\, p_{\text{flip}} \;}
@@ -410,7 +408,7 @@ N = 405: & 4.05 \;\;(\text{holds, } 4\times\text{ margin}).
 > meaning **a top-up bond of $0.55V$ escrowed by the proposer** for every
 > high-value dispute.
 
-## 3. The P+ε attack — bribery asymmetry, formalized (Claude #4 + Gemini A)
+## 3. The P+ε attack — bribery asymmetry, formalized (Reviewer #4 + Reviewer A)
 
 ### 3.1 The claim under test
 
@@ -546,7 +544,7 @@ This is the reviewers' claim, and it is not a criticism of the implementation �
 criticism of *quoting escrow economics for a rail that cannot escrow*. §2.4
 already draws the consequence; this corollary is why it matters.
 
-## 4. Seed grinding — the real honest bound (Claude #2)
+## 4. Seed grinding — the real honest bound (Reviewer #2)
 
 ### 4.1 The attack, precisely
 
@@ -667,7 +665,7 @@ alone does not achieve it:
    with different pool snapshots still disagree. That is an orthogonal gap and
    is *not* fixed by freeze-then-seed; it needs the S-1 protocol event.
 
-## 5. The √stake splitting result (Claude #3)
+## 5. The √stake splitting result (Reviewer #3)
 
 ### 5.1 The rule under scrutiny
 
@@ -778,13 +776,13 @@ supports.
 
 | # | Reviewer | Result | Figure |
 |---|---|---|---|
-| 1 | Claude #5 | Capture probability, binomial, exact | 0.8504 % (N=15, ⅓) and 5.001·10⁻⁶ (N=45, ⅓) — **both reviewer figures confirmed**; new findings at the 3-of-5 round-0 quorum (0.2099 / 0.4813) and the `confirmQuorum` code default of 1 (0.8683 / 0.9655) |
-| 2 | Claude #4 + Gemini A | $V_{\max}$ per rail; (C-i) holds only on staked rails | Staked: 369k (N=15) → 1.425M (N=45) → 29.9M (N=135) → **unbounded at $t \ge 100$**. Lightning: $\alpha = 0$, $V_{\max}$ = stream only, **no capital bound** |
-| 2 | Gemini A | Market-cap invariant $V_{\max} \le \gamma\sum_i S_i$ | $\gamma = \alpha p_{\text{flip}} = 0.5$; **fails at N=45 (0.45V)**, holds at N=135 (1.35V); guardian check = $2M$ sats bonded per $1M$-sat dispute |
-| 3 | Claude #4 + Gemini A | P+ε cost | $\max(0,1-2\pi)X$ per juror — **free at $\pi \ge \tfrac12$** (reviewer's "ε" is the $\pi \to 1$ limit), full price at $\pi = 0$; resistance requires an act-contingent forfeit, $tD \ge V - \kappa_0m$ (Theorem 5.2) |
+| 1 | Reviewer #5 | Capture probability, binomial, exact | 0.8504 % (N=15, ⅓) and 5.001·10⁻⁶ (N=45, ⅓) — **both reviewer figures confirmed**; new findings at the 3-of-5 round-0 quorum (0.2099 / 0.4813) and the `confirmQuorum` code default of 1 (0.8683 / 0.9655) |
+| 2 | Reviewer #4 + Reviewer A | $V_{\max}$ per rail; (C-i) holds only on staked rails | Staked: 369k (N=15) → 1.425M (N=45) → 29.9M (N=135) → **unbounded at $t \ge 100$**. Lightning: $\alpha = 0$, $V_{\max}$ = stream only, **no capital bound** |
+| 2 | Reviewer A | Market-cap invariant $V_{\max} \le \gamma\sum_i S_i$ | $\gamma = \alpha p_{\text{flip}} = 0.5$; **fails at N=45 (0.45V)**, holds at N=135 (1.35V); guardian check = $2M$ sats bonded per $1M$-sat dispute |
+| 3 | Reviewer #4 + Reviewer A | P+ε cost | $\max(0,1-2\pi)X$ per juror — **free at $\pi \ge \tfrac12$** (reviewer's "ε" is the $\pi \to 1$ limit), full price at $\pi = 0$; resistance requires an act-contingent forfeit, $tD \ge V - \kappa_0m$ (Theorem 5.2) |
 | 3 | (both) | Pure-pay rails | **Confirmed and proved** (Corollary 5.3): $X = P/\lvert C\rvert$ bounded by the closed fee budget, so P+ε wins at $\varepsilon = 0$ |
-| 4 | Claude #2 | Seed-grinding bound | $V > R_{\text{blk}}/\Pr[X = t-1]$: cheapest case **2.23·10¹⁰ sats (223 BTC)** at N=45, $\rho=0.49$ — **≥ 220×** above any BAO market; fix = **derived** seed height from the freeze height |
-| 5 | Claude #3 | √stake splitting | $\sqrt{k}$ proven (5.11); ceiling $k_{\max} = w/(0.01V_m)$ (5.12); **saturates to linear in stake** (Lemma 5.6) — paper §4.2 corrected |
+| 4 | Reviewer #2 | Seed-grinding bound | $V > R_{\text{blk}}/\Pr[X = t-1]$: cheapest case **2.23·10¹⁰ sats (223 BTC)** at N=45, $\rho=0.49$ — **≥ 220×** above any BAO market; fix = **derived** seed height from the freeze height |
+| 5 | Reviewer #3 | √stake splitting | $\sqrt{k}$ proven (5.11); ceiling $k_{\max} = w/(0.01V_m)$ (5.12); **saturates to linear in stake** (Lemma 5.6) — paper §4.2 corrected |
 
 ## 7. What is NOT proved here (this round's ledger)
 

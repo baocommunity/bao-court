@@ -1,7 +1,7 @@
 # Review Round 7 — attacking v0.13.2 and the R41 host fixes
 
 **Date:** 2026-11-11 · **Base:** `bao-court` `origin/main` @ `8bac1bc`
-(v0.13.2, #110) · **Host under test:** `bao.markets` @ `c018b0883` (R41 / #2434,
+(v0.13.2, #110) · **Host under test:** the host at the reviewed revision (R41,
 merged 2026-11-11) · **Branch:** `docs/review-round-7`.
 
 **Scope, as briefed.** Four targets: (1) the **sign-rule predicate** that
@@ -38,7 +38,7 @@ as a bare "registered".
 | the **over-strictness walk** (2 policies × 2 authorities × depths 1–5 × never-challenged, §3.6) | **40/40 flows finalize**, identical verdicts and hashes |
 | `npm test` (full suite) | **1,758 passed / 1 skipped (79 files + 1 skipped)** — §7 |
 | `npm run typecheck` · `npm run typecheck:tests` | clean / clean |
-| host probes (`bao.markets` @ `c018b0883`) | §1.5, §2.1–2.5, §4 — read from the tree, arithmetic re-run against this package |
+| host probes (the host at the reviewed revision) | §1.5, §2.1–2.5, §4 — read from the tree, arithmetic re-run against this package |
 
 **Verdict summary.** **1 EXPLOITABLE** (fixed here): `finalize` minted a
 canonical verdict from a vote ledger it never re-derived, and the reachable
@@ -160,7 +160,7 @@ re-derive `ok` from `derivedCap`. Pinned.
 
 ### 1.5 H-1 — the host assesses with ρ/β that need not be the ones it enforces (PARTIAL → host)
 
-**The attack the brief asked for: "can the host pass DIFFERENT ρ/β than the cap
+**The attack the review asked for: "can the host pass DIFFERENT ρ/β than the cap
 used?"** R41 does not merely pass different numbers — it passes **constants**:
 `COURT_LADDER_BOUND_RHO = COURT_LADDER_BOUND_BETA = 0.03`
 (`CourtLadderBoundGate.ts`), injectable only from a test. The rule, however, is
@@ -168,7 +168,7 @@ a function of the **realised** `β = bond / V` **at the time the ladder is used*
 and the host's bond is a sat amount fixed at creation:
 
 ```
-packages/markets/services/bao-markets/DisputeEscrowService.ts:109
+the host implementation
   const baseBond = Math.max(Math.floor(marketVolume * 0.05), 10_000);
 ```
 
@@ -210,9 +210,9 @@ Every writer of `court_max_ladder_rounds`, enumerated from the tree at
 
 | # | writer | gated? |
 |---|---|---|
-| 1 | `createMarket` INSERT (`db/pg-queries.ts:595`) via `POST /markets/create` (`routes/markets.ts:2268`, gate at the earlier `assessLadderDepthBound` call) | **yes** — 422 `LADDER_DEPTH_EXCEEDS_BOUND` |
-| 2 | the same INSERT via the admin upsert (`routes/markets.ts:646`, gate at 621) | **yes** — same call, both writers, one rule |
-| 3 | the boot backfill UPDATE (`CourtLadderFreeze.ts:318`) | **yes** — `clampLadderDepthToBound` before the `UPDATE` |
+| 1 | `createMarket` INSERT (`db/pg-queries.ts:595`) via `POST /markets/create` (`the host route`, gate at the earlier `assessLadderDepthBound` call) | **yes** — 422 `LADDER_DEPTH_EXCEEDS_BOUND` |
+| 2 | the same INSERT via the admin upsert (`the host route`, gate at 621) | **yes** — same call, both writers, one rule |
+| 3 | the boot backfill UPDATE (`the host ladder-freeze module:318`) | **yes** — `clampLadderDepthToBound` before the `UPDATE` |
 | 4 | catalogue outbox (`catalogue/catalogueOutbox.ts:96`) | writes **no** court columns → NULL → read-clamped |
 | 5 | mirror consumer (`catalogue/mirrorConsumer.ts:320`) | writes **no** court columns → NULL → read-clamped |
 | 6 | `scripts/load-test-matching-engine.mjs:159` (dev) | no court columns → NULL |
@@ -230,11 +230,11 @@ checked; one is clamped, two are not:
 
 | consumer | how it reads | clamped? |
 |---|---|---|
-| escalation route (`routes/courtEscalation.ts:204`) → `readFrozenCourtLadderForCase` | through the freeze module | **yes** |
-| **capacity gate** (`services/court/CourtCohortCapacity.ts:201-203`) → `resolveCourtLadderFreeze` on the raw row | direct SQL, no clamp | **NO** |
-| **liquidity-add gate** (`services/court/courtExposureGate.ts:157-158`) | direct SQL, no clamp | **NO** |
-| summons board (`routes/courtSummons.ts`, `SummonsAckService`) | reads no ladder column at all (grepped) | n/a — not a consumer |
-| `resolveMaxLadderRounds(env)` (`CourtEscalationService.ts:80`) | env only | **dead code** — no caller; the freeze module's own header still says escalation uses it (drift) |
+| escalation route (`the host route`) → `readFrozenCourtLadderForCase` | through the freeze module | **yes** |
+| **capacity gate** (host cohort-capacity module) → `resolveCourtLadderFreeze` on the raw row | direct SQL, no clamp | **NO** |
+| **liquidity-add gate** (host exposure gate) | direct SQL, no clamp | **NO** |
+| summons board (the host route, `SummonsAckService`) | reads no ladder column at all (grepped) | n/a — not a consumer |
+| `resolveMaxLadderRounds(env)` (`host escalation service`) | env only | **dead code** — no caller; the freeze module's own header still says escalation uses it (drift) |
 
 **H-3 (PARTIAL → host, owner: the capacity/exposure gates, trigger: next deploy
 that changes `BAO_COURT_MAX_LADDER_ROUNDS` or the assumed accuracy — i.e. any
@@ -304,7 +304,7 @@ is served tightened rather than rejected, which cannot brick an existing case.
 Pinned as the intended difference.
 
 **Note on scope.** T2 has no package-side `describe()` block because the clamp
-lives entirely in the host (`CourtLadderFreeze.ts` / migration 233); nothing in
+lives entirely in the host (`the host ladder-freeze module` / host schema changes); nothing in
 this package reads or writes the depth. The package-side half of the same
 question — what the bound *is*, and how it moves with ρ/β — is pinned in T1's
 describe (§1.1–1.2), which is the arithmetic the host's clamp consumes.
@@ -441,13 +441,13 @@ until then the host's event authentication is the only anchor.
 `parseStrictUnlessDisabled` makes absent/empty/junk parse to `true`; only an
 explicit `BAO_COURT_REQUIRE_ROUND_BOND=0` opts into the legacy policy, and
 `courtDeploymentPolicyWarnings` says so at boot on non-demo networks. **No case
-consumes the flag**: `git grep requireRoundBond` over `packages/api` at
-`c018b0883` finds only `courtFeatureFlags.ts`, a comment in `server.ts`, and the
+consumes the flag**: `git grep requireRoundBond` over the host implementation at
+`c018b0883` finds only `host feature flags`, a comment in `server.ts`, and the
 vendored package. The host runbook says the same thing in its own words —
-"**Not yet wired to a case** … `packages/api` still does not create court
+"**Not yet wired to a case** … the host implementation still does not create court
 confirmation-machine cases".
 
-So the brief's worry — *a legacy deployment upgrading gets strict mode suddenly
+So the worry — *a legacy deployment upgrading gets strict mode suddenly
 and its flows break* — **does not happen today**: the flag is parsed, warned
 about, and nothing else. On this package's side, a pre-0.13 snapshot with the
 field ABSENT stays legacy (pinned: it escalates without a round bond and
@@ -459,7 +459,7 @@ The compat matrix documented what legend/strict mean, but not the **order of
 operations** for a deployment moving to strict. Two facts make that order
 mandatory rather than cosmetic:
 
-1. `ESCALATE_BODY_SCHEMA` (`routes/courtEscalation.ts`) is
+1. `ESCALATE_BODY_SCHEMA` (`the host route`) is
    `additionalProperties: false` and has **no** `round_bond_proof_hash` field, and
    `EscalationRequest`/`hashEscalationRequest` do not carry one either. A client
    literally cannot submit the witness a strict case demands.
@@ -475,7 +475,7 @@ must agree on one-witness-one-standing), pinned by a doc test.
 
 **H-6 (PARTIAL → host, owner: the runbook + the escalation relay, trigger: the
 enforce-mode case wiring — `COURT_TECH_DEBT.md` #3 — whichever lands first).**
-`docs/operations/COURT_ROUND_BOND_POLICY.md` §2 says the flag is *"parsed,
+the operations notes §2 says the flag is *"parsed,
 warned about at boot, and passed where cases are built"* — the last clause is
 false (nothing passes it). Correct the sentence, and add the relay/schema step to
 the same section so the two land together; `hashEscalationRequest` must also bind
@@ -525,18 +525,18 @@ could not have produced — which was never a legitimate state — and that
 | r41-T1-doc | the monotonicity sentence said "non-increasing in `a_f`" (backwards) | this package (docs) | **FIXED here** (F3), text + behaviour pinned |
 | H-1 | the gate assesses with constant ρ = β = 0.03 while the rule needs the realised `bond/V`; a market that grows 5× drifts 3 rungs (safe cap 1, gate blesses 4); only `a_f` has an operator override | host | **host fix**, owner: creation gate + escalation pre-flight; trigger: arming per-round bonds / first derived ρ/β |
 | H-2 | `a_f = 1` (and `ρ+β` overflow) yields an infinite bound; legal in the package, refused by the host's env resolver but not by its explicit-parameter path | package contract + host | **documented + pinned** (both layers); host must keep `assumedAccuracy` off any env-sourced path |
-| H-3 | the capacity gate and the liquidity-add gate read the frozen depth WITHOUT the R41 clamp, so they price a rung the ladder will refuse to seat (r30-2's shape; e.g. 1 M sats on a 45-seat rung) | host | **host fix**, owner: `CourtCohortCapacity` + `courtExposureGate`; trigger: any deploy where the clamp bites. One call: `clampLadderDepthToBound` before `assessCourtEconomicRatio` |
+| H-3 | the capacity gate and the liquidity-add gate read the frozen depth WITHOUT the R41 clamp, so they price a rung the ladder will refuse to seat (r30-2's shape; e.g. 1 M sats on a 45-seat rung) | host | **host fix**, owner: `host cohort-capacity module` + `host exposure gate`; trigger: any deploy where the clamp bites. One call: `clampLadderDepthToBound` before `assessCourtEconomicRatio` |
 | H-4 | `bao_court_ladder_depth_clamped_total` increments per READ with no market label; a single clamped market yields N counts under juror-controlled retries; the missing counter is used as a gauge | host | **host fix** (metrics hygiene), owner: metrics registry + freeze module |
 | H-5 | the backfill WRITES the clamped depth, so a transient low assumed-accuracy boot permanently freezes legacy rows (no re-widening); `derivedCap = 0` is floored to depth 1 (a profitable rung) instead of refusing the ladder | host | **host fix**, owner: the freeze/backfill path; trigger: next deploy touching bonds or the assumed accuracy |
 | H-6 | the runbook says the flag is "passed where cases are built" (it is not), and the escalate body schema cannot carry `roundBondProofHash` — the transport must land BEFORE the policy is enforced, or every escalation 409s | host | **host fix** (doc + relay + request hash), owner: runbook + escalation relay; trigger: the enforce-mode case wiring (`COURT_TECH_DEBT.md` #3) |
-| H-7 | `resolveMaxLadderRounds(env)` has no caller while the freeze module's header still says escalation reads it | host | **host fix** (delete or re-wire + doc), owner: `CourtEscalationService`; trigger: next touch of that service |
+| H-7 | `resolveMaxLadderRounds(env)` has no caller while the freeze module's header still says escalation reads it | host | **host fix** (delete or re-wire + doc), owner: `host escalation service`; trigger: next touch of that service |
 | r40-3 | the hash is unique but not owned (a derivable witness is preemptable) | this package + host | unchanged: host verifier binds the witness to the event author; v0.14 `accept_challenge` pubkey |
 | r33-5 | a **legacy** case's log can still be emptied | this package | unchanged: documented + pinned, scoped to `requireRoundBond: false`; the strict policy is the answer and can only be chosen at creation (§4.2 point 4) |
 | r33-7 | no measured `a_f` | host | unchanged: **DEFERRED-v0.14**; R41 gates the assumed accuracy |
 | H-2 (§1.5 of round 6) | ρ is never derived, only declared | host | folded into **H-1** here (it is the same defect, measured) |
 
 Handover: the `r41-*` codes are this package's review-round namespace; the host
-disposition register is `bao.markets` `docs/operations/REGISTERED_FINDINGS_SWEEP.md`,
+disposition register is the operations notes,
 whose rows r33-7/r38-4 should absorb H-1, H-3, H-4, H-5, H-6 and H-7. The
 `r29-*`/`r30-*` codes in the paper's appendix A.3 are unchanged;
 `REVIEW_ROUND_4.md`, `REVIEW_ROUND_5.md`, `REVIEW_ROUND_6.md` and this document

@@ -285,7 +285,7 @@ describe('T1 / the r33-1 refusal assumes a challenge bond has ONE owner', () => 
   });
 
   it('the consumed set for a round bond IS the union of the log and every challenge bond', () => {
-    // The question the brief asks: is the consumption set the union? Yes for the
+    // The question the review asks: is the consumption set the union? Yes for the
     // round bond (log hashes ∪ all challenge hashes). Probe the four cells.
     const s = resolvedRoundOne({ requireRoundBond: true, thirdChallengerHash: MEMBERSHIP_3 });
     // (a) a challenge bond → refused as a round bond
@@ -411,7 +411,7 @@ describe('T2 / the escalation ledger is complete, ordered, and bound to the chal
   });
 
   it('the no-challenge path never escalates, and finalize still runs the barrier', () => {
-    // The brief's bypass question. Two probes: (a) a never-challenged case has
+    // The bypass question. Two probes: (a) a never-challenged case has
     // ladderRound 0, so ANY record is refused at finalize; (b) `escalate` needs
     // `round_resolved`, which a no-challenge case never reaches.
     let s = createCourtConfirmationMachine({
@@ -551,7 +551,7 @@ describe('T3 / the derived bound fails closed and 0 is never a legal cap', () =>
   });
 
   it('derivedCap = 0 refuses EVERY legal cap — no cap can be blessed', () => {
-    // The propagation question in the brief: a host that reads `ok` is safe at
+    // The propagation question in the review: a host that reads `ok` is safe at
     // every depth; a host that reads only `derivedCap` must read 0 as "no ladder".
     for (const a_f of [0.3, 0.4, 0.45, 0.5]) {
       const derivedCap = deriveMaxLadderRounds({ a_f, ...SPEC });

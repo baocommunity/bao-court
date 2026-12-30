@@ -40,7 +40,7 @@ done
 CORES="$(nproc)"
 HOGS="${HOGS:-$((CORES + 4))}"
 ITER_TIMEOUT="${ITER_TIMEOUT:-5400}"   # per-iteration process bound (s)
-LOG_DIR="${LOG_DIR:-/tmp/opencode/court-determinism}"
+LOG_DIR="${LOG_DIR:-/tmp/bao-court/court-determinism}"
 mkdir -p "$LOG_DIR"
 
 # NOTE: this harness deliberately sets NO timeout knobs. The suite's ceilings

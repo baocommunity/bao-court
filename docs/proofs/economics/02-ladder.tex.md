@@ -4,7 +4,7 @@
 L108–117: 4×/13×/40×/121×/364×), host-driven escalation with
 `maxLadderRounds` default 2 bounded 1..5 (`courtConfirmationMachine.ts:242–247`,
 `confirmationMachineTypes.ts:160`, bao-court), cumulative-bond skip rule
-(spec L120–121), bond-forfeit inflow (`JurorPoolLedger.ts:53–54`),
+(spec L120–121), bond-forfeit inflow (`host pool ledger`),
 deeper-round value gate (bond ≥ 25% of disputed value for $r \ge 3$, spec
 L118–119).
 **Status:** proof complete under A1–A8; $r^*$ given in closed form and
@@ -36,7 +36,7 @@ evaluated at the shipped parameters.
 
 > **Corollary 2.1 (Griefing subsidizes the cohort).** Every escalated-and-lost
 > round forfeits the challenger's (or proposer's) bond into the juror pool as
-> a `bond_forfeit` inflow (`JurorPoolLedger.ts:53–54`, closed budget A6):
+> a `bond_forfeit` inflow (`host pool ledger`, closed budget A6):
 > the loser's cost is, sat for sat, the cohort's income — a pure transfer
 > from the griefing side to coherent jurors and the retainer, with zero
 > venue float (spec L212). Griefing is individually strictly negative-EV
@@ -151,7 +151,7 @@ inequality with $a_f = a$ and the griefer's own prior $O_0 \approx 0$ making
 every escalation past round 0 irrational by (3.1)).
 
 The transfer side: on each lost round the bond forfeits into the pool —
-`bond_forfeit` is an inflow (`JurorPoolLedger.ts:53–54`,
+`bond_forfeit` is an inflow (`host pool ledger`,
 `ENTRY_SIGN.bond_forfeit = +1`); by the closed budget (A6, L-0 of the model)
 its only exits are juror case fees, retainer, and dust sweeps, all paid to
 jurors, and the epoch parity check (`verifyEpochParity()`) pins conservation.

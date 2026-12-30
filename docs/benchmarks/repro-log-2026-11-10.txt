@@ -18,7 +18,7 @@ added 73 packages in 887ms
 
 === [c] npm test (full suite) → json + junit ===
 
- RUN  v4.1.12 /home/bob/Documents/bao-court--docs-reproducibility
+ RUN  v4.1.12 /workspace/bao-court
 
  ✓ __tests__/taprootSpend.test.ts (40 tests) 115ms
  ✓ __tests__/courtConfirmationMachine.test.ts (41 tests) 85ms
@@ -217,8 +217,8 @@ stdout | __tests__/modelChecking.test.ts > exhaustive model checking — courtSi
    Start at  08:59:12
    Duration  154.27s (transform 7.52s, setup 0ms, import 26.19s, tests 270.12s, environment 9ms)
 
-JSON report written to /home/bob/Documents/bao-court--docs-reproducibility/.repro-artifacts/test-results.json
-JUNIT report written to /home/bob/Documents/bao-court--docs-reproducibility/.repro-artifacts/junit.xml
+JSON report written to /workspace/bao-court/.repro-artifacts/test-results.json
+JUNIT report written to /workspace/bao-court/.repro-artifacts/junit.xml
 --- [c] exit=0 (155.712s) ---
 
 === [d] typechecks ×3 (impl / scripts / tests) ===
@@ -323,7 +323,7 @@ simulation verdict: ALL GREEN
   typedThrows=3057923  rawThrows=0  illegalEventChecks=2803743
   non-aborted-terminal-reachable (incl. terminals)=10490/116906  determinismPaths=200  wallMs=56784
 
-[model-check] WROTE /home/bob/Documents/bao-court--docs-reproducibility/__fixtures__/model-check-summary.json
+[model-check] WROTE /workspace/bao-court/__fixtures__/model-check-summary.json
 [model-check] totals: {"instances":12,"states":1876862,"abstractStates":956449,"progressEdges":4233015,"selfLoops":2622176,"applications":73770605,"typedThrows":66915414,"rawThrows":0,"illegalEventChecks":45714690,"determinismPathsReplayed":2400}
 [model-check] wall time: 573.6s
 --- [f1] exit=0 (574.253s) ---

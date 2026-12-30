@@ -7,7 +7,7 @@
 attested-spend builder (`buildCourtJudgeLeaf`) ships in this package; the
 CHECKSIGFROMSTACK variant is specified (§2.2) and **prototyped** — the
 `BaoCourtEscrow.simf` covenant, compiled and tested but **not deployed**
-(§2.2.1; host doc `docs/SETTLEMENT-BINDING-ONCHAIN.md`); the deployed
+(§2.2.1; see the host on-chain settlement-binding notes); the deployed
 host-mediated lane is documented as the honest status quo (§2.3).
 
 **Audience:** settlement-rail implementers (hosts), reviewers, auditors.
@@ -221,11 +221,10 @@ Until all four are green, (ii-b) is a design, not a rail.
 ### 2.2.1 (ii-b) built — the court-verdict release covenant (prototype, not deployed)
 
 **Artifact:** `BaoCourtEscrow.simf` + its builder and 9-case matrix live in the
-**host** repo, `bao.markets` (PR **#2710**, `df445db`), because they are rail
-execution and the IP boundary puts that outside this package (AGENTS.md §4).
-Full construction, branch table and residual list:
-`docs/SETTLEMENT-BINDING-ONCHAIN.md` there (paper App. A, **S-30**). This
-section records what it does to *this* note.
+host repository, because they are rail execution and the public-package
+boundary puts that outside this package (`AGENTS.md`). Full construction,
+branch table and residual list live with the host (paper App. A, **S-30**).
+This section records what it does to *this* note.
 
 **The assumption this note got wrong.** §2.2 above, and the paper's PO-15
 framing, implied CHECKSIGFROMSTACK was the blocker — that no shipped script

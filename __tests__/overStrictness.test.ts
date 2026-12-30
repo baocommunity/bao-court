@@ -81,7 +81,7 @@ import { confirmationAt, confirmationMachine, escalateEvent } from './helpers/ma
 // ─────────────────────────────────────────────────────────────────────────────
 
 /**
- * `bao.markets` `packages/api/src/services/court/CourtCaseMachineState.ts`
+ * the host implementation
  * › `buildCaseMachineLaneState`, reproduced here so this package owns a
  * regression for the shape a real host persists (v0.15.3).
  *

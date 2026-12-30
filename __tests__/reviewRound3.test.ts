@@ -17,7 +17,7 @@
  *   - can a witness be added after `final`?
  *
  * Target 2 (the derived economic cap) is host-side — the probes for it live in
- * `docs/REVIEW_ROUND_3.md` §2 with file:line evidence against `bao.markets`.
+ * `docs/REVIEW_ROUND_3.md` §2 with file:line evidence against the host.
  * Target 3 (the deterministic budget) is pinned here because the helper is in
  * this repository.
  */

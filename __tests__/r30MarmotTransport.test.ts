@@ -5,9 +5,9 @@
  *
  * SCOPE, stated up front because it is easy to overclaim:
  *
- * `@internet-privacy/marmot-ts` is a dependency of the CONSUMER (bao.markets
- * `packages/api/src/services/court/MarmotTransport.ts`), not of this
- * protocol package. So these tests do NOT exercise marmot-ts's MLS state
+ * `@internet-privacy/marmot-ts` is a dependency of the consumer (the host
+ * implementation), not of this protocol package. So these tests do NOT
+ * exercise marmot-ts's MLS state
  * machine. They exercise the two things that decide whether an MLS transport
  * is safe for a Court ceremony:
  *

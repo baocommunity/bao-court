@@ -20,7 +20,7 @@ Artifacts: `docs/benchmarks/distributed-ceremony/`
 
 ```
         ┌──────────────────────────────────────────────────────────────┐
-        │  coordinator  baospace (Bob)   Node v22.22.1, 16 cores       │
+        │  coordinator  coordinator-host (Bob)   Node v22.22.1, 16 cores       │
         │  • builds juror.mjs with esbuild (single file, no node_modules)
         │  • prepares the PUBLIC roster, scp's bundles + roster + token
         │  • launches one juror per box over ssh (fire-and-forget)
@@ -29,20 +29,20 @@ Artifacts: `docs/benchmarks/distributed-ceremony/`
         └───────────────┬──────────────────────────┬───────────────────┘
                         │ ssh                      │ ssh
         ┌───────────────▼───────────┐   ┌──────────▼──────────────────┐
-        │ juror 1  vps16gb          │   │ juror 2  bao8gb             │
-        │ ubuntu-16gb-nbg1-1        │   │ bao8gb                      │
+        │ juror 1  host-a          │   │ juror 2  host-b             │
+        │ host-a        │   │ host-b                      │
         │ Node v22.22.0, 8 cores    │   │ Node v20.20.0, 8 cores      │
         │ ALSO HOSTS THE RELAY      │   │ (killed in scenario B)      │
         └───────────────┬───────────┘   └──────────┬──────────────────┘
                         │  HTTP/1.1 JSON, bearer token, public IP
         ┌───────────────▼───────────────────────────▼─────────────────┐
-        │  relay  46.225.208.172:18471  (plain node:http, high port,  │
+        │  relay  relay.example.invalid:18471  (plain node:http, high port,  │
         │  bound 0.0.0.0 for the duration of the run only)            │
         └───────────────▲─────────────────────────────────────────────┘
                         │  HTTP/1.1 JSON
         ┌───────────────┴───────────┐
-        │ juror 3  bao-testnet      │
-        │ ubuntu-26, 8 cores        │
+        │ juror 3  host-c      │
+        │ host-c, 8 cores        │
         │ Node v22.22.0 — STATIC    │
         │ tarball in /opt (no apt)  │
         └───────────────────────────┘
@@ -50,17 +50,17 @@ Artifacts: `docs/benchmarks/distributed-ceremony/`
 
 | idx | box | hostname | Node | cores | role |
 |---|---|---|---|---|---|
-| 1 | `vps16gb` | `ubuntu-16gb-nbg1-1` | v22.22.0 | 8 | juror + relay host |
-| 2 | `bao8gb` | `bao8gb` | v20.20.0 | 8 | juror (victim in the kill run) |
-| 3 | `bao-testnet` | `ubuntu-26` | v22.22.0 (static, `/opt/bao-court-node`) | 8 | juror |
-| — | `baospace` | `Bob` | v22.22.1 | 16 | coordinator only (never a juror) |
+| 1 | `host-a` | `host-a` | v22.22.0 | 8 | juror + relay host |
+| 2 | `host-b` | `host-b` | v20.20.0 | 8 | juror (victim in the kill run) |
+| 3 | `host-c` | `host-c` | v22.22.0 (static, `/opt/bao-court-node`) | 8 | juror |
+| — | `coordinator-host` | `Bob` | v22.22.1 | 16 | coordinator only (never a juror) |
 
 Three distinct kernels, three distinct clocks, three distinct network paths.
 The relay is a **separate process** from the coordinator (a different box than
 two of the three jurors), and its log — not the jurors' claims — is what the
 coordinator verifies against.
 
-`baospace` is deliberately not a juror: a "distributed" run that includes the
+`coordinator-host` is deliberately not a juror: a "distributed" run that includes the
 coordinator's own machine as a participant proves less. It coordinates only.
 
 ---
@@ -133,14 +133,14 @@ line of the ceremony. This round claims no bond on any network.
 
 ## 3. Exact commands
 
-### 3.1 Node on `bao-testnet` (least invasive: static tarball, no apt, no root package changes)
+### 3.1 Node on `host-c` (least invasive: static tarball, no apt, no root package changes)
 
 The box had no Node at all. Ubuntu 26's `nodejs` package is 22.22.1 but
 installing a distro package mutates a live host; a static tarball under `/opt`
 is reversible with `rm -rf`.
 
 ```bash
-ssh bao-testnet '
+ssh host-c '
   curl -fsSL -o /tmp/node-v22.22.0-linux-x64.tar.xz \
     https://nodejs.org/dist/v22.22.0/node-v22.22.0-linux-x64.tar.xz
   sudo mkdir -p /opt/bao-court-node
@@ -149,20 +149,20 @@ ssh bao-testnet '
   rm -f /tmp/node-v22.22.0-linux-x64.tar.xz
 '
 # 205 MB in /opt/bao-court-node, no system package touched, no PATH change.
-# The driver hard-codes this path for bao-testnet: `nodeFor('bao-testnet')`.
+# The driver hard-codes this path for host-c: `nodeFor('host-c')`.
 ```
 
 ### 3.2 Inbound port for the relay (temporary, source-restricted, removed after)
 
-`vps16gb` runs ufw with only 22/tcp open. The relay port was opened **only for
+`host-a` runs ufw with only 22/tcp open. The relay port was opened **only for
 the three participating source addresses**, for the duration of the runs:
 
 ```bash
-for ip in 185.238.221.69 142.132.167.103 162.35.242.99; do   # baospace, bao8gb, bao-testnet
+for ip in participant-a.example.invalid participant-b.example.invalid participant-c.example.invalid; do   # coordinator-host, host-b, host-c
   sudo ufw allow from $ip to any port 18471 proto tcp comment "bao-court-distributed-ceremony TEMP"
 done
 # …runs…
-for ip in 185.238.221.69 142.132.167.103 162.35.242.99; do
+for ip in participant-a.example.invalid participant-b.example.invalid participant-c.example.invalid; do
   sudo ufw delete allow from $ip to any port 18471 proto tcp
 done
 ```
@@ -179,7 +179,7 @@ npx tsx scripts/court/distributed-ceremony.mjs --scenario=happy
 npx tsx scripts/court/distributed-ceremony.mjs --scenario=kill --threshold=3
 
 # a single box, to debug plumbing (degenerate: not evidence of distribution)
-npx tsx scripts/court/distributed-ceremony.mjs --boxes=vps16gb --jurors=1
+npx tsx scripts/court/distributed-ceremony.mjs --boxes=host-a --jurors=1
 ```
 
 Configuration knobs: `--boxes=`, `--relay-box=`, `--port=`, `--jurors=`,
@@ -201,7 +201,7 @@ Configuration knobs: `--boxes=`, `--relay-box=`, `--port=`, `--jurors=`,
 4. **Phase 2 — launch:** one `sh run-juror.sh` per box, fire-and-forget, all
    within milliseconds of each other (parallel launch; a sequential launch cost
    a full ssh round trip per box and opened a false "missing participant").
-5. **Relay:** `scripts/court/relay-server.mjs` on `vps16gb`, high port, bearer
+5. **Relay:** `scripts/court/relay-server.mjs` on `host-a`, high port, bearer
    token from a 0600 file, hard `--max-records` cap, its own pid file, its own
    timing log.
 6. **Verification (coordinator):** fetch `GET /log`, re-parse the DKG
@@ -215,7 +215,7 @@ Configuration knobs: `--boxes=`, `--relay-box=`, `--port=`, `--jurors=`,
 ## 4. Run A — N = 3, threshold k = 2 (quorum survives one absence)
 
 ```
-[happy-n3-k2] N=3 k=2 relay=vps16gb (http://46.225.208.172:18471)
+[happy-n3-k2] N=3 k=2 relay=host-a (http://relay.example.invalid:18471)
   PASS  the coordinator reaches the relay over the public network
   PASS  the answering relay is the process this run started, with an empty log
   PASS  the relay refuses an unauthenticated observer (bearer token is enforced)
@@ -251,9 +251,9 @@ All three boxes independently reported the same key and the same signature.
 
 | idx | box | wall (measured on the box) | publish RTT p50 / p95 | poll RTT p50 | relay records |
 |---|---|---|---|---|---|
-| 1 | vps16gb (relay host) | 1322 ms | 1.69 / 14.75 ms | 0.90 ms | — |
-| 2 | bao8gb | 1346 ms | 1.87 / 37.69 ms | 1.19 ms | — |
-| 3 | bao-testnet | 1516 ms | 20.80 / 69.14 ms | 14.45 ms | — |
+| 1 | host-a (relay host) | 1322 ms | 1.69 / 14.75 ms | 0.90 ms | — |
+| 2 | host-b | 1346 ms | 1.87 / 37.69 ms | 1.19 ms | — |
+| 3 | host-c | 1516 ms | 20.80 / 69.14 ms | 14.45 ms | — |
 | — | total (coordinator) | **1936 ms** | — | — | 18 |
 
 ---
@@ -270,20 +270,20 @@ Same topology, same code, `--threshold=3`. Every assertion above passes again.
 log; message identical to Run A because the attestation message does not depend
 on the juror set — the *key* does).
 
-Walls: vps16gb 1535 ms, bao8gb 1441 ms, bao-testnet 1556 ms; total **3699 ms**,
+Walls: host-a 1535 ms, host-b 1441 ms, host-c 1556 ms; total **3699 ms**,
 18 relay records.
 
 ---
 
 ## 6. Run C — kill one juror mid-signing, over ssh
 
-Fault: **juror 2 (`bao8gb`) is SIGKILLed the moment its `frost-commit` reaches
+Fault: **juror 2 (`host-b`) is SIGKILLed the moment its `frost-commit` reaches
 the relay** — i.e. after it committed and before it revealed. The coordinator
 watches the relay's receive log and delivers the kill from a *different box*
-(`baospace`) over ssh:
+(`coordinator-host`) over ssh:
 
 ```
-killed juror 2 on bao8gb (pid 1483469) right after its frost-commit (seq 11)
+killed juror 2 on host-b (pid 1483469) right after its frost-commit (seq 11)
 ```
 
 The kill window is the honest commit→reveal interval, which on a healthy juror
@@ -350,9 +350,9 @@ decimal places. Network RTT therefore is:
 
 | link | publish RTT p50 | publish p95 | poll RTT p50 | one-way clock delta (p50) |
 |---|---|---|---|---|
-| vps16gb → vps16gb (same box) | 1.69 ms | 14.75 ms | 0.90 ms | 1 ms |
-| bao8gb → vps16gb | 1.87 ms | 37.69 ms | 1.19 ms | 1 ms |
-| bao-testnet → vps16gb | 20.80 ms | 69.14 ms | 14.45 ms | 10 ms |
+| host-a → host-a (same box) | 1.69 ms | 14.75 ms | 0.90 ms | 1 ms |
+| host-b → host-a | 1.87 ms | 37.69 ms | 1.19 ms | 1 ms |
+| host-c → host-a | 20.80 ms | 69.14 ms | 14.45 ms | 10 ms |
 | loopback harness (all three) | < 1 ms | — | < 1 ms | ~0 ms |
 
 (`serverDeltaMs` = client-now − relay-`serverTime` measured after the response
@@ -458,7 +458,7 @@ in the harness's own receive loop were wrong.
 
 ## 10. Cleanup (done)
 
-- relay processes killed on `vps16gb` (SIGTERM, then verified with `pgrep`);
+- relay processes killed on `host-a` (SIGTERM, then verified with `pgrep`);
 - every juror process gone on all three boxes (verified with `pgrep`);
 - `/tmp/bao-court-dist/` removed on all three boxes (bundles, launcher, roster,
   bearer token, identity files, timings, logs);
@@ -466,17 +466,17 @@ in the harness's own receive loop were wrong.
   removed at the end of the driver run;
 - the three temporary `ufw` rules for port 18471 deleted;
 - no service on any box was restarted or reconfigured;
-- `/opt/bao-court-node` on `bao-testnet` is **left in place** (it is an
+- `/opt/bao-court-node` on `host-c` is **left in place** (it is an
   installation, not a run artefact — the runbook in §3.1 is how to remove it:
   `sudo rm -rf /opt/bao-court-node`).
 
 Verification after the runs:
 
 ```bash
-for h in vps16gb bao8gb bao-testnet; do
+for h in host-a host-b host-c; do
   ssh $h 'pgrep -af "relay-server[.]mjs|bao-court-dist" | grep -v pgrep; ls -d /tmp/bao-court-dist 2>/dev/null'
 done      # → no output from any box
-ssh vps16gb 'sudo ufw status | grep 18471'   # → no rule
+ssh host-a 'sudo ufw status | grep 18471'   # → no rule
 ```
 
 ---
@@ -502,8 +502,8 @@ npx tsx scripts/court/distributed-ceremony.mjs --scenario=all
 # 3. close the port (§3.2)
 ```
 
-Assumes `ssh <alias>` works with `BatchMode=yes` for `vps16gb`, `bao8gb`,
-`bao-testnet` (and `baospace` is the machine you are on). If a box is
+Assumes `ssh <alias>` works with `BatchMode=yes` for `host-a`, `host-b`,
+`host-c` (and `coordinator-host` is the machine you are on). If a box is
 unavailable the driver refuses to run rather than silently shrinking the
 topology: run it with the boxes you have and say so in the report.
 
@@ -530,7 +530,7 @@ contention timeout, not an assertion: three `r33` cases and one `r30` case whose
 *harness-internal* phase deadline is 10 s while three `tsx` child processes were
 starved on a 16-core box at **load average 60–80** (other agents' builds), plus
 `propertiesBatch` (134 s) and one model-checking case (816 s) that blew the
-60 s test timeout. The same files fail on a pristine `origin/main` worktree
+60 s test timeout. The same files fail on a pristine `origin/main` checkout
 under the same load (2 of 2 ceremony files failed there; 1 of 2 on this branch,
 a different one — the subsets move with the load, which is what contention
 looks like), and all of them pass with realistic deadlines. `npm run

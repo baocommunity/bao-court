@@ -402,7 +402,7 @@ v0.14.0** (r8-1 ×2, r8-3, r8-4 ×3, r8-5 ×2, r8-2 ×5, r8-6).
 
 ```bash
 npx vitest run __tests__/reviewRound8.test.ts          # 34 passed
-# same file, worktree at 081fb8c (v0.14.0):            13 failed | 21 passed
+# same file, checkout at 081fb8c (v0.14.0):            13 failed | 21 passed
 npx vitest run __tests__/reviewRound7.test.ts           # (1b33b2f) 6 failed: 4 closures + 2 doc pins
 npm test                                                # 1804 passed | 1 skipped (82 files)
 npm run typecheck && npm run typecheck:tests && npm run typecheck:scripts   # clean

@@ -12,8 +12,7 @@
  * *consequence* of that flag was only ever quoted from a table in a document:
  * the probability that an adversary holding weight share ρ captures the panel,
  * and the factor by which a sub-supermajority quorum multiplies it. A host that
- * prices the flag — the economic cap of `bao.markets`
- * `packages/markets/services/bao-markets/courtEconomicRatio.ts`, or a
+ * prices the flag — the host's economic-ratio module, or a
  * pre-flight gate — would have to re-derive that arithmetic at its own call
  * site, which is exactly the "one value, one derivation" defect R28 fixed for
  * γ. This module is that arithmetic, once, exactly, from the same state the

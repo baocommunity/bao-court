@@ -1,8 +1,8 @@
 # BAO Court — Cross-Check: every claim, verified in one place
 
-**Version:** tracks `@bao/court` v0.17.2 · **Date:** 2026-11-11 · **Round:** 14
-(symposium deep cross-check; §1 re-verified per round — latest at v0.17.2 /
-`4124790`, previously `608e6dc`, rounds 30–34)
+**Version:** tracks `@bao/court` v0.22.0 · §1 records verification runs across
+releases; the evidence-pointer index is machine-checked by
+`scripts/cross-check.mjs`.
 
 This is the single artifact a reviewer uses to verify any claim about the
 system. Every meaningful claim from the three claim sources —
@@ -45,7 +45,7 @@ Conventions for evidence refs:
 
 **Where the review history lives.** The rounds that produced these claims and the
 rounds that attacked them are mapped in [`REVIEWS_INDEX.md`](REVIEWS_INDEX.md):
-every review/simulation round in order (improvement rounds 1–4, symposium 5–21,
+every review/simulation round in order (improvement rounds 1–4, review 5–21,
 the 2026-11-10 external reviews, review rounds 2–8, the instrument rounds 29–37),
 the findings by severity, the fix (PR and release) and the disposition of every
 residual — plus the nine-class failure taxonomy and the artifact behind each
@@ -56,7 +56,7 @@ finding code (`r29-*`, `r33-*`, `r38-*`, `r40-*`, `r41-*`, `r8-*`).
 
 ---
 
-## 1. Verification runs recorded for this round (2026-11-11, worktree at v0.14.1, `bc28ff3`)
+## 1. Verification runs recorded for this round (2026-11-11, checkout at v0.14.1, `bc28ff3`)
 
 | Check | Command | Result |
 |---|---|---|

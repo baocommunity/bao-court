@@ -276,7 +276,7 @@ subset of **every** campaign (~10–15 s), so the corpora are enforced
 continuously rather than quoted.
 
 Nine seeded campaigns run **1,187,000 units and 3,745,566 assertions with zero
-failures in 10.1 minutes** of corpus time on the reference host (608.8 s;
+failures in 10.1 minutes** of corpus time on the host (608.8 s;
 `declaredSizes` and `actualSizes` are identical for all nine — no corpus was
 silently reduced). The campaigns drive generated inputs against **independent
 oracles**, not against the implementation's own output:
@@ -307,7 +307,7 @@ mutation coverage.
 ### 3.1 The audit record, condensed
 
 **Artifacts:** `docs/FIXES-2026-08-15.md`, `docs/FIXES-2026-08-18.md`,
-`docs/FIXES-2026-08-21.md` (pre-symposium adversarial reviews),
+`docs/FIXES-2026-08-21.md` (pre-review adversarial reviews),
 PRs **#36** (round-1 validator audit), **#37** (round-1 machine fuzz),
 **#41** (round-2 cross-module), **#44/#45/#46** (round-3 property sweep),
 **#47/#48** (formal audit), **#49** (crypto-literature audit),
@@ -328,7 +328,7 @@ docs/CROSS_CHECK.md.
 | Adversarial Nostr | v0.9.4, PR #51 | 3 real bugs (uncertified outcome-tag read steering resolution; ingest dedup without NIP-01 id verification; enumerable verifyEvent cache carried by spread) |
 | **Review round 3 — the fixes attacked** | v0.12.1, PR #95 | **1 EXPLOITABLE** (r29-1: the escalation bond was bound to the *case*, so a juror with no bond could escalate on another's accepted hash and the audit log named the wrong challenger), 1 EXPLOITABLE-at-host (r29-7: cap on a client-declared number), 3 PARTIAL (2 fixed — r29-2 escalation-log barrier, r29-10 vacuous budget; 1 registered), rest BLOCKED with guards cited; 8 residuals registered |
 | **Round-30 transport + ceremony** | v0.12.1, PR #98 | 1 operational brick (**T-1**: a wrap delivered by 65+ relays made the *whole* durable inbox unrestorable — no key needed), seal-layer and MLS attacks each pinned to the layer that catches them, inbox/outbox load under a 10k-event flood, and 4 multi-process ceremony scenarios (kill mid-DKG, kill mid-signing, cross-round replay) |
-| **Round-31 economic re-verify + per-round bond** | v0.13.0, PR #99/#100 | 5 economic attacks: **r30-1 MAJOR** (the bond was a *membership* test, so escalation was a free option worth 363 $b_0$) → fixed in the reducer; **r30-2 MAJOR** (frozen ladder is a ceiling; churn 135→45 is 2.47× short) → closed host-side; **r30-3 SAFE** (the brief's premise was wrong — a weaker quorum *tightens* the cap); r30-4 (idle decay's ramp dominates the cliff it replaced); r30-5 SAFE on the label |
+| **Round-31 economic re-verify + per-round bond** | v0.13.0, PR #99/#100 | 5 economic attacks: **r30-1 MAJOR** (the bond was a *membership* test, so escalation was a free option worth 363 $b_0$) → fixed in the reducer; **r30-2 MAJOR** (frozen ladder is a ceiling; churn 135→45 is 2.47× short) → closed host-side; **r30-3 SAFE** (the premise was wrong — a weaker quorum *tightens* the cap); r30-4 (idle decay's ramp dominates the cliff it replaced); r30-5 SAFE on the label |
 | **Review round 5 — the round-4 closures attacked** | v0.13.1, PR #107 | **1 EXPLOITABLE** (r38-1: the challenge pool had **no uniqueness**, so one paid bond bought N challengers' standing — a two-step r29-1 bypass), 2 PARTIAL (r38-2 `requireRoundBond` × `hostEscalation` prices nothing; r38-3 pubkey unverifiable → v0.14), 1 host (r38-4: the host vendored the pre-fix `ladderEconomics.ts`); 3 closures red on v0.13.1 |
 | **Review round 6 — the entries that spend a rung** | v0.13.2, PR #109/#110 | **2 EXPLOITABLE** (r40-1: `escalate` re-derived the log but not the challenge pool it reads; r40-2: a restored `ladder_pending` with its record deleted opened the rung), 1 PARTIAL in-package (r40-3: the hash is unique but not **owned** — a derivable witness is preemptable), 2 PARTIAL host (r40-4 the composed predicate disagreed with the sign rule; r40-5 the boot backfill bypassed the creation gate); **490-state legal-state hunt: 0 refusals** |
 | **Review round 7 — the value-locking entry's other ledger** | v0.14.0, PR #112/#114 | **1 EXPLOITABLE** (r41-1: `finalize` minted a canonical verdict from a vote ledger it never re-derived — `concede` was the route in, and `upheld` was caller-supplied and absent from the hash preimage; the reachable harm is settling the losing side of a case, or `FINAL outcome=MAYBE` on a case no ballot could answer), 1 doc defect (r41-T1-doc: the `a_f` monotonicity sentence pointed the wrong way), 6 host findings (H-1 ρ/β ≠ the enforced cap, H-2 `a_f = 1`, H-3/H-4/H-5 the clamp's readers, metric and permanence, H-6 the escalate body cannot carry the witness); **4 closures red on the pre-fix head, 40/40 legal flows finalize unchanged** |
@@ -352,8 +352,8 @@ findings):
 | Trust-boundary pinning | largest | v0.8.2 F3/F1 (un-enforced scope pins, policy downgrade); v0.8.5 batch-root pin; F-2 empty-pin; the R2 unpinned-key class (THREAT_MODEL §5 P1–P12) |
 | Identifier canonicalisation | large, and the class that keeps returning | FIXES-08-18 delimiter aliasing; lone-surrogate hash collision (PR #37); **H-6** (the round-bond witness omitted from the request hash, so two bonds hashed alike); **r8-1** (`caseId` through a lossy `TextEncoder`, so two cases hashed alike); state-shape tampering; r3-2/r3-3 raw-TypeError escapes; PR #51 ingest-dedup and spread-cache bugs. The rule this class taught: canonicalise **per field**, with an injectivity pin per field (paper §11.6) |
 | Attribution / identity | large | r29-1 (the log named a juror who never escalated); r38-1/r40-1 (the payer of a rung logged as the wrong actor, or the rung bought with a borrowed bond); r40-3 (preemption of a derivable witness); **r8-2** (the transport forwarded an unverified `challengerPubkey` into the append-only log); r29-5/r38-3 (`challengerPubkey` caller-supplied, no idx→pubkey map) |
-| Availability / DoS | medium | forged-complaint ceremony DoS (FIXES-08-15 #2); cross-index eventId wedge (PR #37); r3-6 mid-ladder dead end; T-1 (a 65-relay delivery bricked the durable inbox); r40-2/r8-6 (a restored snapshot bricked a case with value locked); host F6 ack-reconcile starvation at scale (PR #2295) |
-| Races / replay / concurrency | medium | Drijvers concurrent-session hardening (CRYPTO_AUDIT §1.1); nonce-equivocation aborts; F-12 monotonic clock ledger; the escalation replay window (a request signed for round 1 applied at round 3, r8-2b); host quorumMet deadline-pin clobber (soak F3, PR #2293) |
+| Availability / DoS | medium | forged-complaint ceremony DoS (FIXES-08-15 #2); cross-index eventId wedge (PR #37); r3-6 mid-ladder dead end; T-1 (a 65-relay delivery bricked the durable inbox); r40-2/r8-6 (a restored snapshot bricked a case with value locked); host F6 ack-reconcile starvation at scale (host-side changes) |
+| Races / replay / concurrency | medium | Drijvers concurrent-session hardening (CRYPTO_AUDIT §1.1); nonce-equivocation aborts; F-12 monotonic clock ledger; the escalation replay window (a request signed for round 1 applied at round 3, r8-2b); host quorumMet deadline-pin clobber (soak F3, host-side changes) |
 | Economic | medium | round-10 mechanism audit: ack farming (composite SLA), redelivery griefing (1+1, ×0.8), cross-network epoch replay, dust starvation, weight gaming (host repo, THREAT_MODEL §4.4/§4.6); r30-1 (membership vs consumption) and H-1 (a constant-β gate drifting three rungs) |
 
 ### 3.2 The finding-per-LOC-of-new-code observation
@@ -382,8 +382,8 @@ core is the tail.
 
 ### 3.3 Host-API penetration test
 
-**Artifact:** bao.markets PR **#2287** (33-test repro suite,
-`packages/api/src/routes/__tests__/courtPentest.test.ts`, driving genuinely
+**Artifact:** the host-side suite (33-test repro suite,
+the host implementation, driving genuinely
 signed kind-27235 events — real secp256k1, no auth mocking — through
 `app.inject`).
 
@@ -432,8 +432,8 @@ dangling).
 ### 3.5 Rail evidence — court-locked bonds on public testnets
 
 **Artifact:** `docs/MULTI_PROCESS_CEREMONY.md` §"The bond gate" and §"Stable
-identities and funded bonds" (paper §8.5, App. A, S-26); host `bao.markets`
-PRs #2553, #2556, #2597, #2616 and `scripts/court/verify-bond.mts`.
+identities and funded bonds" (paper §8.5, App. A, S-26); host
+host-side changes and the bond verifier.
 
 Until v0.16.0 the ceremony roster carried a bond **reference** and verified
 nothing: `CourtBondRef {rail, network, proofRef}` was parsed, echoed, recorded
@@ -472,14 +472,14 @@ signature) and a box presenting another seat's bond excluded →
 what it leaves is the trade-off, not a gap — the juror cannot veto a slash and is
 not protected from one (PO-15), and the on-chain 2-of-2 takes the opposite trade
 (protects the juror, needs cooperation). Host transcript:
-`docs/operations/RAIL_BACKED_BONDS.md` §3.1.1–3.1.2 in `bao.markets` (#2669).
+the operations notes §3.1.1–3.1.2 in the host (#2669).
 
 ### 3.6 The continuous programs — ~100 hours of rails and ceremony
 
 **Artifact:** `docs/MULTI_PROCESS_CEREMONY.md` §"The continuous program
 (distributed soak)"; `scripts/court/distributed-ceremony-soak.mjs`,
-`ceremony-soakctl.sh`, `scripts/court/systemd/`; host `bao.markets` rail-soak
-series (PRs #2506/#2508/#2539); paper §11.7, App. A, S-28.
+`ceremony-soakctl.sh`, `scripts/court/systemd/`; host rail-soak
+series; paper §11.7, App. A, S-28.
 
 A single successful run is a point; the property that matters is that it keeps
 working across reboots, OS and Node updates and months of scheduler variance.
@@ -543,9 +543,9 @@ gone" must not be the same observation.
 
 ### 3.8 The covenant — on-chain verdict enforcement, compiled and tested (prototype)
 
-**Artifact:** host `bao.markets` PR **#2710** (`df445db`):
-`packages/markets/services/liquid/contracts/BaoCourtEscrow.simf` + builder +
-`__tests__/BaoCourtEscrow.test.ts`; `docs/SETTLEMENT-BINDING-ONCHAIN.md` (paper
+**Artifact:** the host prototype:
+the host implementation + builder +
+`__tests__/BaoCourtEscrow.test.ts`; the on-chain settlement-binding notes (paper
 App. A, **S-30**; spec §2.2.1). Not in this package: the IP boundary puts rail
 execution in the host repo (AGENTS.md §4).
 
@@ -640,9 +640,9 @@ No byte output changed anywhere — the differential-parity suite (§2.2) passed
 
 ### 4.2 The soak — one day at 10,000 settlements/day
 
-**Artifact:** bao.markets PRs **#2293** (R9 soak:
-`scripts/soak/court-soak.mts` + README, hermetic, virtual-clock) and
-**#2295** (R10 cursor fix + re-measure). Full pipeline — propose → confirm
+**Artifact:** the host-side soak reports (R9 soak:
+the soak script + README, hermetic, virtual-clock) and
+R10 cursor fix + re-measure). Full pipeline — propose → confirm
 (5-juror panels) → 5% challenges → ladder rounds → hourly batch attestations
 → summons acks/redeliveries → deadline sweeps → retention — on **unmodified
 real services** over an in-memory pg engine, virtual clock (1300×
@@ -665,13 +665,13 @@ The soak *found* F6 (the ack-reconcile starvation: limit-500 oldest-first
 over a 30-min lookback records acks ~18 min late — past the 10-min SLA) and
 F1/F3/F5 (clock injection, deadline-pin clobber, coordinator CPU ceiling)
 — it was an evaluation instrument that paid for itself, and the fix
-(PR #2295) re-measured the before-state in the same harness (`--f6-stateless`)
+(host-side changes) re-measured the before-state in the same harness (`--f6-stateless`)
 so the before/after table is one artifact, not two methodologies.
 
 ### 4.3 The three-day soak — 30,000 settlements, deterministic faults (R11)
 
-**Artifact:** bao.markets PR **#2414** (`scripts/soak/court-soak.mts
---days 3 --faults`; committed `docs/benchmarks/soak-3day.json` +
+**Artifact:** the host soak run (`the soak script
+--days 3 --faults`; committed the soak artifact +
 `SOAK_3DAY.md`). Three virtual days at the spec's 10,000 settlements/day plus a
 38 h drain (110 virtual hours) in **5.7 minutes of wall clock** (1149.5×
 compression, budget 20 min): **32/32 assertions pass** — the 19 pre-existing
@@ -742,7 +742,7 @@ results:
    structures over dozens of outcomes) are covered by property sweeps and
    the n=1..300 batch property suite, not by exhaustive exploration.
 2. **The soak runs against a fake pg engine and a virtual clock.** The 10k/day
-   soak (PRs #2293/#2295) injects an in-memory pg engine via a module-resolve
+   soak injects an in-memory pg engine via a module-resolve
    hook and patches `Date` globally. Real-Postgres serialization, connection
    pool exhaustion, fsync latencies, and real relay RTTs are **not** covered;
    the numbers validate the *logic* (ledger parity, deadline accounting,
@@ -854,15 +854,15 @@ results:
 | §2.4 formal invariants | `docs/FORMAL_INVARIANTS.md` | #47, #48, #95 (INV-ESC-8), #100 (INV-ESC-9) |
 | §2.5 statistical corpora | `docs/benchmarks/SCALE_CAMPAIGN.md`, `docs/benchmarks/campaign-2026-11-11.json`, `scripts/campaign/run-campaign.mjs` | #96 |
 | §3.1 audit record | `docs/FIXES-2026-08-{15,18,21}.md`, `docs/REVIEW_ROUND_3.md` … `docs/REVIEW_ROUND_8.md` | #36, #37, #41, #49, #51, #95, #98, #99/#100, #107, #109/#110, #112/#114, #115/#116 |
-| §3.3 API pentest | `packages/api/src/routes/__tests__/courtPentest.test.ts` (host repo) | bao.markets #2287 |
+| §3.3 API pentest | the host implementation (host repo) | host-side changes |
 | §4.1 benchmarks + optimization | `docs/benchmarks/BASELINE.md`, `bench/court.bench.mjs` | #50, #54 |
-| §4.2 soak (one day) | `scripts/soak/court-soak.mts` + README (host repo) | bao.markets #2293, #2295 |
-| §4.3 soak (three days, faults) | `scripts/soak/court-soak.mts --days 3 --faults`, `docs/benchmarks/soak-3day.json` + `SOAK_3DAY.md` (host repo) | bao.markets #2414 |
+| §4.2 soak (one day) | the soak script + README (host repo) | host-side change |
+| §4.3 soak (three days, faults) | `the soak script --days 3 --faults`, the soak artifact + `SOAK_3DAY.md` (host repo) | host-side changes |
 | §3.4 adversarial suites | `__tests__/adversarial*.test.ts`, `reviewRound{3..12}.test.ts`, `perRoundBond`/`ladderEconomics`/`penaltyAging`, `bondCheckGate.test.ts`, `replayEquivocation.test.ts`, `overStrictness.test.ts` | #36, #37, #41, #51, #95, #100, #128, #131, #135, #142, #147, #148, #149 |
-| §3.5 rail evidence (bonds) | `docs/MULTI_PROCESS_CEREMONY.md` §"The bond gate", §"Stable identities and funded bonds"; `bondCheckGate.ts`; `scripts/court/provision-jurors.mjs`; host `bao.markets` `scripts/court/verify-bond.mts` + `scripts/court/liquid-bond-juror-binding.mts`, `docs/operations/RAIL_BACKED_BONDS.md` §3.1.1–3.1.2 | #147, #149, #150; bao.markets #2553, #2556, #2597, #2616, **#2669** |
-| §3.6 continuous programs | `docs/MULTI_PROCESS_CEREMONY.md` §"The continuous program"; `scripts/court/distributed-ceremony-soak.mjs`, `ceremony-soakctl.sh`, `scripts/court/systemd/`; host rail-soak series | #144, #145, #146; bao.markets #2506, #2508, #2539 |
+| §3.5 rail evidence (bonds) | `docs/MULTI_PROCESS_CEREMONY.md` §"The bond gate", §"Stable identities and funded bonds"; `bondCheckGate.ts`; `scripts/court/provision-jurors.mjs`; host bond verifier + the Liquid bond-binding verifier | #147, #149, #150; host-side changes |
+| §3.6 continuous programs | `docs/MULTI_PROCESS_CEREMONY.md` §"The continuous program"; `scripts/court/distributed-ceremony-soak.mjs`, `ceremony-soakctl.sh`, `scripts/court/systemd/`; host rail-soak series | #144, #145, #146; host-side changes |
 | §3.7 determinism | `docs/TEST_DETERMINISM.md`, `__tests__/helpers/watchdog.ts`, `__tests__/determinism.test.ts`, `vitest.config.ts` | #140, #143 |
-| §3.8 the covenant (prototype) | `docs/SETTLEMENT-BINDING.md` §2.2.1; host `bao.markets` `docs/SETTLEMENT-BINDING-ONCHAIN.md`, `packages/markets/services/liquid/contracts/BaoCourtEscrow.simf`, `packages/markets/services/liquid/__tests__/BaoCourtEscrow.test.ts` | bao.markets **#2710** |
+| §3.8 the covenant (prototype) | `docs/SETTLEMENT-BINDING.md` §2.2.1; host on-chain settlement-binding notes, the host implementation | host prototype |
 | §5 threat model + coverage | `docs/THREAT_MODEL.md`, `docs/CROSS_CHECK.md`, `scripts/cross-check.mjs` | #62, #63, #64 |
 | §6 validity methodology | `__tests__/modelCheckingCore.ts` header, BASELINE.md caveats, `docs/MULTI_PROCESS_CEREMONY.md`; §6 item 10 (rail evidence ranking) is stated in paper **§11.8**, §6 item 11 (bond limits) in paper **§8.5**, and both in `docs/CAMPAIGN_REPORT.md` §4 | #53, #50, #98, #147/#149 |
 

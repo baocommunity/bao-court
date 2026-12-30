@@ -31,7 +31,7 @@ different invocation than the artifact committed with it — 3,496,808 checks /
 invocation. The tree was never inconsistent; the PR text was, and it is immutable
 history. The numbers in *this* page are the artifact's (and now the round-29
 extension's), so this note is the correcting record rather than a rewrite.
-Disposition: `bao.markets` `docs/operations/REGISTERED_FINDINGS_SWEEP.md`.
+Disposition: the operations notes.
 
 ---
 
@@ -162,8 +162,8 @@ PERFECT escalation witness bound to the case's own accepted bond, is a typed
 `deriveCourtEconomicCap()` — the derived economic security cap (`V_max(N) =
 γ·s₀·N` below the ⌈1/(γσ)⌉ threshold, unbounded above; 45 seats → 101,250 sats,
 101,251 refused; γ = 0.45 → 112-seat threshold) — is **not exported by
-`@bao/court`**. It ships in the consumer: `bao.markets`
-`packages/markets/services/bao-markets/courtEconomicRatio.ts` (PR #2409,
+`@bao/court`**. It ships in the consumer: the host
+the host implementation (host-side changes,
 commit `2c3c32554`), together with the shadow-mode gate and the
 `ECON_RATIO_RUNBOOK`. A boundary corpus for it therefore cannot be built in
 this repository — importing across repositories would make this suite depend on
@@ -171,7 +171,7 @@ a checkout it does not own, and re-implementing the rule here would test a
 MIRROR of the predicate rather than the predicate, which is exactly the class
 of vacuous coverage (§3, W-VACUOUS / F7). The 10k boundary corpus
 (101,250 / 101,251 at 45 seats, the 111/112/114-seat threshold, the unbounded
-region) belongs to the bao.markets campaign and is recorded here as **deferred,
+region) belongs to the host campaign and is recorded here as **deferred,
 not covered**.
 
 ## 4. What the sizes buy statistically

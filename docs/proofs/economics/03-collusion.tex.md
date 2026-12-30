@@ -4,7 +4,7 @@
 round-0 semantics; paper §6.1), unpredictable selection (`selection.ts:163–229`,
 A5), escrow slashing (`escrow.ts:93–96,133–155`), clawback flags
 (paper §6.3, `applyRoundClawbacks`), closed-budget ledger
-(`JurorPoolLedger.ts:39–62`), retention monitors (spec L191, L253–254),
+(`host pool ledger`), retention monitors (spec L191, L253–254),
 escalation ladder (Theorem 2).
 **Status:** Theorem 3.1 proved (resistance region, closed form); Theorem 3.2
 proved (the amortized-cartel limit is NOT covered — stated, not hidden).
@@ -158,7 +158,7 @@ demanded be closed explicitly — now done in
 | Phase-0 zero-stake (`weightFn`) | none | **0** | **no** | stream term only |
 
 Two consequences for this theorem, both stated in 05 and neither hidden here:
-**(a)** the shipped round-2 panel *fails* Gemini's market-cap invariant
+**(a)** the shipped round-2 panel *fails* Reviewer A's market-cap invariant
 $V \le \gamma\sum_i S_i$ (0.45·$V$ at $N{=}45$; 1.35·$V$ at $N{=}135$), so
 above $N{=}45$ the theorem's resistance is carried by the stream term — the one
 a hit-and-run cartel (Theorem 3.2) does not hold; **(b)** the P+ε variant of the
@@ -194,11 +194,11 @@ epoch scale*; a sub-epoch campaign finishes first). ∎
 
 > **Remark 3.3 (what bounds the hit-and-run cartel in practice).** (i) The
 > **floor asymmetry**: the shipped penalty floor $0.5\,w_0$
-> (`jurorReputationWeight.ts:50,332–335`) protects honest jurors from death
+> (`host reputation module`) protects honest jurors from death
 > spirals but equally caps a colluder's downside — the *reputation* channel
 > alone can never deter (this is why Theorem 3.1's teeth are ejection +
 > slashing, not weight decay). (ii) **PO-12's idle-expiry reset**
-> (`jurorReputationWeight.ts:255–259`) restores $w_0$ after 6 idle epochs —
+> (`host reputation module`) restores $w_0$ after 6 idle epochs —
 > the reset loop that farms SLA also *launders* a colluder's penalty history;
 > Theorem 4 (§04) quantifies the same loop for farmers. (iii) **Bond
 > escrow-before-validity + the 1%-of-volume eligibility gate**

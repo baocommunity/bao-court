@@ -19,7 +19,7 @@
  * safe protocol records and audit-event templates via {@link buildLnAuditEvent}.
  *
  * @see docs/SETTLEMENT-RAILS.md
- * @see ADR-001 (docs/architecture/adr/001-juror-escrow-design.md in bao.markets)
+ * @see ADR-001 (the architecture notes in the host)
  */
 
 import { LnHoldLedgerError } from './errors';

@@ -1,6 +1,6 @@
 # DRESS REHEARSAL — End-to-End Verification Record
 
-**Round:** 17 (symposium closing gate) · **Branch:** `chore/dress-rehearsal` ·
+**Round:** 17 (review closing gate) · **Branch:** `chore/dress-rehearsal` ·
 **Base:** `origin/main` @ `8422faa` · **Date:** 2026-11-10 · **Host:** linux
 x64, 16 threads (shared box; load 2.7–4 during the bench stage, noted below)
 

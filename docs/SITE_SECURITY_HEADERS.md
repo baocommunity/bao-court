@@ -5,13 +5,11 @@ set HTTP response headers. Everything that must be a *header* is therefore the
 edge operator's job, and until the rule below is applied those findings stay
 **open**. This document is the copy-paste source for that rule.
 
-Origin: GUI red-team cycles 1–3 against the deployed host — see
-`docs/benchmarks/gui-redteam/FINDINGS.md` in the exercising repo
-(`bao.markets`, commit `8539518a3`) for the raw evidence:
-`content-security-policy` absent, `x-frame-options` absent,
-`referrer-policy` absent, and a confirmed framable page
-(`framable: true`, `childTitle: "₿AO Court - Threshold Oracle for Dispute
-Resolution"`).
+Origin: browser checks against the deployed host found the
+`content-security-policy` header absent, `x-frame-options` absent,
+`referrer-policy` absent, and the page renderable inside a frame:
+`framable: true`, `childTitle: "₿AO Court - Threshold Oracle for Dispute
+Resolution"`. The in-repo fixes and the remaining edge requirements are below.
 
 ## 1. What is fixed in this repo, and what is not
 
@@ -149,9 +147,8 @@ browser (the CSP must not break the inline bundles):
 node scripts/check-live-site.mjs      # discovery documents still byte-identical
 ```
 
-The framing probe that produced the finding is the iframe test in
-`bao.markets` `scripts/gui-redteam/checks/`; the same probe must report
-`framable: false` once the rule is live.
+A framing probe (attempt to load the page in an iframe and read the frame
+title) must report `framable: false` once the rule is live.
 
 ## 5. What stays open
 

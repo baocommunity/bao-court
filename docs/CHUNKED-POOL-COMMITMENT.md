@@ -6,10 +6,10 @@ court lane.
 
 A chunked (V2) Liquid pool seals independent UTXOs — *chunks* — and claims or
 refunds each with its own transaction. The court signs the **rail-native**
-commitment digest the covenant recomputes. That digest was previously defined
-only in the host (bao.markets) and bound no outpoint, so the court signer's
-one-signature-per-binding rule could authorize exactly one chunk per plan.
-This module is the canonical off-chain half; the host must delegate to it.
+commitment digest the covenant recomputes. An earlier host-side digest bound no
+outpoint, so the court signer's one-signature-per-binding rule could authorize
+exactly one chunk per plan. This module is the canonical off-chain half; the
+host must delegate to it.
 
 ---
 
@@ -137,23 +137,24 @@ refused as `BINDING_CONFLICT`. The binding MUST append the chunk id:
 reason. Replaying the **same** chunk is idempotent: identical fields produce an
 identical digest and binding, and the stored signature is returned.
 
-## 5. Host changes (bao.markets, after vendor sync)
+## 5. Host integration changes
 
-1. `scripts/court/courtSignerService.ts`
-   - allow `kind: 'liquid-chunk-outcome'` with the exact key allowlist above;
-   - `recomputeLiquidCommitment` equivalent → `poolChunkSignCommitment`;
-   - `bindingKey` and `settlementFamilyKey` append `chunkId`;
-   - reject the legacy `liquid-outcome` shape when a chunk is required.
-2. `scripts/court/multiHostSignerDaemon.ts` — no digest logic; it forwards the
-   parsed request. It inherits the new kind through the service.
-3. `packages/api/src/services/courtSignerClient.ts` — add the chunk request
-   variant; `expectedCourtSignDigest` delegates to `poolChunkSignCommitment`.
-4. `packages/markets/services/liquid/BaoPoolEscrowV2.ts` — delete the local
-   `poolChunkCommitment` / `poolChunkOutpointBytes` and re-export the vendored
-   functions. **Behaviour change:** the display txid is now reversed to
-   internal order, matching the covenant (fixes the latent bug above).
-5. `BAO_LIQUID_POOL_V2=1` can drop its "single-key-only" warning once the court
-   signer accepts chunk requests.
+After syncing this package, a host implementation needs to:
+
+1. Accept `kind: 'liquid-chunk-outcome'` in its Court signer service with the
+   exact key allowlist above, recompute the digest with
+   `poolChunkSignCommitment`, include `chunkId` in the signer binding and
+   settlement-family key, and reject the legacy `liquid-outcome` shape when a
+   chunk is required.
+2. Forward the parsed request through any signer daemon that has no digest
+   logic; it inherits the new kind through the service.
+3. Add the chunk request to its signer client, delegating digest verification
+   to `poolChunkSignCommitment`.
+4. Replace any local `poolChunkCommitment` / `poolChunkOutpointBytes`
+   implementation with the package exports. The display txid is reversed to
+   internal order here, matching the covenant.
+5. Drop any "single-key-only" V2 warning once the Court signer accepts chunk
+   requests.
 
 ## 6. Invariants (adversarial suite)
 
